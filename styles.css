@@ -15,7 +15,7 @@
   --fs-h1: clamp(34px, 4.2vw, 64px);
   --fs-h2: clamp(26px, 2.8vw, 44px);
   --fs-h3: clamp(18px, 1.5vw, 22px);
-  --fs-text: 16px;
+  --fs-text: 18px;
   --fs-small: 14px;
 
   --columns: 5;
