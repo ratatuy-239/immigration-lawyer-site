@@ -18,6 +18,7 @@
   --radius: 20px;
   --button-radius: 20px;
   --section-gap: clamp(140px, 15vw, 240px);
+  --hero-top: 40px; /* отступ первого экрана от меню */
 }
 
 /* ---------- База ---------- */
@@ -244,8 +245,9 @@ a {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  height: calc(100svh - var(--header-h) - var(--page-pad));
+  height: calc(100svh - var(--header-h) - var(--hero-top) - var(--page-pad));
   min-height: 520px;
+  margin-top: var(--hero-top);
 }
 
 .hero__content {
@@ -1278,6 +1280,7 @@ button.button {
     --page-pad: 32px;
     --header-h: 68px;
     --section-gap: 104px;
+    --hero-top: 24px;
   }
 
   .col-span-2,
@@ -1338,6 +1341,7 @@ button.button {
     --page-pad: 20px;
     --header-h: 60px;
     --section-gap: 84px;
+    --hero-top: 16px;
   }
 
   .col-span-1 {
