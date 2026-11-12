@@ -219,12 +219,12 @@ const pinQuery = window.matchMedia('(min-width: 901px) and (min-height: 720px)')
 if ('IntersectionObserver' in window && !calmMotion) {
   document.documentElement.classList.add('reveal-on');
 
-  // Блоки схемы выезжают снизу, когда входят в экран; соседние — по очереди
+  // Блоки с data-reveal появляются, когда входят в экран; соседние — по очереди
   const revealObserver = new IntersectionObserver((entries) => {
     let order = 0;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.style.transitionDelay = `${order * 160}ms`;
+      entry.target.style.transitionDelay = `${order * 120}ms`;
       order += 1;
       entry.target.classList.add('is-revealed');
       revealObserver.unobserve(entry.target);

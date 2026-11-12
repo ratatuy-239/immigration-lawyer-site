@@ -77,28 +77,28 @@
     </section>
 
     <section class="team" id="team" aria-labelledby="team-title">
-      <h2 class="section-title team__title" id="team-title">Я&nbsp;работаю вместе с&nbsp;командой специалистов</h2>
+      <h2 class="section-title team__title" data-reveal id="team-title">Я&nbsp;работаю вместе с&nbsp;командой специалистов</h2>
 
       <ul class="team__list">
-        <li class="member">
+        <li class="member" data-reveal>
           <div class="photo member__photo" role="img" aria-label="Фото ассистента"><span>Фото</span></div>
           <h3 class="member__name">[Имя]</h3>
           <p class="member__role">Ассистент</p>
           <p class="member__text">Отвечает на&nbsp;сообщения и&nbsp;записывает на&nbsp;консультации.</p>
         </li>
-        <li class="member">
+        <li class="member" data-reveal>
           <div class="photo member__photo" role="img" aria-label="Фото адвоката"><span>Фото</span></div>
           <h3 class="member__name">[Имя]</h3>
           <p class="member__role">Иммиграционный адвокат</p>
           <p class="member__text">Подключается в&nbsp;сложных случаях и&nbsp;при отказах.</p>
         </li>
-        <li class="member">
+        <li class="member" data-reveal>
           <div class="photo member__photo" role="img" aria-label="Фото специалиста по недвижимости"><span>Фото</span></div>
           <h3 class="member__name">[Имя]</h3>
           <p class="member__role">Специалист по&nbsp;недвижимости</p>
           <p class="member__text">Помогает найти квартиру и&nbsp;проверить договор аренды, по&nbsp;которому можно прописаться.</p>
         </li>
-        <li class="member">
+        <li class="member" data-reveal>
           <div class="photo member__photo" role="img" aria-label="Фото переводчика"><span>Фото</span></div>
           <h3 class="member__name">[Имя]</h3>
           <p class="member__role">Присяжный переводчик</p>
@@ -108,19 +108,19 @@
     </section>
 
     <section class="help" id="vnzh" aria-labelledby="help-title">
-      <h2 class="section-title help__title" id="help-title">С&nbsp;чем я&nbsp;помогаю</h2>
+      <h2 class="section-title help__title" data-reveal id="help-title">С&nbsp;чем я&nbsp;помогаю</h2>
 
-      <div class="help__intro">
+      <div class="help__intro" data-reveal>
         <p>Занимаюсь всеми видами визы&nbsp;D, первым ВНЖ, продлением и&nbsp;конвертацией. Выберите свою ситуацию или пройдите короткий тест.</p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Ваша ситуация">
+      <div class="tabs" role="tablist" data-reveal aria-label="Ваша ситуация">
         <button class="tabs__tab" type="button" role="tab" id="tab-move" aria-controls="panel-move" aria-selected="true">Хочу переехать</button>
         <button class="tabs__tab" type="button" role="tab" id="tab-here" aria-controls="panel-here" aria-selected="false" tabindex="-1">Уже в&nbsp;Италии</button>
       </div>
 
       <div class="help__panel" role="tabpanel" id="panel-move" aria-labelledby="tab-move">
-        <ul class="mosaic mosaic--8">
+        <ul class="mosaic mosaic--8" data-reveal>
           <li class="card card--h5 card--sky" id="opt-study">
             <h3 class="card__title">Учёба</h3>
             <p class="card__text">Вы поступаете в&nbsp;итальянский вуз, академию или на&nbsp;языковые курсы.</p>
@@ -166,7 +166,7 @@
       </div>
 
       <div class="help__panel" role="tabpanel" id="panel-here" aria-labelledby="tab-here" hidden>
-        <ul class="mosaic mosaic--7">
+        <ul class="mosaic mosaic--7" data-reveal>
           <li class="card card--h4 card--sky" id="opt-renewal">
             <h3 class="card__title">Продление ВНЖ</h3>
             <p class="card__text">Вы хотите продлить документ вовремя и&nbsp;без разрыва в&nbsp;статусе.</p>
@@ -204,7 +204,7 @@
          1) консультация, 2) развилка «сам / с Катей», 3) финал — он же заголовок отзывов.
          Блоки с data-reveal появляются, когда доезжают до экрана. -->
     <section class="process" id="process" aria-labelledby="process-title">
-      <h2 class="section-title process__title" id="process-title">От&nbsp;первого разговора до&nbsp;документов</h2>
+      <h2 class="section-title process__title" data-reveal id="process-title">От&nbsp;первого разговора до&nbsp;документов</h2>
 
       <!-- Экран 1: консультация -->
       <article class="consult" data-reveal>
@@ -287,7 +287,7 @@
     <!-- Финал схемы и отзывы. Все восемь карточек — заглушки по шаблону:
          имя и город, с чем пришёл, что получил, срок, затем сам отзыв (текст, видео или аудио). -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
-      <div class="reviews__head">
+      <div class="reviews__head" data-reveal>
         <div>
           <h2 class="section-title" id="reviews-title">Документы у&nbsp;вас в&nbsp;руках</h2>
           <p class="reviews__sub">Можно заказывать апероль.</p>
@@ -298,7 +298,7 @@
         </div>
       </div>
 
-      <ul class="reviews__track" tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
+      <ul class="reviews__track" data-reveal tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
           <li class="review">
             <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
@@ -415,22 +415,22 @@
 
     <!-- Дополнительные услуги -->
     <section class="services" id="services" aria-labelledby="services-title">
-      <div class="services__head">
+      <div class="services__head" data-reveal>
         <h2 class="section-title" id="services-title">Что ещё можно решить через меня</h2>
         <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
         <a class="button button--accent button--large" href="https://wa.me/" target="_blank" rel="noopener">Спросить в&nbsp;WhatsApp</a>
       </div>
 
       <ul class="services__list">
-        <li class="service">
+        <li class="service" data-reveal>
           <h3 class="subhead service__title">Жильё</h3>
           <p class="service__text">Аренда и&nbsp;покупка недвижимости вместе с&nbsp;проверенным специалистом.</p>
         </li>
-        <li class="service">
+        <li class="service" data-reveal>
           <h3 class="subhead service__title">Переводы и&nbsp;легализация</h3>
           <p class="service__text">Присяжный перевод, апостиль, легализация дипломов и&nbsp;свидетельств.</p>
         </li>
-        <li class="service">
+        <li class="service" data-reveal>
           <h3 class="subhead service__title">Первые документы</h3>
           <p class="service__text"><span lang="it">Codice fiscale</span>, прописка, медицинская карта, <span lang="it">Partita IVA</span>.</p>
         </li>
@@ -443,13 +443,13 @@
        имя ассистента и срок ответа; решить, куда ведёт «Записаться на консультацию». -->
   <footer class="footer" id="contact" aria-labelledby="contact-title">
     <div class="footer__inner">
-      <div class="footer__main">
+      <div class="footer__main" data-reveal>
         <h2 class="footer__title" id="contact-title">Напишите мне</h2>
         <p class="footer__text">Расскажите в&nbsp;двух словах о&nbsp;своей ситуации. Отвечу сама или мой ассистент [Мария], обычно в&nbsp;течение [срок].</p>
         <a class="button button--light button--large" href="https://wa.me/" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a>
       </div>
 
-      <ul class="footer__links">
+      <ul class="footer__links" data-reveal>
         <li><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
         <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Instagram<sup>*</sup></span></a></li>
