@@ -789,40 +789,18 @@ button.button {
   background: var(--text);
 }
 
-/* Круглая стрелка вниз */
-.arrow {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--text);
-  color: #ffffff;
-  font-size: 22px;
-  line-height: 1;
-}
-
-.arrow::before {
-  content: "↓";
-}
-
-/* Экран 1: консультация. Белая карточка на всю ширину: описание, как проходит, оплата */
+/* Экран 1: консультация. Три колонки текста прямо на фоне страницы:
+   описание, как проходит, оплата */
 .consult {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  min-height: min(620px, 70svh);
-  border-radius: var(--radius);
-  background: #ffffff;
-  overflow: hidden;
+  align-items: start;
 }
 
 .consult__main {
   grid-column: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 36px 12px 36px 36px;
+  padding-right: 24px;
 }
 
 .consult__title {
@@ -841,7 +819,7 @@ button.button {
 
 .consult__how {
   grid-column: 3 / span 2;
-  padding: 36px 24px 36px 12px;
+  padding-right: 24px;
 }
 
 .consult__subtitle {
@@ -865,7 +843,7 @@ button.button {
 
 .consult__steps li {
   position: relative;
-  padding-left: 44px;
+  padding-left: 32px;
   counter-increment: step;
 }
 
@@ -873,23 +851,16 @@ button.button {
   content: counter(step);
   position: absolute;
   left: 0;
-  top: -2px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  top: 0;
   color: var(--accent);
-  font-size: var(--fs-small);
   font-weight: 700;
 }
 
+/* Пример: без подложки, с синей чертой слева */
 .consult__case {
   margin: 28px 0 0;
-  padding: 18px 20px;
-  border-radius: var(--radius);
-  background: var(--bg);
+  padding-left: 20px;
+  border-left: 2.5px solid var(--accent);
   font-size: var(--fs-small);
   line-height: 1.5;
 }
@@ -898,21 +869,19 @@ button.button {
   grid-column: 5 / -1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   align-items: flex-start;
-  padding: 28px 24px;
-  background: var(--accent);
-  color: var(--on-accent);
 }
 
 .consult__pay-note {
   margin: 0 0 6px;
+  color: var(--text-muted);
   font-size: var(--fs-small);
   font-weight: 500;
 }
 
 .consult__price {
   margin: 0 0 24px;
+  color: var(--accent);
   font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1;
@@ -926,33 +895,55 @@ button.button {
   text-align: center;
 }
 
-/* Стрелки между экранами: по одной над каждым из двух путей */
-.fork {
+/* Фигурные стрелки между экранами. Линии нарисованы в SVG и тянутся на всю ширину сетки:
+   после консультации одна линия расходится на две, после путей две сливаются в одну.
+   Наконечники — отдельные элементы, их положение по горизонтали задаёт --x. */
+.connector {
+  position: relative;
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: 20px;
-  padding: 32px 0;
+  height: 130px;
+  margin: 28px 0 32px;
 }
 
-.fork__label {
-  grid-column: 1 / -1;
-  justify-self: center;
+.connector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.fork__arrow {
-  justify-self: center;
+.connector path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.fork__arrow--left {
-  grid-column: 1 / span 2;
+.connector__head {
+  position: absolute;
+  left: var(--x);
+  bottom: 1px;
+  width: 14px;
+  height: 14px;
+  border-right: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  border-bottom-right-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
 }
 
-.fork__arrow--right {
-  grid-column: 3 / -1;
+.connector__label {
+  position: absolute;
+  left: calc(50% + 18px);
+  top: 0;
+  margin: 0;
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-/* Экран 2: два пути, как тарифы */
+/* Экран 2: два пути, как тарифы. Тоже без подложек */
 .plans {
   grid-column: 1 / -1;
   display: grid;
@@ -963,16 +954,12 @@ button.button {
   grid-column: 1 / span 2;
   display: flex;
   flex-direction: column;
-  min-height: min(520px, 60svh);
-  padding: 36px;
-  border-radius: var(--radius);
-  background: #ffffff;
+  padding-right: 24px;
 }
 
-.plan--accent {
+.plan--wide {
   grid-column: 3 / -1;
-  background: var(--accent);
-  color: var(--on-accent);
+  padding-right: 0;
 }
 
 .plan__title {
@@ -1022,10 +1009,6 @@ button.button {
   transform: rotate(-45deg);
 }
 
-.plan--accent .plan__list li::before {
-  border-color: #ffffff;
-}
-
 .plan__price {
   margin: auto 0 0;
   padding-top: 20px;
@@ -1034,10 +1017,6 @@ button.button {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
-}
-
-.plan--accent .plan__price {
-  border-top-color: rgba(255, 255, 255, 0.35);
 }
 
 /* Появление по прокрутке. Класс reveal-on ставит script.js;
@@ -1054,22 +1033,6 @@ button.button {
 }
 
 @media (max-width: 1180px) {
-  .consult__main {
-    padding: 24px 8px 24px 24px;
-  }
-
-  .consult__how {
-    padding: 24px 16px 24px 8px;
-  }
-
-  .consult__pay {
-    padding: 20px 16px;
-  }
-
-  .plan {
-    padding: 24px;
-  }
-
   .plan__list--two {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1082,18 +1045,14 @@ button.button {
   }
 
   .consult {
-    min-height: 0;
+    row-gap: 32px;
   }
 
   .consult__main,
   .consult__how,
   .consult__pay {
     grid-column: 1 / -1;
-    padding: 24px;
-  }
-
-  .consult__how {
-    padding-top: 0;
+    padding-right: 0;
   }
 
   .consult__pay .button {
@@ -1101,23 +1060,45 @@ button.button {
     padding-inline: 34px;
   }
 
-  /* На узком экране пути идут друг под другом, стрелка одна */
-  .fork__arrow--left {
-    grid-column: 1 / -1;
+  /* На узком экране пути идут друг под другом, поэтому стрелка одна и прямая */
+  .connector {
+    height: 72px;
+    margin: 20px 0 24px;
   }
 
-  .fork__arrow--right {
+  .connector svg,
+  .connector__head--second {
     display: none;
   }
 
+  .connector::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 4px;
+    width: 2.5px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .connector__head {
+    left: 11px;
+  }
+
+  .connector__label {
+    left: 32px;
+    top: 26px;
+  }
+
   .plan,
-  .plan--accent {
+  .plan--wide {
     grid-column: 1 / -1;
-    min-height: 0;
+    padding-right: 0;
   }
 
   .plan + .plan {
-    margin-top: var(--gutter);
+    margin-top: 48px;
   }
 }
 

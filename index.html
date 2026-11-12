@@ -228,15 +228,19 @@
         <div class="consult__pay">
           <p class="consult__pay-note">Оплата единоразовая</p>
           <p class="consult__price">90&nbsp;€</p>
-          <a class="button button--light button--large" href="#contact">Заказать консультацию</a>
+          <a class="button button--accent button--large" href="#contact">Заказать консультацию</a>
         </div>
       </article>
 
-      <!-- Две стрелки к развилке -->
-      <div class="fork" data-reveal>
-        <p class="tag tag--dark fork__label">Дальше выбираете вы</p>
-        <span class="arrow fork__arrow fork__arrow--left" aria-hidden="true"></span>
-        <span class="arrow fork__arrow fork__arrow--right" aria-hidden="true"></span>
+      <!-- Линия от консультации расходится на две стрелки: к каждому из путей -->
+      <div class="connector" aria-hidden="true" data-reveal>
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+          <path d="M500,0 C500,75 25,45 25,120" />
+          <path d="M500,0 C500,60 425,60 425,120" />
+        </svg>
+        <span class="connector__head" style="--x: 2.5%"></span>
+        <span class="connector__head connector__head--second" style="--x: 42.5%"></span>
+        <p class="connector__label">Дальше выбираете вы</p>
       </div>
 
       <!-- Экран 2: два пути, как тарифы -->
@@ -254,7 +258,7 @@
         </article>
 
         <!-- ЧЕРНОВИК: состав сопровождения собран из слов заказчицы, сверить с Катей -->
-        <article class="plan plan--accent" data-reveal>
+        <article class="plan plan--wide" data-reveal>
           <h3 class="plan__title">Продолжаю с&nbsp;Катей</h3>
           <p class="plan__text">Вместо вас по&nbsp;инстанциям хожу&nbsp;я. Всё, что есть в&nbsp;«Делаю сам», и&nbsp;сверх этого:</p>
           <ul class="plan__list plan__list--two">
@@ -269,10 +273,13 @@
         </article>
       </div>
 
-      <!-- Две стрелки к общему финалу -->
-      <div class="fork fork--end" aria-hidden="true" data-reveal>
-        <span class="arrow fork__arrow fork__arrow--left"></span>
-        <span class="arrow fork__arrow fork__arrow--right"></span>
+      <!-- Две линии от путей сливаются в одну стрелку к общему финалу -->
+      <div class="connector connector--merge" aria-hidden="true" data-reveal>
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+          <path d="M25,0 L25,120" />
+          <path d="M425,0 C425,65 25,35 25,100" />
+        </svg>
+        <span class="connector__head" style="--x: 2.5%"></span>
       </div>
     </section>
 
