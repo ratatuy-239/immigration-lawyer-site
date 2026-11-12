@@ -37,8 +37,12 @@
   <main class="grid">
 
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Фон первого экрана. Позже сюда встанет <video autoplay muted loop playsinline>. -->
-      <div class="hero__media" aria-hidden="true"></div>
+      <!-- Фон первого экрана: два ролика идут подряд по кругу, без звука.
+           Скорость задаётся в data-rate (1 — обычная), переход между роликами делает script.js. -->
+      <div class="hero__media" aria-hidden="true" data-rate="0.7">
+        <video class="is-active" src="media/hero-1.mp4" muted playsinline autoplay loop preload="auto"></video>
+        <video src="media/hero-2.mp4" muted playsinline preload="auto"></video>
+      </div>
 
       <div class="hero__content">
         <p class="hero__eyebrow">Катя Минич · ваш помощник по&nbsp;переезду в&nbsp;Италию</p>
