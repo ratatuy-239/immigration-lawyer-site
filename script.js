@@ -209,3 +209,25 @@ quiz.addEventListener('click', (event) => {
     && event.clientY >= box.top && event.clientY <= box.bottom;
   if (!inside) quiz.close();
 });
+
+// Появление элементов схемы по прокрутке: то, что входит в экран одновременно,
+// вылетает по очереди с небольшой задержкой.
+const revealItems = document.querySelectorAll('[data-reveal]');
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !calmMotion) {
+  document.documentElement.classList.add('reveal-on');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    let order = 0;
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.transitionDelay = `${order * 160}ms`;
+      order += 1;
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+}

@@ -446,7 +446,7 @@ a {
 
 .help__intro p {
   max-width: 30em;
-  margin: 0 0 28px;
+  margin: 0;
   font-size: clamp(18px, 1.6vw, 24px);
   line-height: 1.4;
 }
@@ -658,6 +658,212 @@ button.button {
 
   .card--poster .card__title {
     font-size: 24px;
+  }
+}
+
+/* ---------- Как устроена работа: схема слева направо ---------- */
+
+.process {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 48px;
+  padding: 24px 0 96px;
+  scroll-margin-top: var(--header-h);
+}
+
+.process__title {
+  grid-column: 1 / span 4;
+}
+
+.flow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.flow__step {
+  grid-column: 1 / span 2;
+}
+
+.flow__fork {
+  grid-column: 3 / span 2;
+}
+
+.flow__finish-wrap {
+  grid-column: 5 / -1;
+}
+
+.flow__step,
+.flow__option,
+.flow__finish {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.flow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.flow__fork,
+.flow__finish-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow__option {
+  flex: 1;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+
+.flow__option--sky {
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+}
+
+.flow__finish {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Стрелка-кружок на стыке двух колонок */
+.flow__arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: calc(var(--gutter) / -2 - 22px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.flow__arrow::before {
+  content: "→";
+}
+
+.flow__label {
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.flow__label--plain {
+  align-self: flex-start;
+  margin: 0 0 6px;
+  background: var(--text);
+}
+
+.flow__title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.1vw, 32px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.flow__step .flow__title {
+  font-size: clamp(30px, 3.4vw, 54px);
+  letter-spacing: -0.03em;
+}
+
+.flow__text {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+
+.flow__price {
+  margin: auto 0 0;
+  padding-top: 32px;
+  color: var(--accent);
+  font-size: clamp(40px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.flow__price span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Появление по прокрутке. Класс reveal-on ставит script.js;
+   без скрипта и при «уменьшении движения» всё видно сразу. */
+.reveal-on [data-reveal] {
+  opacity: 0;
+  transform: translateX(-56px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-on [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1180px) {
+  .flow__step,
+  .flow__option,
+  .flow__finish {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .process {
+    row-gap: 28px;
+    padding-bottom: 64px;
+  }
+
+  .process__title,
+  .flow__step,
+  .flow__fork,
+  .flow__finish-wrap {
+    grid-column: 1 / -1;
+  }
+
+  /* Схема встаёт сверху вниз, стрелки смотрят вниз */
+  .flow {
+    row-gap: 56px;
+  }
+
+  .flow__arrow {
+    top: -50px;
+    left: calc(50% - 22px);
+  }
+
+  .flow__arrow::before {
+    content: "↓";
+  }
+
+  .flow__finish {
+    min-height: 200px;
+  }
+
+  .reveal-on [data-reveal] {
+    transform: translateY(40px);
   }
 }
 
