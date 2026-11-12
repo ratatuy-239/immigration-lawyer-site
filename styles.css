@@ -339,23 +339,24 @@ a {
 }
 
 .about__title {
-  grid-column: 2 / span 2;
+  grid-column: 1 / span 3;
   grid-row: 1;
-  font-size: clamp(30px, 3.5vw, 58px);
 }
 
 .about__text {
-  grid-column: 2 / span 2;
+  grid-column: 1 / span 3;
   grid-row: 2;
-  font-size: clamp(16px, 1.3vw, 20px);
+  align-self: end;
+  max-width: 40em;
+  font-size: clamp(17px, 1.35vw, 21px);
   line-height: 1.5;
 }
 
 /* Фото справа, на всю высоту блока */
 .about__photo {
-  grid-column: 4 / span 1;
+  grid-column: 4 / -1;
   grid-row: 1 / span 2;
-  min-height: 420px;
+  min-height: 520px;
 }
 
 .about__text p {
@@ -368,7 +369,7 @@ a {
 
 .about__text .about__lead {
   margin-bottom: 1.4em;
-  font-size: clamp(20px, 1.75vw, 28px);
+  font-size: clamp(21px, 2vw, 32px);
   font-weight: 500;
   line-height: 1.22;
   letter-spacing: -0.015em;
