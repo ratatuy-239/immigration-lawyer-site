@@ -57,8 +57,10 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 class="section-title about__title" id="about-title">Моё путешествие в&nbsp;Италию началось 10&nbsp;лет назад</h2>
 
-      <!-- Заглушка под портрет Кати -->
-      <div class="photo about__photo" role="img" aria-label="Фото Кати"><span>Фото</span></div>
+      <!-- Ролик с Катей: идёт по кругу, без звука. Скорость — в data-rate. -->
+      <div class="photo about__photo" aria-hidden="true" data-rate="0.7">
+        <video src="media/about.mp4" muted playsinline autoplay loop preload="auto"></video>
+      </div>
 
       <div class="about__text">
         <p class="about__lead">Привет, я&nbsp;Катя. Десять лет назад я&nbsp;переехала в&nbsp;Пизу. Сейчас у&nbsp;меня итальянское гражданство, семья и&nbsp;планы на&nbsp;будущее.</p>

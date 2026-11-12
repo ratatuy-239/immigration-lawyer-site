@@ -335,7 +335,8 @@ a {
   overflow: hidden;
 }
 
-.photo img {
+.photo img,
+.photo video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -344,6 +345,8 @@ a {
 /* ---------- О Кате ---------- */
 
 .about {
+  /* Заголовок занимает свою высоту, текст встаёт сразу под ним */
+  grid-template-rows: auto 1fr;
   padding-top: var(--section-gap);
 }
 
@@ -363,9 +366,17 @@ a {
 
 /* Фото справа, на всю высоту блока */
 .about__photo {
+  position: relative;
   grid-column: 4 / -1;
   grid-row: 1 / span 2;
   min-height: 520px;
+  aspect-ratio: 4 / 5;
+}
+
+/* Ролик заполняет блок и не растягивает его по высоте */
+.about__photo video {
+  position: absolute;
+  inset: 0;
 }
 
 .about__text p {

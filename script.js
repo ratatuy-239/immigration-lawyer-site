@@ -297,18 +297,17 @@ reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
 window.addEventListener('resize', updateReviewArrows);
 updateReviewArrows();
 
-// Ролик первого экрана: идёт по кругу, замедленно
-const heroMedia = document.querySelector('.hero__media');
-const heroRate = Number(heroMedia.dataset.rate) || 1;
-
-heroMedia.querySelectorAll('video').forEach((video) => {
+// Ролики на странице (первый экран, блок о Кате): идут по кругу, замедленно.
+// Скорость берётся из data-rate у контейнера.
+document.querySelectorAll('[data-rate] video').forEach((video) => {
   if (calmMotion) {
     // «Уменьшение движения»: остаётся неподвижный первый кадр
     video.autoplay = false;
     video.pause();
     return;
   }
-  video.defaultPlaybackRate = heroRate;
-  video.playbackRate = heroRate;
+  const rate = Number(video.closest('[data-rate]').dataset.rate) || 1;
+  video.defaultPlaybackRate = rate;
+  video.playbackRate = rate;
   video.play().catch(() => {});
 });
