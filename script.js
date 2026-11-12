@@ -301,7 +301,7 @@ updateReviewArrows();
 const heroMedia = document.querySelector('.hero__media');
 const heroVideos = [...heroMedia.querySelectorAll('video')];
 const heroRate = Number(heroMedia.dataset.rate) || 1;
-const HERO_FADE = 1.2; // секунды, как transition в styles.css
+const HERO_FADE = 0.4; // секунды, как transition в styles.css
 
 if (calmMotion) {
   // «Уменьшение движения»: остаётся неподвижный первый кадр
