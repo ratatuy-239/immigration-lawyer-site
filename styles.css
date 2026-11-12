@@ -672,6 +672,13 @@ button.button {
   scroll-margin-top: var(--header-h);
 }
 
+.process__pin {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 48px;
+}
+
 .process__title {
   grid-column: 1 / span 4;
 }
@@ -823,6 +830,20 @@ button.button {
   transform: none;
 }
 
+/* Десктоп: блок прилипает под меню, а высота секции задаёт длину прокрутки,
+   за которую собирается вся схема. Условие должно совпадать с pinQuery в script.js. */
+@media (min-width: 901px) and (min-height: 720px) {
+  .reveal-on .process {
+    align-items: start;
+    height: 280vh;
+  }
+
+  .reveal-on .process__pin {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+}
+
 @media (max-width: 1180px) {
   .flow__step,
   .flow__option,
@@ -835,6 +856,10 @@ button.button {
   .process {
     row-gap: 28px;
     padding-bottom: 64px;
+  }
+
+  .process__pin {
+    row-gap: 28px;
   }
 
   .process__title,

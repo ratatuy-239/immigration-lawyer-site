@@ -210,24 +210,67 @@ quiz.addEventListener('click', (event) => {
   if (!inside) quiz.close();
 });
 
-// Появление элементов схемы по прокрутке: то, что входит в экран одновременно,
-// вылетает по очереди с небольшой задержкой.
-const revealItems = document.querySelectorAll('[data-reveal]');
+// Схема «Как устроена работа».
+// Десктоп: секция высокая, блок внутри прилипает к экрану, и элементы появляются
+// по одному по мере прокрутки (и прячутся обратно, если крутить вверх).
+// Узкие и низкие экраны: элементы вылетают, когда входят в экран.
+const processSection = document.querySelector('.process');
+const processPin = document.querySelector('.process__pin');
+const revealItems = [...document.querySelectorAll('[data-reveal]')];
 const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Условие должно совпадать с медиазапросом в styles.css
+const pinQuery = window.matchMedia('(min-width: 901px) and (min-height: 720px)');
 
 if ('IntersectionObserver' in window && !calmMotion) {
   document.documentElement.classList.add('reveal-on');
 
   const revealObserver = new IntersectionObserver((entries) => {
+    if (pinQuery.matches) return;
     let order = 0;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.style.transitionDelay = `${order * 160}ms`;
       order += 1;
       entry.target.classList.add('is-revealed');
-      revealObserver.unobserve(entry.target);
     });
   }, { threshold: 0.25 });
 
   revealItems.forEach((item) => revealObserver.observe(item));
+
+  function updatePinned() {
+    if (!pinQuery.matches) return;
+
+    const top = processSection.getBoundingClientRect().top;
+    const stickTop = parseFloat(getComputedStyle(processPin).top) || 0;
+    const distance = processSection.offsetHeight - processPin.offsetHeight;
+    const progress = Math.min(Math.max((stickTop - top) / distance, 0), 1);
+
+    revealItems.forEach((item, index) => {
+      // Первая карточка появляется, когда блок подъезжает к середине экрана,
+      // остальные — равными долями прокрутки; последние 15% пути схема стоит целиком.
+      const shown = index === 0
+        ? top < window.innerHeight * 0.55
+        : progress >= (index / revealItems.length) * 0.85;
+      item.style.transitionDelay = '0ms';
+      item.classList.toggle('is-revealed', shown);
+    });
+  }
+
+  let pinFrame = 0;
+  function requestPinUpdate() {
+    if (pinFrame) return;
+    pinFrame = requestAnimationFrame(() => {
+      pinFrame = 0;
+      updatePinned();
+    });
+  }
+
+  window.addEventListener('scroll', requestPinUpdate, { passive: true });
+  window.addEventListener('resize', requestPinUpdate);
+  pinQuery.addEventListener('change', () => {
+    // При переходе в узкий режим показываем всё, чтобы ничего не осталось скрытым
+    if (!pinQuery.matches) revealItems.forEach((item) => item.classList.add('is-revealed'));
+    else updatePinned();
+  });
+  updatePinned();
 }
