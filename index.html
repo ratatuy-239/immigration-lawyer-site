@@ -413,9 +413,53 @@
       </ul>
     </section>
 
-    <!-- Следующие блоки встают в ту же сетку: class="col-span-2", "col-span-3" и т.д. -->
+    <!-- Дополнительные услуги -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__head">
+        <h2 class="section-title" id="services-title">Что ещё можно решить через меня</h2>
+        <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
+        <a class="button button--accent button--large" href="https://wa.me/" target="_blank" rel="noopener">Спросить в&nbsp;WhatsApp</a>
+      </div>
+
+      <ul class="services__list">
+        <li class="service">
+          <h3 class="subhead service__title">Жильё</h3>
+          <p class="service__text">Аренда и&nbsp;покупка недвижимости вместе с&nbsp;проверенным специалистом.</p>
+        </li>
+        <li class="service">
+          <h3 class="subhead service__title">Переводы и&nbsp;легализация</h3>
+          <p class="service__text">Присяжный перевод, апостиль, легализация дипломов и&nbsp;свидетельств.</p>
+        </li>
+        <li class="service">
+          <h3 class="subhead service__title">Первые документы</h3>
+          <p class="service__text"><span lang="it">Codice fiscale</span>, прописка, медицинская карта, <span lang="it">Partita IVA</span>.</p>
+        </li>
+      </ul>
+    </section>
 
   </main>
+
+  <!-- Контакты и подвал. TODO: подставить настоящие ссылки на WhatsApp, Telegram, Instagram и почту,
+       имя ассистента и срок ответа; решить, куда ведёт «Записаться на консультацию». -->
+  <footer class="footer" id="contact" aria-labelledby="contact-title">
+    <div class="footer__inner">
+      <div class="footer__main">
+        <h2 class="footer__title" id="contact-title">Напишите мне</h2>
+        <p class="footer__text">Расскажите в&nbsp;двух словах о&nbsp;своей ситуации. Отвечу сама или мой ассистент [Мария], обычно в&nbsp;течение [срок].</p>
+        <a class="button button--light button--large" href="https://wa.me/" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a>
+      </div>
+
+      <ul class="footer__links">
+        <li><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Instagram<sup>*</sup></span></a></li>
+        <li><a href="mailto:">Почта</a></li>
+      </ul>
+
+      <p class="footer__copy">© 2026 Катя Минич. Иммиграционное сопровождение в&nbsp;Италии.</p>
+      <p class="footer__note"><sup>*</sup> Instagram принадлежит компании Meta, которая признана экстремистской организацией и&nbsp;запрещена в&nbsp;России.</p>
+    </div>
+  </footer>
 
   <!-- Тест «Какой тип ВНЖ подойдёт мне?». Вопросы и логика лежат в script.js -->
   <dialog class="quiz" id="quiz" aria-labelledby="quiz-heading">
