@@ -200,82 +200,133 @@
       </div>
     </section>
 
+    <!-- Как устроена работа: вертикальная схема из трёх экранов.
+         1) консультация, 2) развилка «сам / с Катей», 3) финал — он же заголовок отзывов.
+         Блоки с data-reveal появляются, когда доезжают до экрана. -->
     <section class="process" id="process" aria-labelledby="process-title">
-      <div class="process__pin">
-        <h2 class="section-title process__title" id="process-title">От&nbsp;первого разговора до&nbsp;ВНЖ в&nbsp;руках</h2>
+      <h2 class="section-title process__title" id="process-title">От&nbsp;первого разговора до&nbsp;документов</h2>
 
-        <!-- Схема слева направо. На десктопе блок прилипает к экрану, и элементы с data-reveal появляются по мере прокрутки. -->
-        <div class="flow">
-          <article class="flow__step" data-reveal>
-            <p class="flow__label">Шаг 1</p>
-            <h3 class="flow__title">Консультация</h3>
-            <p class="flow__text">Час разговора. Вы рассказываете свою ситуацию, я&nbsp;задаю вопросы и&nbsp;подбираю путь. На&nbsp;выходе у&nbsp;вас подробный план по&nbsp;шагам: какие документы собрать, куда и&nbsp;когда подать, чего ждать.</p>
-            <p class="flow__price"><span>Стоимость</span> 90&nbsp;€</p>
-          </article>
-
-          <div class="flow__fork">
-            <span class="flow__arrow" aria-hidden="true" data-reveal></span>
-            <p class="flow__label flow__label--plain" data-reveal>Дальше выбираете вы</p>
-            <article class="flow__option" data-reveal>
-              <h3 class="flow__title">Делаю сам</h3>
-              <p class="flow__text">План остаётся у&nbsp;вас, и&nbsp;по&nbsp;нему можно идти самостоятельно. Для успешной работы часто хватает одной консультации.</p>
-            </article>
-            <article class="flow__option flow__option--sky" data-reveal>
-              <h3 class="flow__title">Иду с&nbsp;Катей</h3>
-              <p class="flow__text">Вместо вас по&nbsp;инстанциям хожу я: готовлю и&nbsp;проверяю документы, записываю в&nbsp;квестуру, общаюсь с&nbsp;учреждениями. Состав и&nbsp;стоимость сопровождения считаю после консультации, под вашу ситуацию.</p>
-            </article>
-          </div>
-
-          <div class="flow__finish-wrap">
-            <span class="flow__arrow" aria-hidden="true" data-reveal></span>
-            <article class="flow__finish" data-reveal>
-              <h3 class="flow__title">Документы у&nbsp;вас в&nbsp;руках</h3>
-              <p class="flow__text">Можно заказывать апероль.</p>
-            </article>
-          </div>
+      <!-- Экран 1: консультация -->
+      <article class="consult" data-reveal>
+        <div class="consult__main">
+          <p class="tag">Шаг 1</p>
+          <h3 class="consult__title">Консультация</h3>
+          <p class="consult__text">Час разговора. Вы рассказываете свою ситуацию, я&nbsp;задаю вопросы и&nbsp;подбираю путь. На&nbsp;выходе у&nbsp;вас подробный план по&nbsp;шагам: какие документы собрать, куда и&nbsp;когда подать, чего ждать.</p>
         </div>
+
+        <!-- ЧЕРНОВИК: шаги и пример написаны по текстам сайта, их нужно сверить с Катей -->
+        <div class="consult__how">
+          <h4 class="consult__subtitle">Как проходит консультация</h4>
+          <ol class="consult__steps">
+            <li>Вы рассказываете, где вы сейчас, какие документы уже есть и&nbsp;чего хотите.</li>
+            <li>Я&nbsp;задаю вопросы и&nbsp;называю варианты, которые подходят именно вам.</li>
+            <li>Вместе выбираем путь, и&nbsp;я&nbsp;расписываю его по&nbsp;шагам.</li>
+          </ol>
+          <p class="consult__case"><strong>Например.</strong> Вы заканчиваете итальянский вуз и&nbsp;хотите остаться работать. На&nbsp;консультации разберём, что подойдёт вам&nbsp;— ВНЖ на&nbsp;поиск работы или конвертация в&nbsp;рабочий,&nbsp;— и&nbsp;в&nbsp;каком порядке собирать документы.</p>
+        </div>
+
+        <div class="consult__pay">
+          <p class="consult__pay-note">Оплата единоразовая</p>
+          <p class="consult__price">90&nbsp;€</p>
+          <a class="button button--light button--large" href="#contact">Заказать консультацию</a>
+        </div>
+      </article>
+
+      <!-- Две стрелки к развилке -->
+      <div class="fork" data-reveal>
+        <p class="tag tag--dark fork__label">Дальше выбираете вы</p>
+        <span class="arrow fork__arrow fork__arrow--left" aria-hidden="true"></span>
+        <span class="arrow fork__arrow fork__arrow--right" aria-hidden="true"></span>
+      </div>
+
+      <!-- Экран 2: два пути, как тарифы -->
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3 class="plan__title">Делаю сам</h3>
+          <p class="plan__text">План остаётся у&nbsp;вас, и&nbsp;по&nbsp;нему можно идти самостоятельно. Для успешной работы часто хватает одной консультации.</p>
+          <ul class="plan__list">
+            <li>Подробный план по&nbsp;шагам</li>
+            <li>Список документов, которые нужно собрать</li>
+            <li>Куда и&nbsp;когда подавать</li>
+            <li>Чего ждать на&nbsp;каждом этапе</li>
+          </ul>
+          <p class="plan__price">Входит в&nbsp;консультацию</p>
+        </article>
+
+        <!-- ЧЕРНОВИК: состав сопровождения собран из слов заказчицы, сверить с Катей -->
+        <article class="plan plan--accent" data-reveal>
+          <h3 class="plan__title">Продолжаю с&nbsp;Катей</h3>
+          <p class="plan__text">Вместо вас по&nbsp;инстанциям хожу&nbsp;я. Всё, что есть в&nbsp;«Делаю сам», и&nbsp;сверх этого:</p>
+          <ul class="plan__list plan__list--two">
+            <li>Сопровождение на&nbsp;всём пути</li>
+            <li>Официальное представительство в&nbsp;учреждениях</li>
+            <li>Подготовка, проверка и&nbsp;заполнение документов</li>
+            <li>Подача документов и&nbsp;запись в&nbsp;квестуру</li>
+            <li>Общение с&nbsp;учреждениями и&nbsp;походы на&nbsp;встречи</li>
+            <li>Довожу дело до&nbsp;конца</li>
+          </ul>
+          <p class="plan__price">Состав и&nbsp;стоимость считаю после консультации, под вашу ситуацию</p>
+        </article>
+      </div>
+
+      <!-- Две стрелки к общему финалу -->
+      <div class="fork fork--end" aria-hidden="true" data-reveal>
+        <span class="arrow fork__arrow fork__arrow--left"></span>
+        <span class="arrow fork__arrow fork__arrow--right"></span>
       </div>
     </section>
 
-    <!-- Отзывы: галерея без заголовка. Все восемь карточек — заглушки по шаблону:
+    <!-- Финал схемы и отзывы. Все восемь карточек — заглушки по шаблону:
          имя и город, с чем пришёл, что получил, срок, затем сам отзыв (текст, видео или аудио). -->
-    <section class="reviews" id="reviews" aria-label="Отзывы клиентов">
-      <div class="reviews__nav">
-        <button class="reviews__arrow" type="button" aria-label="Предыдущие отзывы" data-reviews-prev>←</button>
-        <button class="reviews__arrow" type="button" aria-label="Следующие отзывы" data-reviews-next>→</button>
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews__head">
+        <div>
+          <h2 class="section-title" id="reviews-title">Документы у&nbsp;вас в&nbsp;руках</h2>
+          <p class="reviews__sub">Можно заказывать апероль.</p>
+        </div>
+        <div class="reviews__nav">
+          <button class="reviews__arrow" type="button" aria-label="Предыдущие отзывы" data-reviews-prev>←</button>
+          <button class="reviews__arrow" type="button" aria-label="Следующие отзывы" data-reviews-next>→</button>
+        </div>
       </div>
 
       <ul class="reviews__track" tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <div class="review__media review__media--video" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__kind">Видео</span>
             </div>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <blockquote class="review__media review__media--text">
               <p>[Текст отзыва: два-три предложения словами клиента]</p>
             </blockquote>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <div class="review__media review__media--audio" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__wave"></span>
@@ -283,35 +334,41 @@
             </div>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <div class="review__media review__media--video" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__kind">Видео</span>
             </div>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <blockquote class="review__media review__media--text">
               <p>[Текст отзыва: два-три предложения словами клиента]</p>
             </blockquote>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <div class="review__media review__media--audio" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__wave"></span>
@@ -319,24 +376,28 @@
             </div>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <div class="review__media review__media--video" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__kind">Видео</span>
             </div>
           </li>
           <li class="review">
+            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
             <dl class="review__facts">
               <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
               <div><dt>Что получил</dt><dd>[результат]</dd></div>
               <div><dt>Срок</dt><dd>[срок]</dd></div>
             </dl>
+            </div>
             <blockquote class="review__media review__media--text">
               <p>[Текст отзыва: два-три предложения словами клиента]</p>
             </blockquote>

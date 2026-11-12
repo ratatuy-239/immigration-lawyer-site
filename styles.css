@@ -757,109 +757,25 @@ button.button {
   }
 }
 
-/* ---------- Как устроена работа: схема слева направо ---------- */
+/* ---------- Как устроена работа: вертикальная схема ---------- */
 
 .process {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: 48px;
   padding-top: var(--section-gap);
   scroll-margin-top: var(--header-h);
 }
 
-.process__pin {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: 48px;
-}
-
 .process__title {
   grid-column: 1 / span 4;
+  margin-bottom: 40px;
 }
 
-.flow {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-}
-
-.flow__step {
-  grid-column: 1 / span 2;
-}
-
-.flow__fork {
-  grid-column: 3 / span 2;
-}
-
-.flow__finish-wrap {
-  grid-column: 5 / -1;
-}
-
-.flow__step,
-.flow__option,
-.flow__finish {
-  padding: 28px;
-  border-radius: var(--radius);
-  background: #ffffff;
-}
-
-.flow__step {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.flow__fork,
-.flow__finish-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.flow__option {
-  flex: 1;
-  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
-}
-
-.flow__option--sky {
-  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
-}
-
-.flow__finish {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* Стрелка-кружок на стыке двух колонок */
-.flow__arrow {
-  position: absolute;
-  top: calc(50% - 22px);
-  left: calc(var(--gutter) / -2 - 22px);
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--text);
-  color: #ffffff;
-  font-size: 20px;
-  line-height: 1;
-}
-
-.flow__arrow::before {
-  content: "→";
-}
-
-.flow__label {
-  margin: 0 0 20px;
+/* Маленькая метка-«таблетка» */
+.tag {
+  display: inline-block;
+  margin: 0;
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--accent);
@@ -869,55 +785,266 @@ button.button {
   line-height: 1.2;
 }
 
-.flow__label--plain {
-  align-self: flex-start;
-  margin: 0 0 6px;
+.tag--dark {
   background: var(--text);
 }
 
-.flow__title {
-  margin: 0 0 12px;
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+/* Круглая стрелка вниз */
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
 }
 
-.flow__step .flow__title {
+.arrow::before {
+  content: "↓";
+}
+
+/* Экран 1: консультация. Белая карточка на всю ширину: описание, как проходит, оплата */
+.consult {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  min-height: min(620px, 70svh);
+  border-radius: var(--radius);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.consult__main {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 36px 12px 36px 36px;
+}
+
+.consult__title {
+  margin: 20px 0 16px;
   font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.02;
   letter-spacing: -0.03em;
 }
 
-.flow__text {
+.consult__text {
   margin: 0;
   font-size: var(--fs-text);
   line-height: 1.45;
 }
 
-.flow__price {
-  margin: auto 0 0;
-  padding-top: 32px;
+.consult__how {
+  grid-column: 3 / span 2;
+  padding: 36px 24px 36px 12px;
+}
+
+.consult__subtitle {
+  margin: 0 0 20px;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.consult__steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: var(--fs-text);
+  line-height: 1.4;
+}
+
+.consult__steps li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: step;
+}
+
+.consult__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
   color: var(--accent);
-  font-size: var(--fs-h2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.consult__case {
+  margin: 28px 0 0;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.consult__pay {
+  grid-column: 5 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 28px 24px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.consult__pay-note {
+  margin: 0 0 6px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.consult__price {
+  margin: 0 0 24px;
+  font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
-.flow__price span {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0;
+.consult__pay .button {
+  align-self: stretch;
+  padding-inline: 12px;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Стрелки между экранами: по одной над каждым из двух путей */
+.fork {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 20px;
+  padding: 32px 0;
+}
+
+.fork__label {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.fork__arrow {
+  justify-self: center;
+}
+
+.fork__arrow--left {
+  grid-column: 1 / span 2;
+}
+
+.fork__arrow--right {
+  grid-column: 3 / -1;
+}
+
+/* Экран 2: два пути, как тарифы */
+.plans {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.plan {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  min-height: min(520px, 60svh);
+  padding: 36px;
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.plan--accent {
+  grid-column: 3 / -1;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.plan__title {
+  margin: 0 0 14px;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.plan__text {
+  max-width: 30em;
+  margin: 0 0 28px;
+  font-size: var(--fs-text);
+  line-height: 1.45;
+}
+
+.plan__list {
+  display: grid;
+  gap: 12px 32px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-text);
+  line-height: 1.35;
+}
+
+.plan__list--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plan__list li {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* Галочка */
+.plan__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.2em;
+  width: 16px;
+  height: 9px;
+  border-left: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.plan--accent .plan__list li::before {
+  border-color: #ffffff;
+}
+
+.plan__price {
+  margin: auto 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.plan--accent .plan__price {
+  border-top-color: rgba(255, 255, 255, 0.35);
 }
 
 /* Появление по прокрутке. Класс reveal-on ставит script.js;
    без скрипта и при «уменьшении движения» всё видно сразу. */
 .reveal-on [data-reveal] {
   opacity: 0;
-  transform: translateX(-56px);
+  transform: translateY(48px);
   transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -926,80 +1053,106 @@ button.button {
   transform: none;
 }
 
-/* Десктоп: блок прилипает под меню, а высота секции задаёт длину прокрутки,
-   за которую собирается вся схема. Условие должно совпадать с pinQuery в script.js. */
-@media (min-width: 901px) and (min-height: 720px) {
-  .reveal-on .process {
-    align-items: start;
-    height: 280vh;
-  }
-
-  .reveal-on .process__pin {
-    position: sticky;
-    top: calc(var(--header-h) + 16px);
-  }
-}
-
 @media (max-width: 1180px) {
-  .flow__step,
-  .flow__option,
-  .flow__finish {
-    padding: 20px;
+  .consult__main {
+    padding: 24px 8px 24px 24px;
+  }
+
+  .consult__how {
+    padding: 24px 16px 24px 8px;
+  }
+
+  .consult__pay {
+    padding: 20px 16px;
+  }
+
+  .plan {
+    padding: 24px;
+  }
+
+  .plan__list--two {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 900px) {
-  .process {
-    row-gap: 28px;
+  .process__title {
+    grid-column: 1 / -1;
+    margin-bottom: 28px;
   }
 
-  .process__pin {
-    row-gap: 28px;
+  .consult {
+    min-height: 0;
   }
 
-  .process__title,
-  .flow__step,
-  .flow__fork,
-  .flow__finish-wrap {
+  .consult__main,
+  .consult__how,
+  .consult__pay {
+    grid-column: 1 / -1;
+    padding: 24px;
+  }
+
+  .consult__how {
+    padding-top: 0;
+  }
+
+  .consult__pay .button {
+    align-self: flex-start;
+    padding-inline: 34px;
+  }
+
+  /* На узком экране пути идут друг под другом, стрелка одна */
+  .fork__arrow--left {
     grid-column: 1 / -1;
   }
 
-  /* Схема встаёт сверху вниз, стрелки смотрят вниз */
-  .flow {
-    row-gap: 56px;
+  .fork__arrow--right {
+    display: none;
   }
 
-  .flow__arrow {
-    top: -50px;
-    left: calc(50% - 22px);
+  .plan,
+  .plan--accent {
+    grid-column: 1 / -1;
+    min-height: 0;
   }
 
-  .flow__arrow::before {
-    content: "↓";
-  }
-
-  .flow__finish {
-    min-height: 200px;
-  }
-
-  .reveal-on [data-reveal] {
-    transform: translateY(40px);
+  .plan + .plan {
+    margin-top: var(--gutter);
   }
 }
 
-/* ---------- Отзывы: горизонтальная галерея ---------- */
+@media (max-width: 560px) {
+  .consult__pay .button {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Финал схемы и отзывы: горизонтальная галерея ---------- */
 
 .reviews {
   grid-column: 1 / -1;
-  padding: var(--section-gap) 0 calc(var(--section-gap) - var(--page-pad));
+  padding-bottom: calc(var(--section-gap) - var(--page-pad));
   scroll-margin-top: var(--header-h);
+}
+
+/* Заголовок — он же финал схемы; справа стрелки галереи */
+.reviews__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.reviews__sub {
+  margin: 12px 0 0;
+  font-size: var(--fs-text);
+  line-height: 1.4;
 }
 
 .reviews__nav {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
-  margin-bottom: 20px;
 }
 
 .reviews__arrow {
@@ -1040,16 +1193,24 @@ button.button {
   display: none;
 }
 
-/* Карточка шириной в две колонки сетки: на экране две с половиной */
+/* Широкая карточка на три колонки сетки: слева кто и с чем пришёл, справа сам отзыв */
 .review {
-  flex: 0 0 calc((100% - 4 * var(--gutter)) / 5 * 2 + var(--gutter));
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
+  flex: 0 0 calc((100% - 4 * var(--gutter)) / 5 * 3 + 2 * var(--gutter));
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 28px;
+  min-height: 340px;
+  padding: 32px;
   border-radius: var(--radius);
   background: #ffffff;
   scroll-snap-align: start;
+}
+
+.review__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .review__who {
@@ -1160,25 +1321,30 @@ button.button {
 
 @media (max-width: 1180px) {
   .review {
-    flex-basis: calc((100% - var(--gutter)) / 2);
-    padding: 22px;
+    flex-basis: 82%;
+    padding: 24px;
   }
 }
 
 @media (max-width: 900px) {
   .review {
-    flex-basis: 72%;
+    flex-basis: 88%;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
   }
 }
 
 @media (max-width: 560px) {
+  .reviews__head {
+    margin-bottom: 20px;
+  }
+
   .reviews__arrow {
     width: 44px;
     height: 44px;
   }
 
   .review {
-    flex-basis: 88%;
     padding: 20px;
   }
 
