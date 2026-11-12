@@ -451,17 +451,20 @@ a {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: 40px;
   padding-top: var(--section-gap);
   scroll-margin-top: var(--header-h);
 }
 
+/* Слева заголовок с текстом, справа на той же линии переключатель */
 .help__title {
   grid-column: 1 / span 3;
+  grid-row: 1;
 }
 
 .help__intro {
   grid-column: 1 / span 3;
+  grid-row: 2;
+  margin-top: 16px;
 }
 
 .help__intro p {
@@ -479,18 +482,19 @@ button.button {
 
 /* Переключатель ситуации */
 .tabs {
-  grid-column: 1 / -1;
-  justify-self: start;
+  grid-column: 4 / -1;
+  grid-row: 1 / span 2;
+  align-self: end;
+  justify-self: end;
   display: inline-flex;
   gap: 4px;
-  margin-top: 24px;
   padding: 6px;
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 10%, var(--bg));
 }
 
 .tabs__tab {
-  padding: 16px 30px;
+  padding: 12px 22px;
   border: 0;
   border-radius: calc(var(--radius) - 6px);
   background: transparent;
@@ -511,6 +515,7 @@ button.button {
 
 .help__panel {
   grid-column: 1 / -1;
+  margin-top: 32px;
 }
 
 /* Плотная мозаика: пять колонок, карточки идут сверху вниз по колонкам
@@ -521,7 +526,7 @@ button.button {
   --rows: 8;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(var(--rows), minmax(62px, auto));
+  grid-template-rows: repeat(var(--rows), minmax(46px, auto));
   grid-auto-flow: column;
   gap: 10px;
   margin: 0;
@@ -605,17 +610,20 @@ button.button {
 }
 
 @media (max-width: 900px) {
-  .help {
-    row-gap: 28px;
-  }
-
   .help__title,
-  .help__intro {
+  .help__intro,
+  .tabs {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .tabs {
-    margin-top: 8px;
+    justify-self: start;
+    margin-top: 24px;
+  }
+
+  .help__panel {
+    margin-top: 24px;
   }
 
   /* Две колонки: карточки сами встают в шахматном порядке */
