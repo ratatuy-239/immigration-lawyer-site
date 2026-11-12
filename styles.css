@@ -345,14 +345,15 @@ a {
 /* ---------- О Кате ---------- */
 
 .about {
-  /* Заголовок сверху, текст прижат к низу блока — на уровне нижнего края видео */
-  grid-template-rows: auto 1fr;
+  /* Заголовок и текст вместе прижаты к низу блока — на уровне нижнего края видео */
+  grid-template-rows: 1fr auto;
   padding-top: var(--section-gap);
 }
 
 .about__title {
   grid-column: 1 / span 3;
   grid-row: 1;
+  align-self: end;
 }
 
 .about__text {
