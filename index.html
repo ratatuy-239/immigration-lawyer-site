@@ -226,6 +226,113 @@
       </div>
     </section>
 
+    <!-- Отзывы: галерея без заголовка. Все восемь карточек — заглушки по шаблону:
+         имя и город, с чем пришёл, что получил, срок, затем сам отзыв (текст, видео или аудио). -->
+    <section class="reviews" id="reviews" aria-label="Отзывы клиентов">
+      <div class="reviews__nav">
+        <button class="reviews__arrow" type="button" aria-label="Предыдущие отзывы" data-reviews-prev>←</button>
+        <button class="reviews__arrow" type="button" aria-label="Следующие отзывы" data-reviews-next>→</button>
+      </div>
+
+      <ul class="reviews__track" tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <div class="review__media review__media--video" aria-hidden="true">
+              <span class="review__play"></span>
+              <span class="review__kind">Видео</span>
+            </div>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <blockquote class="review__media review__media--text">
+              <p>[Текст отзыва: два-три предложения словами клиента]</p>
+            </blockquote>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <div class="review__media review__media--audio" aria-hidden="true">
+              <span class="review__play"></span>
+              <span class="review__wave"></span>
+              <span class="review__kind">Аудио</span>
+            </div>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <div class="review__media review__media--video" aria-hidden="true">
+              <span class="review__play"></span>
+              <span class="review__kind">Видео</span>
+            </div>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <blockquote class="review__media review__media--text">
+              <p>[Текст отзыва: два-три предложения словами клиента]</p>
+            </blockquote>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <div class="review__media review__media--audio" aria-hidden="true">
+              <span class="review__play"></span>
+              <span class="review__wave"></span>
+              <span class="review__kind">Аудио</span>
+            </div>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <div class="review__media review__media--video" aria-hidden="true">
+              <span class="review__play"></span>
+              <span class="review__kind">Видео</span>
+            </div>
+          </li>
+          <li class="review">
+            <p class="review__who">[Имя], [город]</p>
+            <dl class="review__facts">
+              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
+              <div><dt>Что получил</dt><dd>[результат]</dd></div>
+              <div><dt>Срок</dt><dd>[срок]</dd></div>
+            </dl>
+            <blockquote class="review__media review__media--text">
+              <p>[Текст отзыва: два-три предложения словами клиента]</p>
+            </blockquote>
+          </li>
+      </ul>
+    </section>
+
     <!-- Следующие блоки встают в ту же сетку: class="col-span-2", "col-span-3" и т.д. -->
 
   </main>

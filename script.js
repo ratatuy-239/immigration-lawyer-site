@@ -274,3 +274,25 @@ if ('IntersectionObserver' in window && !calmMotion) {
   });
   updatePinned();
 }
+
+// Галерея отзывов: стрелки листают по одной карточке
+const reviewsTrack = document.querySelector('.reviews__track');
+const reviewsPrev = document.querySelector('[data-reviews-prev]');
+const reviewsNext = document.querySelector('[data-reviews-next]');
+
+function reviewStep() {
+  const cards = reviewsTrack.children;
+  return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : reviewsTrack.clientWidth;
+}
+
+function updateReviewArrows() {
+  const max = reviewsTrack.scrollWidth - reviewsTrack.clientWidth;
+  reviewsPrev.disabled = reviewsTrack.scrollLeft <= 2;
+  reviewsNext.disabled = reviewsTrack.scrollLeft >= max - 2;
+}
+
+reviewsPrev.addEventListener('click', () => reviewsTrack.scrollBy({ left: -reviewStep(), behavior: 'smooth' }));
+reviewsNext.addEventListener('click', () => reviewsTrack.scrollBy({ left: reviewStep(), behavior: 'smooth' }));
+reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
+window.addEventListener('resize', updateReviewArrows);
+updateReviewArrows();

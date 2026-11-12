@@ -892,6 +892,210 @@ button.button {
   }
 }
 
+/* ---------- Отзывы: горизонтальная галерея ---------- */
+
+.reviews {
+  grid-column: 1 / -1;
+  padding: 24px 0 96px;
+  scroll-margin-top: var(--header-h);
+}
+
+.reviews__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.reviews__arrow {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+  color: #ffffff;
+  font: 400 22px / 1 var(--font);
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.reviews__arrow:hover {
+  background: var(--accent);
+}
+
+.reviews__arrow:disabled {
+  background: var(--text);
+  opacity: 0.25;
+  cursor: default;
+}
+
+.reviews__track {
+  display: flex;
+  gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+}
+
+.reviews__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Карточка шириной в две колонки сетки: на экране две с половиной */
+.review {
+  flex: 0 0 calc((100% - 4 * var(--gutter)) / 5 * 2 + var(--gutter));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  scroll-snap-align: start;
+}
+
+.review__who {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.review__facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.review__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review__facts dt {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.review__facts dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Сам отзыв: текст, видео или аудио */
+.review__media {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 190px;
+  margin: 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+
+.review__media--video {
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+}
+
+.review__media--text {
+  align-items: flex-start;
+  background: var(--bg);
+}
+
+.review__media--text p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.4;
+}
+
+.review__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.review__play::before {
+  content: "";
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.review__wave {
+  flex: 1;
+  height: 44px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent) 45%, var(--bg)) 0 3px,
+    transparent 3px 8px
+  );
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
+}
+
+.review__kind {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1180px) {
+  .review {
+    flex-basis: calc((100% - var(--gutter)) / 2);
+    padding: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .reviews {
+    padding-bottom: 64px;
+  }
+
+  .review {
+    flex-basis: 72%;
+  }
+}
+
+@media (max-width: 560px) {
+  .reviews__arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .review {
+    flex-basis: 88%;
+    padding: 20px;
+  }
+
+  .review__media {
+    min-height: 150px;
+  }
+}
+
 /* ---------- Тест «Какой тип ВНЖ подойдёт мне?» ---------- */
 
 .quiz {
