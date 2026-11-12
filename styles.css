@@ -14,6 +14,7 @@
   /* Шкала текста. Заголовки трёх уровней и всего два размера текста: обычный и мелкий. */
   --fs-h1: clamp(34px, 4.2vw, 64px);
   --fs-h2: clamp(26px, 2.8vw, 44px);
+  --fs-h2s: clamp(22px, 2vw, 30px); /* подзаголовок внутри раздела: «Консультация», «Делаю сам» */
   --fs-h3: clamp(18px, 1.5vw, 22px);
   --fs-text: 18px;
   --fs-small: 14px;
@@ -769,7 +770,15 @@ button.button {
 
 .process__title {
   grid-column: 1 / span 4;
-  margin-bottom: 40px;
+  margin-bottom: 80px;
+}
+
+/* Подзаголовок внутри раздела: на ступень меньше заголовка раздела */
+.subhead {
+  font-size: var(--fs-h2s);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 /* Маленькая метка-«таблетка» */
@@ -790,7 +799,7 @@ button.button {
 }
 
 /* Экран 1: консультация. Три колонки текста прямо на фоне страницы:
-   описание, как проходит, оплата */
+   описание с оплатой, как проходит, пример */
 .consult {
   grid-column: 1 / -1;
   display: grid;
@@ -804,11 +813,7 @@ button.button {
 }
 
 .consult__title {
-  margin: 20px 0 16px;
-  font-size: var(--fs-h2);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  margin: 18px 0 14px;
 }
 
 .consult__text {
@@ -856,9 +861,10 @@ button.button {
   font-weight: 700;
 }
 
-/* Пример: без подложки, с синей чертой слева */
+/* Пример в третьей колонке: без подложки, с синей чертой слева */
 .consult__case {
-  margin: 28px 0 0;
+  grid-column: 5 / -1;
+  margin: 0;
   padding-left: 20px;
   border-left: 2.5px solid var(--accent);
   font-size: var(--fs-small);
@@ -866,10 +872,10 @@ button.button {
 }
 
 .consult__pay {
-  grid-column: 5 / -1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-top: 36px;
 }
 
 .consult__pay-note {
@@ -880,19 +886,12 @@ button.button {
 }
 
 .consult__price {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   color: var(--accent);
-  font-size: var(--fs-h1);
+  font-size: var(--fs-h2);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.consult__pay .button {
-  align-self: stretch;
-  padding-inline: 12px;
-  white-space: normal;
-  text-align: center;
 }
 
 /* Фигурные стрелки между экранами. Линии нарисованы в SVG и тянутся на всю ширину сетки:
@@ -902,7 +901,11 @@ button.button {
   position: relative;
   grid-column: 1 / -1;
   height: 130px;
-  margin: 28px 0 32px;
+  margin: 72px 0 48px;
+}
+
+.connector--merge {
+  margin-bottom: 96px;
 }
 
 .connector svg {
@@ -932,9 +935,42 @@ button.button {
   transform: translateX(-50%) rotate(45deg);
 }
 
+/* Со скриптом линия не выезжает, а рисуется от начала к стрелке; наконечник и подпись
+   проявляются следом. Скрипт перед этим пересчитывает линии в пиксели (см. script.js). */
+.reveal-on .connector[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-on .connector path {
+  vector-effect: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.6, 0, 0.3, 1) 0.15s;
+}
+
+.reveal-on .connector.is-revealed path {
+  stroke-dashoffset: 0;
+}
+
+.reveal-on .connector__head,
+.reveal-on .connector__label {
+  opacity: 0;
+  transition: opacity 0.3s ease 1.2s;
+}
+
+.reveal-on .connector__label {
+  transition-delay: 0.2s;
+}
+
+.reveal-on .connector.is-revealed .connector__head,
+.reveal-on .connector.is-revealed .connector__label {
+  opacity: 1;
+}
+
 .connector__label {
   position: absolute;
-  left: calc(50% + 18px);
+  left: calc(2.5% + 18px);
   top: 0;
   margin: 0;
   color: var(--accent);
@@ -964,10 +1000,6 @@ button.button {
 
 .plan__title {
   margin: 0 0 14px;
-  font-size: var(--fs-h2);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
 }
 
 .plan__text {
@@ -983,8 +1015,9 @@ button.button {
   margin: 0 0 32px;
   padding: 0;
   list-style: none;
-  font-size: var(--fs-text);
-  line-height: 1.35;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
 }
 
 .plan__list--two {
@@ -993,7 +1026,7 @@ button.button {
 
 .plan__list li {
   position: relative;
-  padding-left: 32px;
+  padding-left: 28px;
 }
 
 /* Галочка */
@@ -1001,18 +1034,18 @@ button.button {
   content: "";
   position: absolute;
   left: 2px;
-  top: 0.2em;
-  width: 16px;
-  height: 9px;
-  border-left: 2.5px solid var(--accent);
-  border-bottom: 2.5px solid var(--accent);
+  top: 0.25em;
+  width: 13px;
+  height: 7px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
   transform: rotate(-45deg);
 }
 
 .plan__price {
   margin: auto 0 0;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bg));
   font-size: var(--fs-h3);
   font-weight: 700;
   line-height: 1.2;
@@ -1050,20 +1083,19 @@ button.button {
 
   .consult__main,
   .consult__how,
-  .consult__pay {
+  .consult__case {
     grid-column: 1 / -1;
     padding-right: 0;
-  }
-
-  .consult__pay .button {
-    align-self: flex-start;
-    padding-inline: 34px;
   }
 
   /* На узком экране пути идут друг под другом, поэтому стрелка одна и прямая */
   .connector {
     height: 72px;
-    margin: 20px 0 24px;
+    margin: 40px 0 28px;
+  }
+
+  .connector--merge {
+    margin-bottom: 56px;
   }
 
   .connector svg,
@@ -1102,12 +1134,6 @@ button.button {
   }
 }
 
-@media (max-width: 560px) {
-  .consult__pay .button {
-    align-self: stretch;
-  }
-}
-
 /* ---------- Финал схемы и отзывы: горизонтальная галерея ---------- */
 
 .reviews {
@@ -1136,24 +1162,42 @@ button.button {
   gap: 8px;
 }
 
+/* Рисованные синие стрелки вместо кнопок-кружков */
 .reviews__arrow {
-  width: 52px;
-  height: 52px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 48px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--text);
-  color: #ffffff;
-  font: 400 22px / 1 var(--font);
+  background: none;
   cursor: pointer;
-  transition: background-color 0.2s, opacity 0.2s;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.reviews__arrow:hover {
-  background: var(--accent);
+.reviews__arrow svg {
+  width: 56px;
+  height: 24px;
+  overflow: visible;
+}
+
+.reviews__arrow path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reviews__arrow[data-reviews-next]:hover:not(:disabled) {
+  transform: translateX(4px);
+}
+
+.reviews__arrow[data-reviews-prev]:hover:not(:disabled) {
+  transform: translateX(-4px);
 }
 
 .reviews__arrow:disabled {
-  background: var(--text);
   opacity: 0.25;
   cursor: default;
 }
@@ -1174,14 +1218,15 @@ button.button {
   display: none;
 }
 
-/* Широкая карточка на три колонки сетки: слева кто и с чем пришёл, справа сам отзыв */
+/* Карточка во всю ширину сетки, на экране один отзыв: слева кто и с чем пришёл (2 колонки),
+   справа сам отзыв (3 колонки). Соседние отзывы листаются стрелками. */
 .review {
-  flex: 0 0 calc((100% - 4 * var(--gutter)) / 5 * 3 + 2 * var(--gutter));
+  flex: 0 0 100%;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 28px;
-  min-height: 340px;
-  padding: 32px;
+  gap: var(--gutter);
+  min-height: 420px;
+  padding: 36px;
   border-radius: var(--radius);
   background: #ffffff;
   scroll-snap-align: start;
@@ -1302,14 +1347,12 @@ button.button {
 
 @media (max-width: 1180px) {
   .review {
-    flex-basis: 82%;
     padding: 24px;
   }
 }
 
 @media (max-width: 900px) {
   .review {
-    flex-basis: 88%;
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
@@ -1321,8 +1364,12 @@ button.button {
   }
 
   .reviews__arrow {
-    width: 44px;
+    width: 52px;
     height: 44px;
+  }
+
+  .reviews__arrow svg {
+    width: 40px;
   }
 
   .review {

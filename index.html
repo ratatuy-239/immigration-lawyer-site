@@ -210,8 +210,14 @@
       <article class="consult" data-reveal>
         <div class="consult__main">
           <p class="tag">Шаг 1</p>
-          <h3 class="consult__title">Консультация</h3>
+          <h3 class="subhead consult__title">Консультация</h3>
           <p class="consult__text">Час разговора. Вы рассказываете свою ситуацию, я&nbsp;задаю вопросы и&nbsp;подбираю путь. На&nbsp;выходе у&nbsp;вас подробный план по&nbsp;шагам: какие документы собрать, куда и&nbsp;когда подать, чего ждать.</p>
+
+          <div class="consult__pay">
+            <p class="consult__pay-note">Оплата единоразовая</p>
+            <p class="consult__price">90&nbsp;€</p>
+            <a class="button button--accent button--large" href="#contact">Заказать консультацию</a>
+          </div>
         </div>
 
         <!-- ЧЕРНОВИК: шаги и пример написаны по текстам сайта, их нужно сверить с Катей -->
@@ -222,21 +228,16 @@
             <li>Я&nbsp;задаю вопросы и&nbsp;называю варианты, которые подходят именно вам.</li>
             <li>Вместе выбираем путь, и&nbsp;я&nbsp;расписываю его по&nbsp;шагам.</li>
           </ol>
-          <p class="consult__case"><strong>Например.</strong> Вы заканчиваете итальянский вуз и&nbsp;хотите остаться работать. На&nbsp;консультации разберём, что подойдёт вам&nbsp;— ВНЖ на&nbsp;поиск работы или конвертация в&nbsp;рабочий,&nbsp;— и&nbsp;в&nbsp;каком порядке собирать документы.</p>
         </div>
 
-        <div class="consult__pay">
-          <p class="consult__pay-note">Оплата единоразовая</p>
-          <p class="consult__price">90&nbsp;€</p>
-          <a class="button button--accent button--large" href="#contact">Заказать консультацию</a>
-        </div>
+        <p class="consult__case"><strong>Например.</strong> Вы заканчиваете итальянский вуз и&nbsp;хотите остаться работать. На&nbsp;консультации разберём, что подойдёт вам&nbsp;— ВНЖ на&nbsp;поиск работы или конвертация в&nbsp;рабочий,&nbsp;— и&nbsp;в&nbsp;каком порядке собирать документы.</p>
       </article>
 
-      <!-- Линия от консультации расходится на две стрелки: к каждому из путей -->
+      <!-- Линия выходит из первой колонки и расходится на две стрелки: к каждому из путей -->
       <div class="connector" aria-hidden="true" data-reveal>
         <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-          <path d="M500,0 C500,75 25,45 25,120" />
-          <path d="M500,0 C500,60 425,60 425,120" />
+          <path pathLength="1" d="M25,0 L25,120" />
+          <path pathLength="1" d="M25,0 C25,75 425,45 425,120" />
         </svg>
         <span class="connector__head" style="--x: 2.5%"></span>
         <span class="connector__head connector__head--second" style="--x: 42.5%"></span>
@@ -246,7 +247,7 @@
       <!-- Экран 2: два пути, как тарифы -->
       <div class="plans">
         <article class="plan" data-reveal>
-          <h3 class="plan__title">Делаю сам</h3>
+          <h3 class="subhead plan__title">Делаю сам</h3>
           <p class="plan__text">План остаётся у&nbsp;вас, и&nbsp;по&nbsp;нему можно идти самостоятельно. Для успешной работы часто хватает одной консультации.</p>
           <ul class="plan__list">
             <li>Подробный план по&nbsp;шагам</li>
@@ -259,7 +260,7 @@
 
         <!-- ЧЕРНОВИК: состав сопровождения собран из слов заказчицы, сверить с Катей -->
         <article class="plan plan--wide" data-reveal>
-          <h3 class="plan__title">Продолжаю с&nbsp;Катей</h3>
+          <h3 class="subhead plan__title">Продолжаю с&nbsp;Катей</h3>
           <p class="plan__text">Вместо вас по&nbsp;инстанциям хожу&nbsp;я. Всё, что есть в&nbsp;«Делаю сам», и&nbsp;сверх этого:</p>
           <ul class="plan__list plan__list--two">
             <li>Сопровождение на&nbsp;всём пути</li>
@@ -276,8 +277,8 @@
       <!-- Две линии от путей сливаются в одну стрелку к общему финалу -->
       <div class="connector connector--merge" aria-hidden="true" data-reveal>
         <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-          <path d="M25,0 L25,120" />
-          <path d="M425,0 C425,65 25,35 25,100" />
+          <path pathLength="1" d="M25,0 L25,120" />
+          <path pathLength="1" d="M425,0 C425,65 25,35 25,100" />
         </svg>
         <span class="connector__head" style="--x: 2.5%"></span>
       </div>
@@ -292,8 +293,8 @@
           <p class="reviews__sub">Можно заказывать апероль.</p>
         </div>
         <div class="reviews__nav">
-          <button class="reviews__arrow" type="button" aria-label="Предыдущие отзывы" data-reviews-prev>←</button>
-          <button class="reviews__arrow" type="button" aria-label="Следующие отзывы" data-reviews-next>→</button>
+          <button class="reviews__arrow" type="button" aria-label="Предыдущий отзыв" data-reviews-prev><svg viewBox="0 0 56 24" aria-hidden="true"><path pathLength="1" d="M54,12 H3 M13,3 L3,12 L13,21" /></svg></button>
+          <button class="reviews__arrow" type="button" aria-label="Следующий отзыв" data-reviews-next><svg viewBox="0 0 56 24" aria-hidden="true"><path pathLength="1" d="M2,12 H53 M43,3 L53,12 L43,21" /></svg></button>
         </div>
       </div>
 

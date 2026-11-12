@@ -233,6 +233,31 @@ if ('IntersectionObserver' in window && !calmMotion) {
 
   revealItems.forEach((item) => revealObserver.observe(item));
 
+  // Линии-стрелки в схеме заданы в условных единицах 1000×120 и растянуты на ширину сетки.
+  // Чтобы линию можно было «рисовать», пересчитываем её в реальные пиксели блока.
+  const connectors = [...document.querySelectorAll('.connector svg')].map((svg) => ({
+    svg,
+    paths: [...svg.querySelectorAll('path')].map((path) => ({ path, d: path.getAttribute('d') })),
+  }));
+
+  function layoutConnectors() {
+    connectors.forEach(({ svg, paths }) => {
+      const width = svg.clientWidth;
+      const height = svg.clientHeight;
+      if (!width || !height) return;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.removeAttribute('preserveAspectRatio');
+      paths.forEach(({ path, d }) => {
+        path.setAttribute('d', d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (match, x, y) => (
+          `${((x * width) / 1000).toFixed(1)},${((y * height) / 120).toFixed(1)}`
+        )));
+      });
+    });
+  }
+
+  layoutConnectors();
+  window.addEventListener('resize', layoutConnectors);
+
   // Первый экран стоит на месте, пока прокручивается высота .intro.
   // До порога слева текст первого экрана, после — рассказ о Кате;
   // сама смена — это движение в styles.css, оно всегда доезжает до конца.
