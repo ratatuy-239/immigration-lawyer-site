@@ -297,42 +297,18 @@ reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
 window.addEventListener('resize', updateReviewArrows);
 updateReviewArrows();
 
-// Фоновое видео первого экрана: ролики идут подряд по кругу с плавным переходом
+// Ролики первого экрана: идут одновременно по кругу, замедленно
 const heroMedia = document.querySelector('.hero__media');
-const heroVideos = [...heroMedia.querySelectorAll('video')];
 const heroRate = Number(heroMedia.dataset.rate) || 1;
-const HERO_FADE = 0.4; // секунды, как transition в styles.css
 
-if (calmMotion) {
-  // «Уменьшение движения»: остаётся неподвижный первый кадр
-  heroVideos.forEach((video) => { video.autoplay = false; video.pause(); });
-} else if (heroVideos.length > 1) {
-  let heroCurrent = 0;
-
-  function showNextHeroVideo(from) {
-    if (from !== heroCurrent) return;
-    heroCurrent = (from + 1) % heroVideos.length;
-    const next = heroVideos[heroCurrent];
-    next.currentTime = 0;
-    next.play().catch(() => {});
-    next.classList.add('is-active');
-    heroVideos[from].classList.remove('is-active');
+heroMedia.querySelectorAll('video').forEach((video) => {
+  if (calmMotion) {
+    // «Уменьшение движения»: остаётся неподвижный первый кадр
+    video.autoplay = false;
+    video.pause();
+    return;
   }
-
-  heroVideos.forEach((video, index) => {
-    video.loop = false;
-    video.playbackRate = heroRate;
-    video.defaultPlaybackRate = heroRate;
-
-    // Следующий ролик стартует чуть раньше конца текущего и проявляется поверх
-    video.addEventListener('timeupdate', () => {
-      if (video.duration && video.duration - video.currentTime <= HERO_FADE * heroRate) showNextHeroVideo(index);
-    });
-    // Запасной вариант, если до конца ролика переход не сработал
-    video.addEventListener('ended', () => showNextHeroVideo(index));
-  });
-
-  heroVideos[0].play().catch(() => {});
-} else if (heroVideos.length === 1) {
-  heroVideos[0].playbackRate = heroRate;
-}
+  video.defaultPlaybackRate = heroRate;
+  video.playbackRate = heroRate;
+  video.play().catch(() => {});
+});
