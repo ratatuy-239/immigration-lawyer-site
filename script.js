@@ -256,12 +256,45 @@ if ('IntersectionObserver' in window && !calmMotion) {
     });
   }
 
+  // Первый экран стоит на месте, пока прокручивается высота .intro.
+  // До порога слева текст первого экрана, после — рассказ о Кате;
+  // сама смена — это движение в styles.css, оно всегда доезжает до конца.
+  const intro = document.querySelector('.intro');
+  const introPin = intro.querySelector('.hero');
+  const introTexts = intro.querySelector('.intro__texts');
+  const INTRO_SWITCH = 0.3; // доля прокрутки экрана, после которой текст меняется
+
+  function introDistance() {
+    return intro.offsetHeight - introPin.offsetHeight;
+  }
+
+  function updateIntro() {
+    let second = false;
+    if (pinQuery.matches) {
+      const stickTop = parseFloat(getComputedStyle(introPin).top) || 0;
+      const progress = (stickTop - introPin.parentElement.getBoundingClientRect().top) / introDistance();
+      second = progress >= INTRO_SWITCH;
+    }
+    introTexts.classList.toggle('is-second', second);
+  }
+
+  // Пункт меню «Обо мне»: прокручиваем до места, где уже виден рассказ
+  document.querySelectorAll('a[href="#about"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!pinQuery.matches) return;
+      event.preventDefault();
+      const start = intro.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: start + introDistance() * 0.65 });
+    });
+  });
+
   let pinFrame = 0;
   function requestPinUpdate() {
     if (pinFrame) return;
     pinFrame = requestAnimationFrame(() => {
       pinFrame = 0;
       updatePinned();
+      updateIntro();
     });
   }
 
@@ -271,8 +304,10 @@ if ('IntersectionObserver' in window && !calmMotion) {
     // При переходе в узкий режим показываем всё, чтобы ничего не осталось скрытым
     if (!pinQuery.matches) revealItems.forEach((item) => item.classList.add('is-revealed'));
     else updatePinned();
+    updateIntro();
   });
   updatePinned();
+  updateIntro();
 }
 
 // Галерея отзывов: стрелки листают по одной карточке

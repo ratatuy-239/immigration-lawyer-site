@@ -1,13 +1,13 @@
 /* ---------- Переменные ---------- */
 
 :root {
-  --bg: #f6f7fb;
-  --text: #0c1024;
-  --text-muted: #5a6078;
-  --accent: #0047ff;        /* синий электрик */
-  --accent-hover: #0036c7;
+  --bg: #f7f7f2;
+  --text: #252422;
+  --text-muted: #6f6d66;
+  --accent: #273be2;
+  --accent-hover: #1c2cb5;
   --on-accent: #ffffff;
-  --line: #e1e4ee;
+  --line: #e2e2da;
 
   --font: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -269,38 +269,90 @@ a {
   );
 }
 
-/* ---------- Первый и второй экраны ---------- */
-/* Оба стоят на одних и тех же линиях сетки и идут вплотную друг за другом:
-   слева две колонки текста, справа три колонки картинок.
-   Первый экран: текст + два ролика. Второй: рассказ о Кате + команда.
-   Первый экран ниже окна на --peek, поэтому второй выглядывает снизу. */
+/* ---------- Первый экран ---------- */
+/* Слева две колонки текста, справа два ролика на три колонки.
+   Текстов два, каждый высотой с экран: первый экран и рассказ о Кате.
+   Ролики прилипают под меню, а тексты слева прокручиваются мимо них. */
 
-.hero {
-  --peek: 150px;
+.intro {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  height: calc(100svh - var(--header-h) - var(--hero-top) - var(--peek));
-  min-height: 480px;
+}
+
+.hero {
+  --hero-h: max(calc(100svh - var(--header-h) - var(--hero-top) - var(--page-pad)), 480px);
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
   margin-top: var(--hero-top);
 }
 
-.hero__content {
+.intro__texts {
   grid-column: 1 / span 2;
+  padding-right: 24px;
+}
+
+/* Оба текста прижаты к низу своего экрана — на уровне нижнего края роликов */
+.hero__content,
+.about {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  padding: 0 24px 8px 0;
-  text-align: left;
+  min-height: var(--hero-h);
+  padding-bottom: 8px;
+}
+
+.about {
+  padding-top: 56px;
+  scroll-margin-top: calc(var(--header-h) + var(--hero-top));
 }
 
 .hero__media {
+  position: sticky;
+  top: calc(var(--header-h) + var(--hero-top));
   grid-column: 3 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gutter);
-  min-height: 0;
+  height: var(--hero-h);
+}
+
+/* Десктоп с включённым скриптом: весь первый экран стоит на месте, пока прокручивается
+   высота .intro. После небольшого холостого хода текст слева целиком уезжает вверх,
+   и на его место приезжает рассказ о Кате (класс is-second ставит script.js).
+   Половинных положений нет. Условие должно совпадать с pinQuery в script.js. */
+@media (min-width: 901px) and (min-height: 720px) {
+  .reveal-on .intro {
+    align-items: start;
+    height: calc(var(--header-h) + var(--hero-top) + var(--intro-h) + 90vh);
+    --intro-h: max(calc(100svh - var(--header-h) - var(--hero-top) - var(--page-pad)), 480px);
+  }
+
+  .reveal-on .hero {
+    position: sticky;
+    top: calc(var(--header-h) + var(--hero-top));
+    height: var(--hero-h);
+  }
+
+  .reveal-on .intro__texts {
+    height: var(--hero-h);
+    overflow: hidden;
+  }
+
+  .reveal-on .hero__content,
+  .reveal-on .about {
+    height: var(--hero-h);
+    min-height: 0;
+    padding-top: 0;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .reveal-on .intro__texts.is-second > * {
+    transform: translateY(-100%);
+  }
 }
 
 .hero__media video {
@@ -364,22 +416,7 @@ a {
   object-fit: cover;
 }
 
-/* ---------- Второй экран: о Кате (слева) и команда (справа) ---------- */
-
-.about,
-.team {
-  padding-top: 56px;
-  scroll-margin-top: var(--header-h);
-}
-
-.about {
-  grid-column: 1 / span 2;
-  padding-right: 24px;
-}
-
-.team {
-  grid-column: 3 / -1;
-}
+/* ---------- Рассказ о Кате: текст ---------- */
 
 .about__text {
   margin-top: 28px;
@@ -402,16 +439,28 @@ a {
   letter-spacing: -0.015em;
 }
 
-.team__title {
-  max-width: 16em;
+/* ---------- Команда ---------- */
+
+.team {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 48px;
+  padding-top: var(--section-gap);
+  scroll-margin-top: var(--header-h);
 }
 
-/* Четыре карточки с квадратными фото */
+.team__title {
+  grid-column: 1 / span 4;
+}
+
+/* Четыре карточки с квадратными фото на всю ширину сетки */
 .team__list {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px var(--gutter);
-  margin: 28px 0 0;
+  gap: 40px var(--gutter);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -1146,7 +1195,7 @@ button.button {
 }
 
 .quiz::backdrop {
-  background: rgba(12, 16, 36, 0.55);
+  background: rgba(37, 36, 34, 0.55);
 }
 
 .quiz__close {
@@ -1338,20 +1387,32 @@ button.button {
     grid-column: 1 / -1;
   }
 
-  /* Первый экран встаёт столбиком: текст, под ним два ролика рядом */
+  /* Первый экран встаёт столбиком: текст, два ролика рядом, рассказ о Кате.
+     Ничего не прилипает. */
   .hero {
-    height: auto;
-    min-height: 0;
     row-gap: var(--gutter);
   }
 
-  .hero__content {
+  .intro__texts {
+    display: contents;
+  }
+
+  .hero__content,
+  .about {
     grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .hero__content {
+    grid-row: 1;
     padding: 32px 0 8px;
   }
 
   .hero__media {
+    position: static;
     grid-column: 1 / -1;
+    grid-row: 2;
+    height: auto;
   }
 
   .hero__media video {
@@ -1359,11 +1420,23 @@ button.button {
     height: auto;
   }
 
-  /* Второй экран тоже столбиком: рассказ, под ним команда */
-  .about,
+  .about {
+    grid-row: 3;
+    padding: 56px 0 0;
+  }
+
   .team {
+    row-gap: 28px;
+  }
+
+  .team__title,
+  .team__list {
     grid-column: 1 / -1;
-    padding-right: 0;
+  }
+
+  .team__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
   }
 }
 

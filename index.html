@@ -40,32 +40,39 @@
   <!-- Чтобы увидеть колонки сетки, добавьте класс grid--debug: <main class="grid grid--debug"> -->
   <main class="grid">
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__content">
-        <h1 class="hero__title" id="hero-title">Ваш путь в&nbsp;Италию начинается здесь</h1>
-        <p class="hero__text">Любой переезд&nbsp;— это путешествие. Я&nbsp;пройду его вместе с&nbsp;вами: через бюрократию, подачу документов и&nbsp;бесконечные ожидания, до&nbsp;заветного пластика. Чтобы это путешествие вызывало воодушевление, а&nbsp;не&nbsp;стресс.</p>
-        <div class="hero__actions">
-          <a class="button button--accent button--large" href="#contact">Начать путь</a>
-          <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
-          <a class="button button--outline button--large" href="https://wa.me/" target="_blank" rel="noopener">Задать вопрос</a>
+    <!-- Первый экран. На десктопе он стоит на месте, а текст слева по прокрутке
+         целиком сменяется рассказом о Кате (см. styles.css и script.js).
+         На телефоне всё идёт подряд: текст, ролики, рассказ. -->
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="intro__texts">
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">Ваш путь в&nbsp;Италию начинается здесь</h1>
+            <p class="hero__text">Любой переезд&nbsp;— это путешествие. Я&nbsp;пройду его вместе с&nbsp;вами: через бюрократию, подачу документов и&nbsp;бесконечные ожидания, до&nbsp;заветного пластика. Чтобы это путешествие вызывало воодушевление, а&nbsp;не&nbsp;стресс.</p>
+            <div class="hero__actions">
+              <a class="button button--accent button--large" href="#contact">Начать путь</a>
+              <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
+              <a class="button button--outline button--large" href="https://wa.me/" target="_blank" rel="noopener">Задать вопрос</a>
+            </div>
+          </div>
+
+          <div class="about" id="about">
+            <h2 class="section-title about__title" id="about-title">Моё путешествие в&nbsp;Италию началось 10&nbsp;лет назад</h2>
+
+            <div class="about__text">
+              <p class="about__lead">Привет, я&nbsp;Катя. Десять лет назад я&nbsp;переехала в&nbsp;Пизу. Сейчас у&nbsp;меня итальянское гражданство, семья и&nbsp;планы на&nbsp;будущее.</p>
+              <p>Весь путь я&nbsp;прошла сама, а&nbsp;потом начала помогать другим. Стажировалась в&nbsp;иммиграционной полиции, помогала в&nbsp;судах, выручала друзей. Теперь это моя профессия: со&nbsp;мной в&nbsp;Италию переехали уже 900&nbsp;человек.</p>
+              <p>Иммиграция не&nbsp;обязана быть стрессом. Когда понятно, что делать и&nbsp;в&nbsp;каком порядке, она становится приключением с&nbsp;хорошим финалом: вы&nbsp;живёте в&nbsp;Италии, а&nbsp;в&nbsp;кошельке лежит ВНЖ.</p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Два вертикальных ролика: идут по кругу, без звука.
-           Скорость задаётся в data-rate (1 — обычная). -->
-      <div class="hero__media" aria-hidden="true" data-rate="0.7">
-        <video src="media/about.mp4" poster="media/about-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
-        <video src="media/hero.mp4" poster="media/hero-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 class="section-title about__title" id="about-title">Моё путешествие в&nbsp;Италию началось 10&nbsp;лет назад</h2>
-
-      <div class="about__text">
-        <p class="about__lead">Привет, я&nbsp;Катя. Десять лет назад я&nbsp;переехала в&nbsp;Пизу. Сейчас у&nbsp;меня итальянское гражданство, семья и&nbsp;планы на&nbsp;будущее.</p>
-        <p>Весь путь я&nbsp;прошла сама, а&nbsp;потом начала помогать другим. Стажировалась в&nbsp;иммиграционной полиции, помогала в&nbsp;судах, выручала друзей. Теперь это моя профессия: со&nbsp;мной в&nbsp;Италию переехали уже 900&nbsp;человек.</p>
-        <p>Иммиграция не&nbsp;обязана быть стрессом. Когда понятно, что делать и&nbsp;в&nbsp;каком порядке, она становится приключением с&nbsp;хорошим финалом: вы&nbsp;живёте в&nbsp;Италии, а&nbsp;в&nbsp;кошельке лежит ВНЖ.</p>
+        <!-- Два вертикальных ролика: идут по кругу, без звука.
+             Скорость задаётся в data-rate (1 — обычная). -->
+        <div class="hero__media" aria-hidden="true" data-rate="0.7">
+          <video src="media/about.mp4" poster="media/about-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
+          <video src="media/hero.mp4" poster="media/hero-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
+        </div>
       </div>
     </section>
 
