@@ -269,20 +269,24 @@ a {
   );
 }
 
-/* ---------- Первый экран ---------- */
-/* Слева текст на фоне страницы (3 колонки), справа вертикальный ролик (2 колонки). */
+/* ---------- Первый и второй экраны ---------- */
+/* Оба стоят на одних и тех же линиях сетки и идут вплотную друг за другом:
+   слева две колонки текста, справа три колонки картинок.
+   Первый экран: текст + два ролика. Второй: рассказ о Кате + команда.
+   Первый экран ниже окна на --peek, поэтому второй выглядывает снизу. */
 
 .hero {
+  --peek: 150px;
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  height: calc(100svh - var(--header-h) - var(--hero-top) - var(--page-pad));
-  min-height: 520px;
+  height: calc(100svh - var(--header-h) - var(--hero-top) - var(--peek));
+  min-height: 480px;
   margin-top: var(--hero-top);
 }
 
 .hero__content {
-  grid-column: 1 / span 3;
+  grid-column: 1 / span 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -292,7 +296,10 @@ a {
 }
 
 .hero__media {
-  grid-column: 4 / -1;
+  grid-column: 3 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
   min-height: 0;
 }
 
@@ -328,15 +335,6 @@ a {
 
 /* ---------- Общее для разделов ---------- */
 
-.about,
-.team {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: 48px;
-  scroll-margin-top: var(--header-h);
-}
-
 .section-title {
   margin: 0;
   font-size: var(--fs-h2);
@@ -366,42 +364,27 @@ a {
   object-fit: cover;
 }
 
-/* ---------- О Кате ---------- */
+/* ---------- Второй экран: о Кате (слева) и команда (справа) ---------- */
 
-.about {
-  /* Заголовок и текст вместе прижаты к низу блока — на уровне нижнего края видео */
-  grid-template-rows: 1fr auto;
-  padding-top: var(--section-gap);
+.about,
+.team {
+  padding-top: 56px;
+  scroll-margin-top: var(--header-h);
 }
 
-.about__title {
-  grid-column: 1 / span 3;
-  grid-row: 1;
-  align-self: end;
+.about {
+  grid-column: 1 / span 2;
+  padding-right: 24px;
+}
+
+.team {
+  grid-column: 3 / -1;
 }
 
 .about__text {
-  grid-column: 1 / span 3;
-  grid-row: 2;
-  align-self: end;
-  max-width: 40em;
+  margin-top: 28px;
   font-size: var(--fs-text);
   line-height: 1.5;
-}
-
-/* Фото справа, на всю высоту блока */
-.about__photo {
-  position: relative;
-  grid-column: 4 / -1;
-  grid-row: 1 / span 2;
-  min-height: 520px;
-  aspect-ratio: 4 / 5;
-}
-
-/* Ролик заполняет блок и не растягивает его по высоте */
-.about__photo video {
-  position: absolute;
-  inset: 0;
 }
 
 .about__text p {
@@ -414,36 +397,28 @@ a {
 
 .about__text .about__lead {
   margin-bottom: 1.4em;
-  font-size: var(--fs-text);
   font-weight: 500;
-  line-height: 1.22;
+  line-height: 1.3;
   letter-spacing: -0.015em;
 }
 
-/* ---------- Команда ---------- */
-
-.team {
-  padding-top: calc(var(--section-gap) * 0.6);
-}
-
 .team__title {
-  grid-column: 1 / span 4;
+  max-width: 16em;
 }
 
-/* Четыре карточки на всю ширину сетки */
+/* Четыре карточки с квадратными фото */
 .team__list {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px var(--gutter);
-  margin: 0;
+  gap: 32px var(--gutter);
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .member__photo {
-  aspect-ratio: 3 / 4;
-  margin-bottom: 18px;
+  aspect-ratio: 1;
+  margin-bottom: 16px;
 }
 
 .member__name {
@@ -1363,7 +1338,7 @@ button.button {
     grid-column: 1 / -1;
   }
 
-  /* Первый экран встаёт столбиком: текст, под ним ролик */
+  /* Первый экран встаёт столбиком: текст, под ним два ролика рядом */
   .hero {
     height: auto;
     min-height: 0;
@@ -1380,32 +1355,15 @@ button.button {
   }
 
   .hero__media video {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 9 / 16;
     height: auto;
   }
 
+  /* Второй экран тоже столбиком: рассказ, под ним команда */
   .about,
   .team {
-    row-gap: 28px;
-  }
-
-  .about__title,
-  .about__photo,
-  .about__text,
-  .team__title,
-  .team__list {
     grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .about__photo {
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-  }
-
-  .team__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
+    padding-right: 0;
   }
 }
 
@@ -1423,7 +1381,7 @@ button.button {
   }
 
   .team__list {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 
