@@ -290,6 +290,57 @@ if ('IntersectionObserver' in window && !calmMotion) {
     });
   });
 
+  // Колёсико и тачпад: с первого экрана любая прокрутка, даже очень сильная,
+  // приводит ровно к рассказу о Кате и не дальше. Пока идёт смена текста (INTRO_HOLD),
+  // остаток инерции гасится. Обратно — так же, по одному шагу.
+  const INTRO_HOLD = 900; // мс
+  let introHoldUntil = 0;
+
+  function introPositions() {
+    const stickTop = parseFloat(getComputedStyle(introPin).top) || 0;
+    const base = Math.max(0, intro.getBoundingClientRect().top + window.scrollY - stickTop);
+    const distance = introDistance();
+    return {
+      first: base,
+      threshold: base + distance * INTRO_SWITCH,
+      second: base + distance * 0.65,
+    };
+  }
+
+  function introGo(top) {
+    introHoldUntil = performance.now() + INTRO_HOLD;
+    window.scrollTo({ top, behavior: 'instant' });
+    updateIntro();
+  }
+
+  window.addEventListener('wheel', (event) => {
+    if (!pinQuery.matches || event.ctrlKey || quiz.open) return;
+
+    if (performance.now() < introHoldUntil) {
+      event.preventDefault();
+      return;
+    }
+
+    const y = window.scrollY;
+    const { first, threshold, second } = introPositions();
+    const down = event.deltaY > 0;
+    const up = event.deltaY < 0;
+
+    if (down && y < threshold) {
+      // с первого текста вниз → рассказ о Кате
+      event.preventDefault();
+      introGo(second);
+    } else if (up && y >= threshold && y <= second + 2) {
+      // с рассказа вверх → первый текст
+      event.preventDefault();
+      introGo(first);
+    } else if (up && y > second && y + event.deltaY < second) {
+      // возвращаемся снизу страницы: останавливаемся на рассказе, а не пролетаем к началу
+      event.preventDefault();
+      introGo(second);
+    }
+  }, { passive: false });
+
   let pinFrame = 0;
   function requestPinUpdate() {
     if (pinFrame) return;
