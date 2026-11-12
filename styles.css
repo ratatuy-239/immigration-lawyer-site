@@ -345,7 +345,7 @@ a {
 /* ---------- О Кате ---------- */
 
 .about {
-  /* Заголовок занимает свою высоту, текст встаёт сразу под ним */
+  /* Заголовок сверху, текст прижат к низу блока — на уровне нижнего края видео */
   grid-template-rows: auto 1fr;
   padding-top: var(--section-gap);
 }
@@ -358,7 +358,7 @@ a {
 .about__text {
   grid-column: 1 / span 3;
   grid-row: 2;
-  align-self: start;
+  align-self: end;
   max-width: 40em;
   font-size: var(--fs-text);
   line-height: 1.5;
