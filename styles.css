@@ -17,6 +17,7 @@
   --fs-h3: clamp(18px, 1.5vw, 22px);
   --fs-text: 18px;
   --fs-small: 14px;
+  --fs-menu: 16px; /* пункты меню, кнопка и язык в шапке */
 
   --columns: 5;
   --gutter: 24px;
@@ -148,24 +149,10 @@ a {
 }
 
 .logo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  white-space: nowrap;
-}
-
-.logo__name {
   font-weight: 700;
   font-size: var(--fs-h3);
-  line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.logo__sub {
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* На десктопе nav «растворяется», и его части встают в строку шапки:
@@ -185,27 +172,18 @@ a {
 
 .site-header > .button {
   order: 2;
+  font-size: var(--fs-menu);
 }
 
 .lang {
   order: 3;
-  display: flex;
-  gap: 10px;
-  font-size: var(--fs-text);
+  font-size: var(--fs-menu);
   font-weight: 600;
-}
-
-.lang__item {
-  color: var(--text-muted);
   transition: color 0.2s;
 }
 
-.lang__item[href]:hover {
+.lang[href]:hover {
   color: var(--accent);
-}
-
-.lang__item.is-current {
-  color: var(--text);
 }
 
 .burger {
@@ -213,7 +191,7 @@ a {
 }
 
 .nav__list a {
-  font-size: var(--fs-text);
+  font-size: var(--fs-menu);
   font-weight: 500;
   white-space: nowrap;
   transition: color 0.2s;
@@ -1319,7 +1297,7 @@ button.button {
 
 /* ---------- Адаптив ---------- */
 
-@media (max-width: 1320px) {
+@media (max-width: 1180px) {
   .site-header {
     gap: 12px;
   }
@@ -1347,8 +1325,10 @@ button.button {
   }
 
   .lang {
+    display: block;
     padding-top: 18px;
     border-top: 1px solid var(--line);
+    font-size: var(--fs-h3);
   }
 
   .nav__list a {
@@ -1433,7 +1413,7 @@ button.button {
   :root {
     --columns: 1;
     --page-pad: 20px;
-    --header-h: 72px;
+    --header-h: 60px;
     --section-gap: 84px;
     --hero-top: 16px;
   }
@@ -1446,11 +1426,6 @@ button.button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Подпись под логотипом переносится на две строки, чтобы шапка помещалась */
-  .logo__sub {
-    max-width: 9em;
-    white-space: normal;
-  }
 
   .site-header .button {
     padding: 10px 16px;
