@@ -14,16 +14,25 @@
 <body>
 
   <header class="site-header" id="top">
-    <a class="logo" href="#top">Катя Минич</a>
+    <a class="logo" href="#top">
+      <span class="logo__name">Катя Минич</span>
+      <span class="logo__sub">иммиграционный помощник</span>
+    </a>
 
     <nav class="nav" id="nav" aria-label="Основное меню">
       <ul class="nav__list">
+        <li><a href="#about">Обо мне</a></li>
         <li><a href="#vnzh">Виды ВНЖ</a></li>
         <li><a href="#process">Как устроена работа</a></li>
         <li><a href="#reviews">Отзывы</a></li>
-        <li><a href="#team">Команда</a></li>
         <li><a href="#services">Дополнительные услуги</a></li>
       </ul>
+
+      <!-- Переключатель языка. Английской версии пока нет: когда появится, добавить к En href. -->
+      <div class="lang" role="group" aria-label="Язык сайта">
+        <a class="lang__item" lang="en" hreflang="en" aria-disabled="true">En</a>
+        <span class="lang__item is-current" aria-current="true">Ru</span>
+      </div>
     </nav>
 
     <a class="button button--accent" href="#contact">Связаться</a>

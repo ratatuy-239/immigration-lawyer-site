@@ -148,22 +148,68 @@ a {
 }
 
 .logo {
-  font-weight: 700;
-  font-size: var(--fs-h3);
-  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   white-space: nowrap;
 }
 
+.logo__name {
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.logo__sub {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* На десктопе nav «растворяется», и его части встают в строку шапки:
+   пункты меню, кнопка «Связаться», переключатель языка. */
 .nav {
-  margin-left: auto;
+  display: contents;
 }
 
 .nav__list {
+  order: 1;
   display: flex;
   gap: 28px;
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
+}
+
+.site-header > .button {
+  order: 2;
+}
+
+.lang {
+  order: 3;
+  display: flex;
+  gap: 10px;
+  font-size: var(--fs-text);
+  font-weight: 600;
+}
+
+.lang__item {
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.lang__item[href]:hover {
+  color: var(--accent);
+}
+
+.lang__item.is-current {
+  color: var(--text);
+}
+
+.burger {
+  order: 4;
 }
 
 .nav__list a {
@@ -1273,7 +1319,7 @@ button.button {
 
 /* ---------- Адаптив ---------- */
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .site-header {
     gap: 12px;
   }
@@ -1297,6 +1343,12 @@ button.button {
   .nav__list {
     flex-direction: column;
     gap: 0;
+    margin: 0;
+  }
+
+  .lang {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
   }
 
   .nav__list a {
@@ -1381,7 +1433,7 @@ button.button {
   :root {
     --columns: 1;
     --page-pad: 20px;
-    --header-h: 60px;
+    --header-h: 72px;
     --section-gap: 84px;
     --hero-top: 16px;
   }
@@ -1394,8 +1446,10 @@ button.button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .logo {
-    font-size: var(--fs-h3);
+  /* Подпись под логотипом переносится на две строки, чтобы шапка помещалась */
+  .logo__sub {
+    max-width: 9em;
+    white-space: normal;
   }
 
   .site-header .button {
