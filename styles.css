@@ -731,23 +731,27 @@ button.button {
   color: var(--accent);
 }
 
-.quiz__result {
-  margin: 0 0 12px;
-  color: var(--accent);
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+.quiz__option--variant strong,
+.quiz__option--variant span {
+  display: block;
 }
 
-.quiz__text {
-  margin: 0 0 12px;
-  font-size: 19px;
-  line-height: 1.4;
+.quiz__option--variant strong {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.quiz__option--variant span {
+  font-size: 16px;
+  font-weight: 400;
 }
 
 .quiz__note {
-  margin: 0 0 28px;
+  margin: 20px 0 28px;
   color: var(--text-muted);
   font-size: 16px;
   line-height: 1.4;

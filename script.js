@@ -43,41 +43,74 @@ tabs.forEach((tab, index) => {
   });
 });
 
-// Тест «Какой тип ВНЖ подойдёт мне?»
-// Черновая логика: два вопроса, ответ ведёт к карточке на странице.
-// result — это id карточки без приставки «opt-»; название и описание берутся из неё.
-const QUIZ = {
-  move: {
-    tab: 'tab-move',
-    question: 'Что лучше всего описывает вашу ситуацию?',
+// Тест «Какой ВНЖ мне подходит»
+// Черновик: пять вопросов, в конце список подходящих карточек со страницы.
+const QUESTIONS = [
+  {
+    key: 'where',
+    text: 'Где вы сейчас?',
+    answers: [['italy', 'В Италии'], ['eu', 'В другой стране ЕС'], ['outside', 'За пределами ЕС']],
+  },
+  {
+    key: 'plan',
+    text: 'Что вы планируете делать в Италии?',
     answers: [
-      ['Буду учиться: вуз, языковые курсы или академия', 'study'],
-      ['Меня берёт на работу итальянский работодатель', 'work'],
-      ['У меня высшее образование и контракт в Италии', 'bluecard'],
-      ['Работаю удалённо на зарубежную компанию или клиентов', 'nomad'],
-      ['Я фрилансер или предприниматель и хочу работать в Италии на себя', 'self'],
-      ['Живу на пассивный доход и не планирую работать в Италии', 'elettiva'],
-      ['Еду к супругу, родителю или ребёнку, который уже живёт в Италии', 'family'],
-      ['Вкладываю в итальянскую компанию или запускаю свой проект', 'investor'],
-      ['Еду по приглашению университета или исследовательского центра', 'research'],
+      ['study', 'Учиться'],
+      ['work', 'Работать по найму'],
+      ['self', 'Работать на себя или удалённо'],
+      ['income', 'Жить на свои доходы'],
+      ['family', 'Переехать к семье'],
     ],
   },
-  here: {
-    tab: 'tab-here',
-    question: 'Что вам нужно сделать?',
-    answers: [
-      ['Хочу продлить ВНЖ вовремя и без разрыва в статусе', 'renewal'],
-      ['Хочу сменить основание, например с учёбы на работу', 'conversion'],
-      ['Я супруг или родственник гражданина Италии или резидента', 'family-reasons'],
-      ['У меня диплом итальянского вуза, хочу остаться и найти работу', 'after-study'],
-      ['Прошу международную защиту, опекаю ребёнка или прохожу лечение', 'special'],
-      ['Давно живу в Италии и хочу подаваться на постоянный статус', 'longterm'],
-    ],
+  {
+    key: 'doc',
+    text: 'Есть ли у вас уже итальянский документ?',
+    answers: [['none', 'Нет'], ['tourist', 'Туристическая виза'], ['student', 'Студенческий ВНЖ'], ['other', 'Другой ВНЖ']],
   },
-};
+  {
+    key: 'relatives',
+    text: 'Есть ли в Италии близкие родственники с гражданством или ВНЖ?',
+    answers: [['yes', 'Да'], ['no', 'Нет']],
+  },
+  {
+    key: 'language',
+    text: 'Говорите ли вы по-итальянски или по-английски на уровне B2?',
+    answers: [['yes', 'Да'], ['no', 'Нет']],
+  },
+];
+
+// Какие карточки показать в результате. Возвращает id карточек без приставки «opt-».
+// ЧЕРНОВАЯ ЛОГИКА, её нужно согласовать с Катей:
+// — есть итальянский ВНЖ → варианты из группы «Уже в Италии», иначе из «Хочу переехать»;
+// — дальше выбор по планам; родственники в Италии добавляют семейный вариант;
+// — ответы «Где вы сейчас?» и про язык пока на результат не влияют.
+function pickVariants({ plan, doc, relatives }) {
+  const hasPermit = doc === 'student' || doc === 'other';
+  let variants;
+
+  if (hasPermit) {
+    if (plan === 'family') variants = ['family-reasons'];
+    else if (doc === 'student' && plan === 'study') variants = ['renewal'];
+    else if (doc === 'student' && (plan === 'work' || plan === 'self')) variants = ['after-study', 'conversion'];
+    else variants = ['conversion', 'renewal'];
+    if (relatives === 'yes') variants.push('family-reasons');
+  } else {
+    variants = {
+      study: ['study', 'research'],
+      work: ['work', 'bluecard'],
+      self: ['nomad', 'self'],
+      income: ['elettiva'],
+      family: ['family'],
+    }[plan];
+    if (relatives === 'yes') variants.push('family');
+  }
+
+  return [...new Set(variants)];
+}
 
 const quiz = document.getElementById('quiz');
 const quizBody = document.getElementById('quiz-body');
+let quizAnswers = {};
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -93,69 +126,75 @@ function quizButton(className, text, onClick) {
   return button;
 }
 
-function renderQuiz(step, heading, answers, onBack) {
+function quizHeading(text) {
+  const heading = el('h2', 'quiz__heading', text);
+  heading.id = 'quiz-heading';
+  return heading;
+}
+
+function showQuestion(index) {
+  const question = QUESTIONS[index];
   const list = el('ul', 'quiz__options');
-  answers.forEach(([label, onPick]) => {
+
+  question.answers.forEach(([value, label]) => {
     const item = el('li');
-    item.append(quizButton('quiz__option', label, onPick));
+    item.append(quizButton('quiz__option', label, () => {
+      quizAnswers[question.key] = value;
+      if (index + 1 < QUESTIONS.length) showQuestion(index + 1);
+      else showResult();
+    }));
     list.append(item);
   });
 
-  const title = el('h2', 'quiz__heading', heading);
-  title.id = 'quiz-heading';
-  quizBody.replaceChildren(el('p', 'quiz__step', step), title, list);
-  if (onBack) quizBody.append(quizButton('quiz__link', '← Назад', onBack));
-}
-
-function showWhere() {
-  renderQuiz('Вопрос 1 из 2', 'Где вы сейчас?', [
-    ['Только собираюсь переехать в Италию', () => showSituation('move')],
-    ['Уже живу в Италии', () => showSituation('here')],
-  ]);
-}
-
-function showSituation(branch) {
-  const { question, answers } = QUIZ[branch];
-  renderQuiz(
-    'Вопрос 2 из 2',
-    question,
-    answers.map(([label, result]) => [label, () => showResult(branch, result)]),
-    showWhere,
+  quizBody.replaceChildren(
+    el('p', 'quiz__step', `Вопрос ${index + 1} из ${QUESTIONS.length}`),
+    quizHeading(question.text),
+    list,
   );
+  if (index > 0) quizBody.append(quizButton('quiz__link', '← Назад', () => showQuestion(index - 1)));
 }
 
-function showResult(branch, result) {
-  const row = document.getElementById(`opt-${result}`);
+function showResult() {
+  const list = el('ul', 'quiz__options');
 
-  const title = el('h2', 'quiz__result', row.querySelector('.card__title').textContent);
-  title.id = 'quiz-heading';
+  pickVariants(quizAnswers).forEach((id) => {
+    const card = document.getElementById(`opt-${id}`);
+    const button = quizButton('quiz__option quiz__option--variant', '', () => {
+      quiz.close();
+      selectTab(document.getElementById(card.closest('.help__panel').getAttribute('aria-labelledby')));
+      card.scrollIntoView({ block: 'center' });
+    });
+    button.append(
+      el('strong', '', card.querySelector('.card__title').textContent),
+      el('span', '', card.querySelector('.card__text').textContent),
+    );
+    const item = el('li');
+    item.append(button);
+    list.append(item);
+  });
 
   const actions = el('div', 'quiz__actions');
   const book = el('a', 'button button--accent button--large', 'Записаться на консультацию');
   book.href = '#contact';
   book.addEventListener('click', () => quiz.close());
-  actions.append(
-    book,
-    quizButton('quiz__link', 'Показать в списке', () => {
-      quiz.close();
-      selectTab(document.getElementById(QUIZ[branch].tab));
-      row.scrollIntoView({ block: 'center' });
-    }),
-    quizButton('quiz__link', 'Пройти заново', showWhere),
-  );
+  actions.append(book, quizButton('quiz__link', 'Пройти заново', startQuiz));
 
   quizBody.replaceChildren(
-    el('p', 'quiz__step', 'Похоже, вам подойдёт'),
-    title,
-    el('p', 'quiz__text', row.querySelector('.card__text').textContent),
-    el('p', 'quiz__note', 'Это предварительный ответ. Точный вариант подберём на консультации.'),
+    quizHeading('Вам могут подойти:'),
+    list,
+    el('p', 'quiz__note', 'Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.'),
     actions,
   );
 }
 
+function startQuiz() {
+  quizAnswers = {};
+  showQuestion(0);
+}
+
 document.querySelectorAll('[data-quiz-open]').forEach((button) => {
   button.addEventListener('click', () => {
-    showWhere();
+    startQuiz();
     quiz.showModal();
   });
 });
