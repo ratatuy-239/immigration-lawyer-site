@@ -231,7 +231,7 @@ a {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  align-items: end;
+  align-items: center;
   min-height: calc(100svh - var(--header-h) - var(--page-pad));
   border-radius: var(--radius);
   overflow: hidden;
@@ -257,8 +257,9 @@ a {
 
 .hero__content {
   position: relative;
-  grid-column: 1 / span 4;
+  grid-column: 1 / -1;
   padding: 56px;
+  text-align: center;
 }
 
 .hero__eyebrow {
@@ -280,7 +281,7 @@ a {
 
 .hero__text {
   max-width: 34em;
-  margin: 28px 0 36px;
+  margin: 28px auto 36px;
   font-size: clamp(17px, 1.45vw, 22px);
   line-height: 1.45;
 }
@@ -288,6 +289,7 @@ a {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -337,20 +339,23 @@ a {
 }
 
 .about__title {
-  grid-column: 1 / span 4;
-}
-
-.about__photo {
-  grid-column: 1 / span 2;
-  aspect-ratio: 4 / 5;
+  grid-column: 2 / span 2;
+  grid-row: 1;
+  font-size: clamp(30px, 3.5vw, 58px);
 }
 
 .about__text {
-  grid-column: 3 / -1;
-  align-self: end;
-  max-width: 42em;
-  font-size: clamp(17px, 1.35vw, 21px);
+  grid-column: 2 / span 2;
+  grid-row: 2;
+  font-size: clamp(16px, 1.3vw, 20px);
   line-height: 1.5;
+}
+
+/* Фото справа, на всю высоту блока */
+.about__photo {
+  grid-column: 4 / span 1;
+  grid-row: 1 / span 2;
+  min-height: 420px;
 }
 
 .about__text p {
@@ -363,7 +368,7 @@ a {
 
 .about__text .about__lead {
   margin-bottom: 1.4em;
-  font-size: clamp(22px, 2.1vw, 34px);
+  font-size: clamp(20px, 1.75vw, 28px);
   font-weight: 500;
   line-height: 1.22;
   letter-spacing: -0.015em;
@@ -380,19 +385,12 @@ a {
   grid-column: 1 / span 4;
 }
 
-.team__subtitle {
-  grid-column: 1 / span 1;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: clamp(16px, 1.3vw, 20px);
-  line-height: 1.35;
-}
-
+/* Четыре карточки на всю ширину сетки */
 .team__list {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: subgrid;
-  row-gap: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px var(--gutter);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -508,20 +506,18 @@ a {
   .about__photo,
   .about__text,
   .team__title,
-  .team__subtitle,
   .team__list {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .about__photo {
+    min-height: 0;
     aspect-ratio: 4 / 3;
   }
 
-  .team__subtitle {
-    max-width: 26em;
-  }
-
   .team__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 32px;
   }
 }
@@ -536,6 +532,10 @@ a {
 
   .col-span-1 {
     grid-column: 1 / -1;
+  }
+
+  .team__list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .logo {
@@ -556,7 +556,7 @@ a {
   }
 
   .hero__text {
-    margin: 18px 0 24px;
+    margin: 18px auto 24px;
   }
 
   .hero__actions {
