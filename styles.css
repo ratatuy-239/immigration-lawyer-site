@@ -238,7 +238,7 @@ a {
 }
 
 /* ---------- Первый экран ---------- */
-/* Слева текст на фоне страницы (2 колонки), справа два вертикальных ролика (3 колонки). */
+/* Слева текст на фоне страницы (3 колонки), справа вертикальный ролик (2 колонки). */
 
 .hero {
   grid-column: 1 / -1;
@@ -249,7 +249,7 @@ a {
 }
 
 .hero__content {
-  grid-column: 1 / span 2;
+  grid-column: 1 / span 3;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -259,10 +259,7 @@ a {
 }
 
 .hero__media {
-  grid-column: 3 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
+  grid-column: 4 / -1;
   min-height: 0;
 }
 
@@ -1289,7 +1286,7 @@ button.button {
     grid-column: 1 / -1;
   }
 
-  /* Первый экран встаёт столбиком: текст, под ним два ролика рядом */
+  /* Первый экран встаёт столбиком: текст, под ним ролик */
   .hero {
     height: auto;
     min-height: 0;
@@ -1306,7 +1303,7 @@ button.button {
   }
 
   .hero__media video {
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 4 / 5;
     height: auto;
   }
 

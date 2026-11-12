@@ -297,7 +297,7 @@ reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
 window.addEventListener('resize', updateReviewArrows);
 updateReviewArrows();
 
-// Ролики первого экрана: идут одновременно по кругу, замедленно
+// Ролик первого экрана: идёт по кругу, замедленно
 const heroMedia = document.querySelector('.hero__media');
 const heroRate = Number(heroMedia.dataset.rate) || 1;
 
