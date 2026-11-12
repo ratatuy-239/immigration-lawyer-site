@@ -489,66 +489,92 @@ button.button {
   color: var(--on-accent);
 }
 
-/* Список: название слева, пояснение справа */
-.help__panel,
-.options,
-.option,
-.options-head {
+.help__panel {
   grid-column: 1 / -1;
+}
+
+/* Мозаика из карточек разного размера. Размер и цвет задаются модификаторами:
+   card--wide (2 колонки), card--w3 (3 колонки), card--tall (2 ряда), card--big (2×2);
+   card--white, card--tint, card--sky, card--accent. */
+.mosaic {
   display: grid;
-  grid-template-columns: subgrid;
-}
-
-.help__panel[hidden] {
-  display: none;
-}
-
-.options-head {
-  padding-bottom: 14px;
-  color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.options-head span:first-child,
-.option__title {
-  grid-column: 1 / span 2;
-}
-
-.options-head span:last-child,
-.option__text {
-  grid-column: 3 / -1;
-}
-
-.options {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(210px, auto);
+  grid-auto-flow: dense;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
 }
 
-.option {
-  align-items: baseline;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px 24px;
+  border-radius: 20px;
+  background: #ffffff;
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
-.option__title {
-  margin: 0;
-  font-size: clamp(20px, 1.9vw, 30px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+.card--wide { grid-column: span 2; }
+.card--w3   { grid-column: span 3; }
+.card--tall { grid-row: span 2; }
+.card--big  { grid-column: span 2; grid-row: span 2; }
+
+.card--white { background: #ffffff; }
+.card--tint  { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+.card--sky   { background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+
+.card--accent {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.option__text {
-  max-width: 34em;
+.card__title {
   margin: 0;
-  font-size: clamp(17px, 1.4vw, 21px);
+  font-size: clamp(20px, 1.75vw, 27px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card__text {
+  max-width: 24em;
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.4;
+}
+
+.card--big {
+  padding: 30px 32px 32px;
+}
+
+.card--big .card__title {
+  font-size: clamp(30px, 3.6vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.card--big .card__text {
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.card--accent .card__text {
+  margin-top: auto;
+}
+
+@media (max-width: 1180px) {
+  .card {
+    padding: 18px 18px 20px;
+  }
+
+  /* Переносы только в узких карточках на одну колонку */
+  .card:not(.card--wide, .card--w3, .card--big) .card__text {
+    hyphens: auto;
+  }
 }
 
 @media (max-width: 900px) {
@@ -558,9 +584,7 @@ button.button {
   }
 
   .help__title,
-  .help__intro,
-  .option__title,
-  .option__text {
+  .help__intro {
     grid-column: 1 / -1;
   }
 
@@ -568,13 +592,19 @@ button.button {
     margin-top: 8px;
   }
 
-  .options-head {
-    display: none;
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(170px, auto);
   }
 
-  .option {
-    row-gap: 6px;
-    padding: 18px 0;
+  .card--w3,
+  .card--big {
+    grid-column: span 2;
+  }
+
+  .card--tall,
+  .card--big {
+    grid-row: auto;
   }
 }
 
@@ -588,6 +618,25 @@ button.button {
     flex: 1;
     padding: 12px 8px;
     font-size: 15px;
+  }
+
+  .mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 8px;
+  }
+
+  .card,
+  .card--wide,
+  .card--w3,
+  .card--big {
+    grid-column: auto;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .card--accent {
+    gap: 16px;
   }
 }
 
