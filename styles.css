@@ -425,6 +425,306 @@ a {
   line-height: 1.45;
 }
 
+/* ---------- С чем я помогаю (виды ВНЖ) ---------- */
+
+.help {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 40px;
+  padding: 24px 0 96px;
+  scroll-margin-top: var(--header-h);
+}
+
+.help__title {
+  grid-column: 1 / span 3;
+}
+
+.help__intro {
+  grid-column: 1 / span 3;
+}
+
+.help__intro p {
+  max-width: 30em;
+  margin: 0 0 28px;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.4;
+}
+
+button.button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Переключатель ситуации */
+.tabs {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+
+.tabs__tab {
+  padding: 16px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 600 clamp(16px, 1.4vw, 20px) / 1.2 var(--font);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tabs__tab:hover {
+  color: var(--accent);
+}
+
+.tabs__tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Список: название слева, пояснение справа */
+.help__panel,
+.options,
+.option,
+.options-head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.help__panel[hidden] {
+  display: none;
+}
+
+.options-head {
+  padding-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.options-head span:first-child,
+.option__title {
+  grid-column: 1 / span 2;
+}
+
+.options-head span:last-child,
+.option__text {
+  grid-column: 3 / -1;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.option {
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.option__title {
+  margin: 0;
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.option__text {
+  max-width: 34em;
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .help {
+    row-gap: 28px;
+    padding-bottom: 64px;
+  }
+
+  .help__title,
+  .help__intro,
+  .option__title,
+  .option__text {
+    grid-column: 1 / -1;
+  }
+
+  .tabs {
+    margin-top: 8px;
+  }
+
+  .options-head {
+    display: none;
+  }
+
+  .option {
+    row-gap: 6px;
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    justify-self: stretch;
+    display: flex;
+  }
+
+  .tabs__tab {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Тест «Какой тип ВНЖ подойдёт мне?» ---------- */
+
+.quiz {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 44px 40px 40px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--text);
+  overflow: auto;
+}
+
+.quiz::backdrop {
+  background: rgba(12, 16, 36, 0.55);
+}
+
+.quiz__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 26px / 1 var(--font);
+  cursor: pointer;
+}
+
+.quiz__close:hover {
+  background: var(--line);
+}
+
+.quiz__step {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.quiz__heading {
+  margin: 0 48px 24px 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.quiz__options {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz__option {
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: 500 17px / 1.35 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.quiz__option:hover {
+  background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.quiz__link {
+  margin-top: 20px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 500 16px / 1.2 var(--font);
+  cursor: pointer;
+}
+
+.quiz__link:hover {
+  color: var(--accent);
+}
+
+.quiz__result {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.quiz__text {
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.quiz__note {
+  margin: 0 0 28px;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.quiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.quiz__actions .quiz__link {
+  margin-top: 0;
+}
+
+@media (max-width: 560px) {
+  .quiz {
+    padding: 36px 20px 24px;
+  }
+
+  .quiz__actions .button {
+    width: 100%;
+  }
+}
+
 /* ---------- Адаптив ---------- */
 
 @media (max-width: 1180px) {
