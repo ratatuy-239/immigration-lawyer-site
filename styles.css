@@ -23,7 +23,8 @@
 
   --columns: 5;
   --gutter: 24px;
-  --page-pad: clamp(40px, 5vw, 96px);
+  --site-width: 1440px; /* на очень широких экранах содержимое не шире этого и стоит по центру */
+  --page-pad: max(clamp(40px, 5vw, 96px), calc((100vw - var(--site-width)) / 2));
   --header-h: 76px;
   --radius: 20px;
   --button-radius: 20px;      /* большая кнопка */
@@ -404,6 +405,17 @@ a {
   text-wrap: balance;
 }
 
+/* Надстрочник: мелкая подпись над заголовком */
+.overline {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* Заглушка под фотографию */
 .photo {
   display: flex;
@@ -464,55 +476,86 @@ a {
 }
 
 /* ---------- Адвокат и специалисты ---------- */
-/* Слева фото адвоката на две колонки. Справа на три колонки: сверху рассказ об адвокате,
-   снизу, по нижнему краю фото, — список специалистов. */
+/* Слева небольшое фото адвоката на одну колонку, рядом рассказ о нём на две колонки,
+   справа на две колонки — список специалистов. */
 
 .team {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
+  align-items: start;
   padding-top: var(--section-gap);
   scroll-margin-top: var(--header-h);
 }
 
 .team__photo {
-  grid-column: 1 / span 2;
+  grid-column: 1 / span 1;
   aspect-ratio: 4 / 5;
 }
 
 .team__body {
-  grid-column: 3 / -1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
 }
 
-.team__name {
-  margin: 24px 0 0;
-  color: var(--accent);
-  font-size: var(--fs-h3);
+.team__lawyer,
+.team__experts {
+  grid-column: span 2;
+}
+
+.team__lawyer {
+  padding-right: 24px;
+}
+
+/* В блоке три размера текста: надстрочник и пояснения (мелкий), имя адвоката (подзаголовок),
+   всё остальное — основной текст. */
+.team__title {
+  margin: 0;
+  font-size: var(--fs-h2s);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.team__title .overline {
+  margin-bottom: 14px;
+}
+
+.team__sub {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Ссылка на профиль адвоката: тем же мелким текстом, с тонким подчёркиванием */
+.team__link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.team__link:hover {
+  color: var(--accent);
 }
 
 .team__text {
   max-width: 36em;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: var(--fs-text);
   line-height: 1.45;
 }
 
+/* Надстрочник над списком специалистов — на одной линии с надстрочником слева */
 .team__lead {
-  max-width: 30em;
-  margin: 0 0 20px;
-  font-size: var(--fs-text);
-  font-weight: 500;
-  line-height: 1.45;
+  margin: 0 0 14px;
 }
 
-/* Список специалистов: строки через тонкие линии, название слева, пояснение справа */
+/* Список специалистов: строки через тонкие линии, пояснение мелким текстом под названием */
 .experts {
   margin: 0;
   padding: 0;
@@ -522,19 +565,17 @@ a {
 
 .experts li {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 32px;
-  padding: 14px 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
   line-height: 1.3;
 }
 
 .experts strong {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--fs-text);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .experts__note {
@@ -542,7 +583,6 @@ a {
   color: var(--text-muted);
   font-size: var(--fs-small);
   line-height: 1.4;
-  text-align: right;
 }
 
 /* ---------- Способы переезда и требования ---------- */
@@ -777,18 +817,7 @@ a {
 }
 
 @media (max-width: 1180px) {
-  .way {
-    grid-column: span 6;
-    grid-row: auto;
-  }
-
-  /* В двух столбцах длинная карточка занимает два ряда, рядом с ней встают две короткие */
-  .ways--compact .way--tall3 {
-    grid-row: span 2;
-  }
-}
-
-@media (max-width: 900px) {
+  /* Переключатель не помещается рядом с подводкой: встаёт под неё */
   .help__title,
   .help__intro,
   .tabs {
@@ -800,7 +829,18 @@ a {
     justify-self: start;
     margin-top: 8px;
   }
+
+  .way {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  /* В двух столбцах длинная карточка занимает два ряда, рядом с ней встают две короткие */
+  .ways--compact .way--tall3 {
+    grid-row: span 2;
+  }
 }
+
 
 @media (max-width: 560px) {
   .way {
@@ -1092,18 +1132,42 @@ a {
   border-color: var(--on-accent);
 }
 
-/* Базовое появление по прокрутке для всех экранов: блок с атрибутом data-reveal
-   проявляется и поднимается на 32 px, когда доезжает до экрана. Класс reveal-on ставит
-   script.js; без скрипта и при «уменьшении движения» всё видно сразу. */
+/* Появление по прокрутке на всех экранах: блок с атрибутом data-reveal плавно проявляется
+   и выезжает слева на 24 px, когда доезжает до экрана; соседние блоки идут друг за другом.
+   Класс reveal-on ставит script.js; без скрипта и при «уменьшении движения» всё видно сразу. */
 .reveal-on [data-reveal] {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateX(-24px);
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .reveal-on [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
+}
+
+/* Окно теста тоже появляется плавно */
+@media (prefers-reduced-motion: no-preference) {
+  .quiz[open] {
+    animation: quiz-in 0.35s ease;
+  }
+
+  .quiz[open]::backdrop {
+    animation: quiz-fade 0.35s ease;
+  }
+}
+
+@keyframes quiz-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes quiz-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -1839,16 +1903,25 @@ div.quiz__option:hover {
   }
 
   .team {
-    row-gap: 32px;
+    row-gap: 28px;
   }
 
-  .team__photo,
+  .team__photo {
+    grid-column: 1 / -1;
+    width: min(220px, 60%);
+  }
+
   .team__body {
     grid-column: 1 / -1;
+    display: block;
   }
 
-  .team__body {
-    gap: 40px;
+  .team__lawyer {
+    padding-right: 0;
+  }
+
+  .team__experts {
+    margin-top: 40px;
   }
 }
 
@@ -1862,14 +1935,6 @@ div.quiz__option:hover {
 
   .col-span-1 {
     grid-column: 1 / -1;
-  }
-
-  .experts li {
-    flex-direction: column;
-  }
-
-  .experts__note {
-    text-align: left;
   }
 
   .site-header .button {

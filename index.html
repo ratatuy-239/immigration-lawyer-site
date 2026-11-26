@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
 
@@ -49,16 +49,16 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__photo" aria-hidden="true"><span>Фото</span></div>
 
-      <ul class="hero__stats">
+      <ul class="hero__stats" data-reveal>
         <li><strong>2000+</strong> <span>успешных кейсов по&nbsp;переезду</span></li>
         <li><strong>10&nbsp;лет</strong> <span>живу и&nbsp;работаю в&nbsp;Италии</span></li>
       </ul>
 
-      <p class="hero__text">За&nbsp;час разберём вашу ситуацию и&nbsp;составим план: какой ВНЖ подходит, какие документы собрать, куда и&nbsp;когда подавать.</p>
+      <p class="hero__text" data-reveal>За&nbsp;час разберём вашу ситуацию и&nbsp;составим план: какой ВНЖ подходит, какие документы собрать, куда и&nbsp;когда подавать.</p>
 
-      <h1 class="hero__title" id="hero-title">До&nbsp;переезда в&nbsp;Италию&nbsp;— одна консультация</h1>
+      <h1 class="hero__title" id="hero-title" data-reveal>До&nbsp;переезда в&nbsp;Италию&nbsp;— одна консультация</h1>
 
-      <div class="hero__actions">
+      <div class="hero__actions" data-reveal>
         <a class="button button--accent button--large" href="#contact">Записаться на&nbsp;консультацию</a>
         <a class="button button--ghost button--large" href="#vnzh">Список услуг</a>
       </div>
@@ -75,19 +75,19 @@
 
     <!-- Адвокат и специалисты. Слева фото адвоката, справа рассказ о нём,
          ниже — список специалистов, которых Катя подключает под задачу.
-         TODO: подставить фото адвоката (Катя пришлёт). -->
+         Фото адвоката — media/lawyer.png: человек вырезан из фона, подложку даёт блок .photo. -->
     <section class="team" id="team" aria-labelledby="team-title">
-      <div class="photo team__photo" data-reveal role="img" aria-label="Фото адвоката Якопо Предилетто"><span>Фото</span></div>
+      <div class="photo team__photo" data-reveal><img src="media/lawyer.png" alt="Адвокат Якопо Предилетто" width="400" height="400" loading="lazy"></div>
 
       <div class="team__body">
         <div class="team__lawyer" data-reveal>
-          <h2 class="section-title" id="team-title">Со&nbsp;мной работает адвокат</h2>
-          <p class="team__name">Якопо Предилетто <span lang="it">(Avv.&nbsp;Jacopo Prediletto)</span></p>
+          <h2 class="team__title" id="team-title"><span class="overline">Со&nbsp;мной работает адвокат</span> Якопо Предилетто</h2>
+          <p class="team__sub"><span lang="it">Avv.&nbsp;Jacopo Prediletto</span> · <a class="team__link" href="https://www.linkedin.com/in/jacopo-prediletto-94a479112/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">&nbsp;↗</span></a></p>
           <p class="team__text">Член Коллегии адвокатов Пизы, сотрудничает с&nbsp;юридической фирмой <span lang="it">Studio Legale Virgone</span>. Окончил юридический факультет Пизанского университета, затем учился в&nbsp;Высшей школе Святой Анны и&nbsp;в&nbsp;римском университете LUISS. Ведёт уголовные и&nbsp;гражданские дела, а&nbsp;в&nbsp;иммиграционном праве помогает с&nbsp;ВНЖ, международной защитой, воссоединением семьи и&nbsp;гражданством Италии.</p>
         </div>
 
         <div class="team__experts" data-reveal>
-          <p class="team__lead">Если задача выходит за&nbsp;рамки моих знаний, я&nbsp;подключаю проверенных специалистов:</p>
+          <p class="overline team__lead">Подключаю проверенных специалистов</p>
           <ul class="experts">
               <li><strong>Бухгалтер</strong></li>
               <li><strong>Геометр (<span lang="it">geometra</span>)</strong> <span class="experts__note">технический специалист по&nbsp;недвижимости: планы, кадастр, согласования</span></li>
@@ -117,15 +117,15 @@
       </div>
 
       <div class="help__panel" role="tabpanel" id="panel-move" aria-labelledby="tab-move">
-        <ul class="ways ways--compact" data-reveal>
-          <li class="way way--w3" id="opt-study">
+        <ul class="ways ways--compact">
+          <li class="way way--w3" id="opt-study" data-reveal>
             <h3 class="way__title">Студенческая виза в&nbsp;Италию</h3>
             <ul class="way__list">
               <li>английский или итальянский не&nbsp;ниже B2;</li>
               <li>источник дохода: работа, личный пассивный доход или спонсор&nbsp;— близкий родственник.</li>
             </ul>
           </li>
-          <li class="way way--w3 way--tall" id="opt-nomad">
+          <li class="way way--w3 way--tall" id="opt-nomad" data-reveal>
             <h3 class="way__title">Виза цифрового кочевника</h3>
             <p class="way__sub" lang="en">Digital Nomad</p>
             <!-- TODO: Кате подтвердить сроки опыта 5 и 3 года: взяты из требований итальянских консульств к визе Nomadi digitali. -->
@@ -134,7 +134,7 @@
               <li>доход от&nbsp;удалённой работы от&nbsp;26&nbsp;000&nbsp;евро в&nbsp;год.</li>
             </ul>
           </li>
-          <li class="way way--w3" id="opt-self">
+          <li class="way way--w3" id="opt-self" data-reveal>
             <h3 class="way__title">ВНЖ для самозанятых</h3>
             <p class="way__sub" lang="it">Lavoro autonomo</p>
             <ul class="way__list">
@@ -143,7 +143,7 @@
               <li>подтверждённый опыт работы.</li>
             </ul>
           </li>
-          <li class="way way--w3 way--tall way--dark" id="opt-family">
+          <li class="way way--w3 way--tall way--dark" id="opt-family" data-reveal>
             <h3 class="way__title">Воссоединение семьи по&nbsp;визе&nbsp;D</h3>
             <p class="way__sub" lang="it">Ricongiungimento familiare</p>
             <!-- TODO: Кате подтвердить, чьи прописка и доход имеются в виду. Гражданство отнесено к родственнику в Италии, а не к заявителю: так устроены консульские списки документов. -->
@@ -154,22 +154,22 @@
             </ul>
             <p class="way__text">Если родственник получил визу&nbsp;D для учёбы или работы, вы&nbsp;можете оформить визу сопровождающего&nbsp;— <span lang="it">D&nbsp;al&nbsp;seguito</span>.</p>
           </li>
-          <li class="way way--w3" id="opt-work">
+          <li class="way way--w3" id="opt-work" data-reveal>
             <h3 class="way__title">Рабочая виза: работа по&nbsp;найму</h3>
             <p class="way__sub" lang="it">Lavoro subordinato</p>
             <p class="way__text">Работодатель в&nbsp;Италии, который готов оформить для вас <span lang="it">nulla osta al&nbsp;lavoro</span>&nbsp;— разрешение на&nbsp;работу иностранца.</p>
           </li>
-          <li class="way way--w3" id="opt-elettiva">
+          <li class="way way--w3" id="opt-elettiva" data-reveal>
             <h3 class="way__title">ВНЖ для финансово независимых</h3>
             <p class="way__sub" lang="it">Residenza elettiva</p>
             <p class="way__text">Подтверждённый пассивный доход от&nbsp;31&nbsp;000&nbsp;евро в&nbsp;год.</p>
             <p class="way__note">Все члены семьи могут податься на&nbsp;эту визу одновременно.</p>
           </li>
-          <li class="way way--w3" id="opt-protection">
+          <li class="way way--w3" id="opt-protection" data-reveal>
             <h3 class="way__title">Международная защита</h3>
             <p class="way__text">Условия обсуждаю на&nbsp;личной консультации.</p>
           </li>
-          <li class="way way--w9 way--strip way--accent">
+          <li class="way way--w9 way--strip way--accent" data-reveal>
             <div>
               <h3 class="way__title">Не&nbsp;знаю, что выбрать</h3>
               <p class="way__text">Ответьте на&nbsp;несколько вопросов&nbsp;— покажу подходящие варианты.</p>
@@ -181,11 +181,11 @@
 
       <div class="help__panel" role="tabpanel" id="panel-here" aria-labelledby="tab-here" hidden>
         <ul class="ways ways--compact">
-          <li class="way way--w3" id="opt-renewal">
+          <li class="way way--w3" id="opt-renewal" data-reveal>
             <h3 class="way__title">Продление ВНЖ и&nbsp;конвертация</h3>
             <p class="way__text">Продление <span lang="it">permesso di&nbsp;soggiorno</span> или смена основания ВНЖ.</p>
           </li>
-          <li class="way way--w3 way--tall" id="opt-first">
+          <li class="way way--w3 way--tall" id="opt-first" data-reveal>
             <h3 class="way__title">Первые документы</h3>
             <ul class="way__list">
               <li><strong lang="it">Codice fiscale</strong>&nbsp;— налоговый номер: без него не&nbsp;снять жильё, не&nbsp;открыть счёт и&nbsp;не&nbsp;подписать договор.</li>
@@ -193,7 +193,7 @@
               <li><strong>Прописка (<span lang="it">residenza</span>) и&nbsp;<span lang="it">carta d'identità</span></strong>&nbsp;— итальянское удостоверение личности.</li>
             </ul>
           </li>
-          <li class="way way--w3 way--tall3 way--dark" id="opt-cohesion">
+          <li class="way way--w3 way--tall3 way--dark" id="opt-cohesion" data-reveal>
             <h3 class="way__title">Воссоединение с&nbsp;родственником внутри Италии</h3>
             <p class="way__sub" lang="it">Coesione familiare</p>
             <p class="way__text">Требования зависят от&nbsp;гражданства родственника:</p>
@@ -203,30 +203,30 @@
               <li>гражданин Италии&nbsp;— родство не&nbsp;дальше второй степени. Доход необязателен, но&nbsp;будет плюсом.</li>
             </ul>
           </li>
-          <li class="way way--w3" id="opt-partita">
+          <li class="way way--w3" id="opt-partita" data-reveal>
             <h3 class="way__title"><span lang="it">Partita IVA</span></h3>
             <p class="way__text">Регистрация ИП: открытие, выбор налогового режима, первые счета.</p>
           </li>
-          <li class="way way--w3" id="opt-pmzh">
+          <li class="way way--w3" id="opt-pmzh" data-reveal>
             <h3 class="way__title">ПМЖ и&nbsp;гражданство Италии</h3>
             <!-- TODO: строка-пояснение черновая, сверить с Катей -->
             <p class="way__text">Проверю, подходите&nbsp;ли вы&nbsp;по&nbsp;срокам и&nbsp;условиям, и&nbsp;помогу собрать и&nbsp;подать документы.</p>
           </li>
-          <li class="way way--w3" id="opt-taxes">
+          <li class="way way--w3" id="opt-taxes" data-reveal>
             <h3 class="way__title">Консультации по&nbsp;налогам</h3>
             <!-- TODO: строка-пояснение черновая, сверить с Катей -->
             <p class="way__text">Разберём с&nbsp;бухгалтером, какие налоги и&nbsp;декларации касаются вашей ситуации.</p>
           </li>
-          <li class="way way--w3" id="opt-nesud">
+          <li class="way way--w3" id="opt-nesud" data-reveal>
             <h3 class="way__title">Справки о&nbsp;несудимости в&nbsp;Италии</h3>
             <!-- TODO: строка-пояснение черновая, сверить с Катей -->
             <p class="way__text">Помогу запросить справку для ВНЖ, гражданства или работы.</p>
           </li>
-          <li class="way way--w3" id="opt-idoneita">
+          <li class="way way--w3" id="opt-idoneita" data-reveal>
             <h3 class="way__title"><span lang="it">Idoneità alloggiativa</span></h3>
             <p class="way__text">Справка о&nbsp;том, что жильё подходит для проживания по&nbsp;площади и&nbsp;санитарным нормам.</p>
           </li>
-          <li class="way way--w3" id="opt-admission">
+          <li class="way way--w3" id="opt-admission" data-reveal>
             <h3 class="way__title">Поступление в&nbsp;учебные заведения Италии</h3>
             <!-- TODO: строка-пояснение черновая, сверить с Катей -->
             <p class="way__text">Помогу выбрать программу, подготовить документы и&nbsp;подать заявку.</p>
@@ -319,26 +319,26 @@
         </div>
       </div>
 
-      <ul class="reviews__track" data-reveal tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
-          <li class="review review--text">
+      <ul class="reviews__track" tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
+          <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
             <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--video">
+          <li class="review review--video" data-reveal>
             <span class="review__kind">Видео</span>
             <span class="review__play" aria-hidden="true"></span>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--text">
+          <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
             <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--audio">
+          <li class="review review--audio" data-reveal>
             <span class="review__kind">Аудио</span>
             <div class="review__sound" aria-hidden="true">
               <span class="review__play"></span>
@@ -347,25 +347,25 @@
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--text">
+          <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
             <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--video">
+          <li class="review review--video" data-reveal>
             <span class="review__kind">Видео</span>
             <span class="review__play" aria-hidden="true"></span>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--text">
+          <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
             <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--text">
+          <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
             <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
@@ -423,6 +423,6 @@
     <div class="quiz__body" id="quiz-body"></div>
   </dialog>
 
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=46"></script>
 </body>
 </html>

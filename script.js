@@ -283,12 +283,12 @@ if ('IntersectionObserver' in window && !calmMotion) {
     let order = 0;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.style.transitionDelay = `${order * 120}ms`;
+      entry.target.style.transitionDelay = `${Math.min(order, 6) * 90}ms`;
       order += 1;
       entry.target.classList.add('is-revealed');
       revealObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.1 });
 
   revealItems.forEach((item) => revealObserver.observe(item));
 }
