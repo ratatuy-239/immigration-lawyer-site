@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
 
@@ -36,256 +36,277 @@
       <span></span><span></span><span></span>
     </button>
   </header>
+  <!-- На первом экране меню скрыто; прячем его сразу, до загрузки основного скрипта -->
+  <script>document.getElementById('top').classList.add('is-over-hero');</script>
 
   <!-- Чтобы увидеть колонки сетки, добавьте класс grid--debug: <main class="grid grid--debug"> -->
   <main class="grid">
 
-    <!-- Первый экран. На десктопе он стоит на месте, а текст слева по прокрутке
-         целиком сменяется рассказом о Кате (см. styles.css и script.js).
-         На телефоне всё идёт подряд: текст, ролики, рассказ. -->
-    <section class="intro" aria-labelledby="hero-title">
-      <div class="hero">
-        <div class="intro__texts">
-          <div class="hero__content">
-            <h1 class="hero__title" id="hero-title">Ваш путь в&nbsp;Италию начинается здесь</h1>
-            <p class="hero__text">Любой переезд&nbsp;— это путешествие. Я&nbsp;пройду его вместе с&nbsp;вами: через бюрократию, подачу документов и&nbsp;бесконечные ожидания, до&nbsp;заветного пластика. Чтобы это путешествие вызывало воодушевление, а&nbsp;не&nbsp;стресс.</p>
-            <div class="hero__actions">
-              <a class="button button--accent button--large" href="#contact">Начать путь</a>
-              <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
-              <a class="button button--outline button--large" href="https://wa.me/" target="_blank" rel="noopener">Задать вопрос</a>
-            </div>
-          </div>
+    <!-- Первый экран: фотография во всю ширину, текст лежит поверх неё.
+         Вверху слева цифры, вверху справа короткое описание, внизу заголовок и кнопки.
+         Чтобы подставить фото, положите внутрь .hero__photo тег <img src="media/…" alt="">
+         вместо <span>Фото</span>. Затемнение для читаемости текста уже есть в стилях. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__photo" aria-hidden="true"><span>Фото</span></div>
 
-          <div class="about" id="about">
-            <h2 class="section-title about__title" id="about-title">Моё путешествие в&nbsp;Италию началось 10&nbsp;лет назад</h2>
+      <ul class="hero__stats">
+        <li><strong>2000+</strong> <span>успешных кейсов по&nbsp;переезду</span></li>
+        <li><strong>10&nbsp;лет</strong> <span>живу и&nbsp;работаю в&nbsp;Италии</span></li>
+      </ul>
 
-            <div class="about__text">
-              <p class="about__lead">Привет, я&nbsp;Катя. Десять лет назад я&nbsp;переехала в&nbsp;Пизу. Сейчас у&nbsp;меня итальянское гражданство, семья и&nbsp;планы на&nbsp;будущее.</p>
-              <p>Весь путь я&nbsp;прошла сама, а&nbsp;потом начала помогать другим. Стажировалась в&nbsp;иммиграционной полиции, помогала в&nbsp;судах, выручала друзей. Теперь это моя профессия: со&nbsp;мной в&nbsp;Италию переехали уже 900&nbsp;человек.</p>
-              <p>Иммиграция не&nbsp;обязана быть стрессом. Когда понятно, что делать и&nbsp;в&nbsp;каком порядке, она становится приключением с&nbsp;хорошим финалом: вы&nbsp;живёте в&nbsp;Италии, а&nbsp;в&nbsp;кошельке лежит ВНЖ.</p>
-            </div>
-          </div>
+      <p class="hero__text">За&nbsp;час разберём вашу ситуацию и&nbsp;составим план: какой ВНЖ подходит, какие документы собрать, куда и&nbsp;когда подавать.</p>
+
+      <h1 class="hero__title" id="hero-title">До&nbsp;переезда в&nbsp;Италию&nbsp;— одна консультация</h1>
+
+      <div class="hero__actions">
+        <a class="button button--accent button--large" href="#contact">Записаться на&nbsp;консультацию</a>
+        <a class="button button--ghost button--large" href="#vnzh">Список услуг</a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="section-title about__title" data-reveal id="about-title">Привет, меня зовут Екатерина Минич, я&nbsp;иммиграционный консультант в&nbsp;Пизе</h2>
+
+      <div class="about__text" data-reveal>
+        <p>Уже больше пяти лет помогаю переезжать в&nbsp;Италию, за&nbsp;это время у&nbsp;меня набралось более 2000&nbsp;успешных кейсов. Всё, что я&nbsp;предлагаю клиентам, уже много раз проверено на&nbsp;практике.</p>
+        <p>По&nbsp;образованию я&nbsp;специалист по&nbsp;миграции: окончила магистратуру Пизанского университета по&nbsp;программе «Управление миграцией» (<span lang="it">Governance delle migrazioni</span>). Два года я&nbsp;работала помощником в&nbsp;иммиграционном отделе квестуры Пизы. Благодаря этому я&nbsp;знаю процесс с&nbsp;обеих сторон: и&nbsp;как документы подаёт заявитель, и&nbsp;как их&nbsp;рассматривают.</p>
+      </div>
+    </section>
+
+    <!-- Адвокат и специалисты. Слева фото адвоката, справа рассказ о нём,
+         ниже — список специалистов, которых Катя подключает под задачу.
+         TODO: подставить фото адвоката (Катя пришлёт). -->
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="photo team__photo" data-reveal role="img" aria-label="Фото адвоката Якопо Предилетто"><span>Фото</span></div>
+
+      <div class="team__body">
+        <div class="team__lawyer" data-reveal>
+          <h2 class="section-title" id="team-title">Со&nbsp;мной работает адвокат</h2>
+          <p class="team__name">Якопо Предилетто <span lang="it">(Avv.&nbsp;Jacopo Prediletto)</span></p>
+          <p class="team__text">Член Коллегии адвокатов Пизы, сотрудничает с&nbsp;юридической фирмой <span lang="it">Studio Legale Virgone</span>. Окончил юридический факультет Пизанского университета, затем учился в&nbsp;Высшей школе Святой Анны и&nbsp;в&nbsp;римском университете LUISS. Ведёт уголовные и&nbsp;гражданские дела, а&nbsp;в&nbsp;иммиграционном праве помогает с&nbsp;ВНЖ, международной защитой, воссоединением семьи и&nbsp;гражданством Италии.</p>
         </div>
 
-        <!-- Два вертикальных ролика: идут по кругу, без звука.
-             Скорость задаётся в data-rate (1 — обычная). -->
-        <div class="hero__media" aria-hidden="true" data-rate="0.7">
-          <video src="media/about.mp4" poster="media/about-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
-          <video class="hero__video--graded" src="media/hero.mp4" poster="media/hero-poster.jpg" muted playsinline autoplay loop preload="auto"></video>
+        <div class="team__experts" data-reveal>
+          <p class="team__lead">Если задача выходит за&nbsp;рамки моих знаний, я&nbsp;подключаю проверенных специалистов:</p>
+          <ul class="experts">
+              <li><strong>Бухгалтер</strong></li>
+              <li><strong>Геометр (<span lang="it">geometra</span>)</strong> <span class="experts__note">технический специалист по&nbsp;недвижимости: планы, кадастр, согласования</span></li>
+              <li><strong>Консультанты по&nbsp;недвижимости</strong></li>
+              <li><strong>Присяжный переводчик</strong></li>
+              <li><strong>Агент по&nbsp;легализации документов</strong></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="team" id="team" aria-labelledby="team-title">
-      <h2 class="section-title team__title" data-reveal id="team-title">Я&nbsp;работаю вместе с&nbsp;командой специалистов</h2>
-
-      <ul class="team__list">
-        <li class="member" data-reveal>
-          <div class="photo member__photo" role="img" aria-label="Фото ассистента"><span>Фото</span></div>
-          <h3 class="member__name">[Имя]</h3>
-          <p class="member__role">Ассистент</p>
-          <p class="member__text">Отвечает на&nbsp;сообщения и&nbsp;записывает на&nbsp;консультации.</p>
-        </li>
-        <li class="member" data-reveal>
-          <div class="photo member__photo" role="img" aria-label="Фото адвоката"><span>Фото</span></div>
-          <h3 class="member__name">[Имя]</h3>
-          <p class="member__role">Иммиграционный адвокат</p>
-          <p class="member__text">Подключается в&nbsp;сложных случаях и&nbsp;при отказах.</p>
-        </li>
-        <li class="member" data-reveal>
-          <div class="photo member__photo" role="img" aria-label="Фото специалиста по недвижимости"><span>Фото</span></div>
-          <h3 class="member__name">[Имя]</h3>
-          <p class="member__role">Специалист по&nbsp;недвижимости</p>
-          <p class="member__text">Помогает найти квартиру и&nbsp;проверить договор аренды, по&nbsp;которому можно прописаться.</p>
-        </li>
-        <li class="member" data-reveal>
-          <div class="photo member__photo" role="img" aria-label="Фото переводчика"><span>Фото</span></div>
-          <h3 class="member__name">[Имя]</h3>
-          <p class="member__role">Присяжный переводчик</p>
-          <p class="member__text">Переводит и&nbsp;легализует документы.</p>
-        </li>
-      </ul>
-    </section>
-
+    <!-- Способы и требования. Переключатель: «Хочу переехать в Италию» — карточки с минимальными
+         требованиями и синяя полоса с тестом; «Я уже в Италии» — продление ВНЖ и документы.
+         Обе вкладки — плотный блок в четыре столбца. Ширину карточки задают классы way--w3 / w9
+         (доли из 12), way--tall и way--tall3 — высота в два и три ряда.
+         id карточек (opt-…) использует тест в script.js. -->
     <section class="help" id="vnzh" aria-labelledby="help-title">
-      <h2 class="section-title help__title" data-reveal id="help-title">С&nbsp;чем я&nbsp;помогаю</h2>
+      <h2 class="section-title help__title" data-reveal id="help-title">Как получить документы в&nbsp;Италии: способы и&nbsp;требования</h2>
 
       <div class="help__intro" data-reveal>
-        <p>Занимаюсь всеми видами визы&nbsp;D, первым ВНЖ, продлением и&nbsp;конвертацией. Выберите свою ситуацию или пройдите короткий тест.</p>
+        <p>Ниже&nbsp;— минимальные требования по&nbsp;каждому способу. Подходит&nbsp;ли он&nbsp;вам, разберём на&nbsp;консультации.</p>
       </div>
 
       <div class="tabs" role="tablist" data-reveal aria-label="Ваша ситуация">
-        <button class="tabs__tab" type="button" role="tab" id="tab-move" aria-controls="panel-move" aria-selected="true">Хочу переехать</button>
-        <button class="tabs__tab" type="button" role="tab" id="tab-here" aria-controls="panel-here" aria-selected="false" tabindex="-1">Уже в&nbsp;Италии</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-move" aria-controls="panel-move" aria-selected="true">Хочу переехать в&nbsp;Италию</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-here" aria-controls="panel-here" aria-selected="false" tabindex="-1">Я&nbsp;уже в&nbsp;Италии</button>
       </div>
 
       <div class="help__panel" role="tabpanel" id="panel-move" aria-labelledby="tab-move">
-        <ul class="mosaic mosaic--8" data-reveal>
-          <li class="card card--h5 card--sky" id="opt-study">
-            <h3 class="card__title">Учёба</h3>
-            <p class="card__text">Вы поступаете в&nbsp;итальянский вуз, академию или на&nbsp;языковые курсы.</p>
+        <ul class="ways ways--compact" data-reveal>
+          <li class="way way--w3" id="opt-study">
+            <h3 class="way__title">Студенческая виза в&nbsp;Италию</h3>
+            <ul class="way__list">
+              <li>английский или итальянский не&nbsp;ниже B2;</li>
+              <li>источник дохода: работа, личный пассивный доход или спонсор&nbsp;— близкий родственник.</li>
+            </ul>
           </li>
-          <li class="card card--h3 card--white" id="opt-work">
-            <h3 class="card__title">Работа по&nbsp;найму</h3>
-            <p class="card__text">Вы нашли работодателя в&nbsp;Италии, который готов вас оформить.</p>
+          <li class="way way--w3 way--tall" id="opt-nomad">
+            <h3 class="way__title">Виза цифрового кочевника</h3>
+            <p class="way__sub" lang="en">Digital Nomad</p>
+            <!-- TODO: Кате подтвердить сроки опыта 5 и 3 года: взяты из требований итальянских консульств к визе Nomadi digitali. -->
+            <ul class="way__list">
+              <li>высшее образование; если его нет&nbsp;— подтверждённый опыт работы от&nbsp;5&nbsp;лет, а&nbsp;для ИТ-специалистов от&nbsp;3&nbsp;лет за&nbsp;последние 7&nbsp;лет;</li>
+              <li>доход от&nbsp;удалённой работы от&nbsp;26&nbsp;000&nbsp;евро в&nbsp;год.</li>
+            </ul>
           </li>
-          <li class="card card--h3 card--tint" id="opt-bluecard">
-            <h3 class="card__title">Голубая карта ЕС</h3>
-            <p class="card__text">Вы специалист с&nbsp;высшим образованием и&nbsp;контрактом в&nbsp;Италии.</p>
+          <li class="way way--w3" id="opt-self">
+            <h3 class="way__title">ВНЖ для самозанятых</h3>
+            <p class="way__sub" lang="it">Lavoro autonomo</p>
+            <ul class="way__list">
+              <li>доход более 8500&nbsp;евро в&nbsp;год;</li>
+              <li>профессия связана с&nbsp;интеллектуальным трудом;</li>
+              <li>подтверждённый опыт работы.</li>
+            </ul>
           </li>
-          <li class="card card--h5 card--sky" id="opt-nomad">
-            <h3 class="card__title">Цифровой кочевник</h3>
-            <p class="card__text">Вы работаете удалённо на&nbsp;зарубежную компанию или клиентов.</p>
+          <li class="way way--w3 way--tall way--dark" id="opt-family">
+            <h3 class="way__title">Воссоединение семьи по&nbsp;визе&nbsp;D</h3>
+            <p class="way__sub" lang="it">Ricongiungimento familiare</p>
+            <!-- TODO: Кате подтвердить, чьи прописка и доход имеются в виду. Гражданство отнесено к родственнику в Италии, а не к заявителю: так устроены консульские списки документов. -->
+            <p class="way__text">Требования зависят от&nbsp;гражданства родственника, который живёт в&nbsp;Италии:</p>
+            <ul class="way__list">
+              <li>гражданин ЕС&nbsp;— есть прописка в&nbsp;Италии и&nbsp;подтверждённый доход;</li>
+              <li>гражданин страны вне ЕС&nbsp;— живёт в&nbsp;Италии более двух лет.</li>
+            </ul>
+            <p class="way__text">Если родственник получил визу&nbsp;D для учёбы или работы, вы&nbsp;можете оформить визу сопровождающего&nbsp;— <span lang="it">D&nbsp;al&nbsp;seguito</span>.</p>
           </li>
-          <li class="card card--h4 card--white" id="opt-self">
-            <h3 class="card__title">Своё дело</h3>
-            <p class="card__text">Вы фрилансер или предприниматель и&nbsp;хотите работать в&nbsp;Италии на&nbsp;себя.</p>
+          <li class="way way--w3" id="opt-work">
+            <h3 class="way__title">Рабочая виза: работа по&nbsp;найму</h3>
+            <p class="way__sub" lang="it">Lavoro subordinato</p>
+            <p class="way__text">Работодатель в&nbsp;Италии, который готов оформить для вас <span lang="it">nulla osta al&nbsp;lavoro</span>&nbsp;— разрешение на&nbsp;работу иностранца.</p>
           </li>
-          <li class="card card--h4 card--tint" id="opt-elettiva">
-            <h3 class="card__title"><span lang="it">Residenza elettiva</span></h3>
-            <p class="card__text">Вы живёте на&nbsp;пассивный доход и&nbsp;не&nbsp;планируете работать в&nbsp;Италии.</p>
+          <li class="way way--w3" id="opt-elettiva">
+            <h3 class="way__title">ВНЖ для финансово независимых</h3>
+            <p class="way__sub" lang="it">Residenza elettiva</p>
+            <p class="way__text">Подтверждённый пассивный доход от&nbsp;31&nbsp;000&nbsp;евро в&nbsp;год.</p>
+            <p class="way__note">Все члены семьи могут податься на&nbsp;эту визу одновременно.</p>
           </li>
-          <li class="card card--h5 card--sky" id="opt-family">
-            <h3 class="card__title">Воссоединение семьи</h3>
-            <p class="card__text">Вы едете к&nbsp;супругу, родителю или ребёнку, который уже живёт в&nbsp;Италии.</p>
+          <li class="way way--w3" id="opt-protection">
+            <h3 class="way__title">Международная защита</h3>
+            <p class="way__text">Условия обсуждаю на&nbsp;личной консультации.</p>
           </li>
-          <li class="card card--h3 card--white" id="opt-investor">
-            <h3 class="card__title">Инвестиции и&nbsp;стартап</h3>
-            <p class="card__text">Вы вкладываете в&nbsp;итальянскую компанию или запускаете свой проект.</p>
-          </li>
-          <li class="card card--h3 card--tint" id="opt-research">
-            <h3 class="card__title">Наука</h3>
-            <p class="card__text">Вы едете по&nbsp;приглашению университета или исследовательского центра.</p>
-          </li>
-          <li class="card card--h5 card--accent">
-            <h3 class="card__title">Не&nbsp;знаю, что выбрать</h3>
-            <p class="card__text">Вы отвечаете на&nbsp;пять вопросов и&nbsp;видите подходящие варианты.</p>
-            <button class="button button--light" type="button" data-quiz-open>Пройти тест</button>
+          <li class="way way--w9 way--strip way--accent">
+            <div>
+              <h3 class="way__title">Не&nbsp;знаю, что выбрать</h3>
+              <p class="way__text">Ответьте на&nbsp;несколько вопросов&nbsp;— покажу подходящие варианты.</p>
+            </div>
+            <button class="button button--light button--large" type="button" data-quiz-open>Пройти тест</button>
           </li>
         </ul>
       </div>
 
       <div class="help__panel" role="tabpanel" id="panel-here" aria-labelledby="tab-here" hidden>
-        <ul class="mosaic mosaic--7" data-reveal>
-          <li class="card card--h4 card--sky" id="opt-renewal">
-            <h3 class="card__title">Продление ВНЖ</h3>
-            <p class="card__text">Вы хотите продлить документ вовремя и&nbsp;без разрыва в&nbsp;статусе.</p>
+        <ul class="ways ways--compact">
+          <li class="way way--w3" id="opt-renewal">
+            <h3 class="way__title">Продление ВНЖ и&nbsp;конвертация</h3>
+            <p class="way__text">Продление <span lang="it">permesso di&nbsp;soggiorno</span> или смена основания ВНЖ.</p>
           </li>
-          <li class="card card--h3 card--white" id="opt-conversion">
-            <h3 class="card__title">Конвертация</h3>
-            <p class="card__text">Вы хотите сменить основание, например студенческий ВНЖ на&nbsp;рабочий.</p>
+          <li class="way way--w3 way--tall" id="opt-first">
+            <h3 class="way__title">Первые документы</h3>
+            <ul class="way__list">
+              <li><strong lang="it">Codice fiscale</strong>&nbsp;— налоговый номер: без него не&nbsp;снять жильё, не&nbsp;открыть счёт и&nbsp;не&nbsp;подписать договор.</li>
+              <li><strong lang="it">Tessera sanitaria</strong>&nbsp;— карта государственной системы здравоохранения.</li>
+              <li><strong>Прописка (<span lang="it">residenza</span>) и&nbsp;<span lang="it">carta d'identità</span></strong>&nbsp;— итальянское удостоверение личности.</li>
+            </ul>
           </li>
-          <li class="card card--h3 card--tint" id="opt-family-reasons">
-            <h3 class="card__title">Семейные обстоятельства</h3>
-            <p class="card__text">Вы супруг или родственник гражданина Италии или резидента.</p>
+          <li class="way way--w3 way--tall3 way--dark" id="opt-cohesion">
+            <h3 class="way__title">Воссоединение с&nbsp;родственником внутри Италии</h3>
+            <p class="way__sub" lang="it">Coesione familiare</p>
+            <p class="way__text">Требования зависят от&nbsp;гражданства родственника:</p>
+            <ul class="way__list">
+              <li>гражданин ЕС&nbsp;— есть прописка в&nbsp;Италии и&nbsp;подтверждённый доход;</li>
+              <li>гражданин страны вне ЕС&nbsp;— живёт в&nbsp;Италии более двух лет, есть прописка и&nbsp;подтверждённый доход;</li>
+              <li>гражданин Италии&nbsp;— родство не&nbsp;дальше второй степени. Доход необязателен, но&nbsp;будет плюсом.</li>
+            </ul>
           </li>
-          <li class="card card--h4 card--sky" id="opt-after-study">
-            <h3 class="card__title">После учёбы</h3>
-            <p class="card__text">Вы закончили итальянский вуз и&nbsp;хотите остаться, чтобы найти работу.</p>
+          <li class="way way--w3" id="opt-partita">
+            <h3 class="way__title"><span lang="it">Partita IVA</span></h3>
+            <p class="way__text">Регистрация ИП: открытие, выбор налогового режима, первые счета.</p>
           </li>
-          <li class="card card--h4 card--white" id="opt-special">
-            <h3 class="card__title">Особые основания</h3>
-            <p class="card__text">Вы просите международную защиту, опекаете ребёнка или проходите лечение.</p>
+          <li class="way way--w3" id="opt-pmzh">
+            <h3 class="way__title">ПМЖ и&nbsp;гражданство Италии</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">Проверю, подходите&nbsp;ли вы&nbsp;по&nbsp;срокам и&nbsp;условиям, и&nbsp;помогу собрать и&nbsp;подать документы.</p>
           </li>
-          <li class="card card--h3 card--tint" id="opt-longterm">
-            <h3 class="card__title">ПМЖ и&nbsp;гражданство</h3>
-            <p class="card__text">Вы давно живёте в&nbsp;Италии и&nbsp;готовы подаваться на&nbsp;постоянный статус.</p>
+          <li class="way way--w3" id="opt-taxes">
+            <h3 class="way__title">Консультации по&nbsp;налогам</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">Разберём с&nbsp;бухгалтером, какие налоги и&nbsp;декларации касаются вашей ситуации.</p>
           </li>
-          <li class="card card--poster card--accent">
-            <h3 class="card__title">Не&nbsp;знаю, что выбрать</h3>
-            <p class="card__text">Вы отвечаете на&nbsp;пять вопросов и&nbsp;видите подходящие варианты.</p>
-            <button class="button button--light" type="button" data-quiz-open>Пройти тест</button>
+          <li class="way way--w3" id="opt-nesud">
+            <h3 class="way__title">Справки о&nbsp;несудимости в&nbsp;Италии</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">Помогу запросить справку для ВНЖ, гражданства или работы.</p>
+          </li>
+          <li class="way way--w3" id="opt-idoneita">
+            <h3 class="way__title"><span lang="it">Idoneità alloggiativa</span></h3>
+            <p class="way__text">Справка о&nbsp;том, что жильё подходит для проживания по&nbsp;площади и&nbsp;санитарным нормам.</p>
+          </li>
+          <li class="way way--w3" id="opt-admission">
+            <h3 class="way__title">Поступление в&nbsp;учебные заведения Италии</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">Помогу выбрать программу, подготовить документы и&nbsp;подать заявку.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Как устроена работа: вертикальная схема из трёх экранов.
-         1) консультация, 2) развилка «сам / с Катей», 3) финал — он же заголовок отзывов.
+    <!-- Как устроена работа: два экрана.
+         1) консультация подробно, 2) два варианта после неё: самостоятельно или с личным сопровождением.
          Блоки с data-reveal появляются, когда доезжают до экрана. -->
     <section class="process" id="process" aria-labelledby="process-title">
-      <h2 class="section-title process__title" data-reveal id="process-title">От&nbsp;первого разговора до&nbsp;документов</h2>
+      <h2 class="section-title process__title" data-reveal id="process-title">От&nbsp;первого разговора до&nbsp;документов&nbsp;— два шага</h2>
 
       <!-- Экран 1: консультация -->
       <article class="consult" data-reveal>
         <div class="consult__main">
           <p class="tag">Шаг 1</p>
           <h3 class="subhead consult__title">Консультация</h3>
-          <p class="consult__text">Час разговора. Вы рассказываете свою ситуацию, я&nbsp;задаю вопросы и&nbsp;подбираю путь. На&nbsp;выходе у&nbsp;вас подробный план по&nbsp;шагам: какие документы собрать, куда и&nbsp;когда подать, чего ждать.</p>
+          <p class="consult__text">Сначала вы общаетесь с&nbsp;менеджером: он&nbsp;разбирает ваш запрос. Затем запрос изучаю&nbsp;я. Записываю на&nbsp;консультацию, только если для вашей ситуации есть решение.</p>
 
-          <div class="consult__pay">
-            <p class="consult__pay-note">Оплата единоразовая</p>
-            <p class="consult__price">90&nbsp;€</p>
-            <a class="button button--accent button--large" href="#contact">Заказать консультацию</a>
-          </div>
+          <!-- Что вы получите на консультации -->
+          <ul class="plan__list consult__get">
+              <li>Полный анализ ситуации</li>
+              <li>Ответы на&nbsp;вопросы по&nbsp;запросу</li>
+              <li>Чёткий план действий</li>
+              <li>Список документов</li>
+          </ul>
         </div>
 
-        <!-- ЧЕРНОВИК: шаги и пример написаны по текстам сайта, их нужно сверить с Катей -->
+        <!-- ЧЕРНОВИК: второй и третий шаги и пример написаны по текстам сайта, их нужно сверить с Катей -->
         <div class="consult__how">
           <h4 class="consult__subtitle">Как проходит консультация</h4>
           <ol class="consult__steps">
-            <li>Вы рассказываете, где вы сейчас, какие документы уже есть и&nbsp;чего хотите.</li>
-            <li>Я&nbsp;задаю вопросы и&nbsp;называю варианты, которые подходят именно вам.</li>
-            <li>Вместе выбираем путь, и&nbsp;я&nbsp;расписываю его по&nbsp;шагам.</li>
+              <li>Встречаемся онлайн в&nbsp;Zoom или лично, если вы в&nbsp;Пизе.</li>
+              <li>Вы рассказываете, где вы сейчас, какие документы уже есть и&nbsp;чего хотите.</li>
+              <li>Я&nbsp;задаю вопросы и&nbsp;называю варианты, которые подходят именно вам.</li>
           </ol>
+          <p class="consult__case"><strong>Например.</strong> Вы заканчиваете итальянский вуз и&nbsp;хотите остаться работать. На&nbsp;консультации разберём, что подойдёт вам&nbsp;— ВНЖ на&nbsp;поиск работы или конвертация в&nbsp;рабочий,&nbsp;— и&nbsp;в&nbsp;каком порядке собирать документы.</p>
         </div>
 
-        <p class="consult__case"><strong>Например.</strong> Вы заканчиваете итальянский вуз и&nbsp;хотите остаться работать. На&nbsp;консультации разберём, что подойдёт вам&nbsp;— ВНЖ на&nbsp;поиск работы или конвертация в&nbsp;рабочий,&nbsp;— и&nbsp;в&nbsp;каком порядке собирать документы.</p>
+        <div class="consult__pay">
+          <p class="consult__pay-note">Полная предоплата</p>
+          <p class="consult__price">180&nbsp;€</p>
+          <a class="button button--accent button--large" href="#contact">Записаться</a>
+        </div>
       </article>
 
-      <!-- Линия выходит из первой колонки и расходится на две стрелки: к каждому из путей -->
-      <div class="connector" aria-hidden="true" data-reveal>
-        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-          <path pathLength="1" d="M25,0 L25,120" />
-          <path pathLength="1" d="M25,0 C25,75 425,45 425,120" />
-        </svg>
-        <span class="connector__head" style="--x: 2.5%"></span>
-        <span class="connector__head connector__head--second" style="--x: 42.5%"></span>
-        <p class="connector__label">Дальше выбираете вы</p>
+      <!-- Экран 2: два варианта карточками в два столбца, сопровождение выделено синим -->
+      <div class="choice" data-reveal>
+        <p class="tag">Шаг 2</p>
+        <h3 class="subhead choice__title">После консультации вы выбираете, как действовать дальше</h3>
       </div>
 
-      <!-- Экран 2: два пути, как тарифы -->
       <div class="plans">
         <article class="plan" data-reveal>
-          <h3 class="subhead plan__title">Делаю сам</h3>
-          <p class="plan__text">План остаётся у&nbsp;вас, и&nbsp;по&nbsp;нему можно идти самостоятельно. Для успешной работы часто хватает одной консультации.</p>
-          <ul class="plan__list">
-            <li>Подробный план по&nbsp;шагам</li>
-            <li>Список документов, которые нужно собрать</li>
-            <li>Куда и&nbsp;когда подавать</li>
-            <li>Чего ждать на&nbsp;каждом этапе</li>
-          </ul>
-          <p class="plan__price">Входит в&nbsp;консультацию</p>
+          <h3 class="subhead plan__title">Самостоятельно</h3>
+          <p class="plan__text">У&nbsp;вас уже будет список документов и&nbsp;все действия, которые нужно предпринять на&nbsp;пути к&nbsp;получению документов. Вы можете задавать мне вопросы по&nbsp;теме консультации. Если нужно будет, свяжу вас со&nbsp;специалистами или подготовлю краткую выжимку консультации&nbsp;— за&nbsp;дополнительную плату.</p>
         </article>
 
-        <!-- ЧЕРНОВИК: состав сопровождения собран из слов заказчицы, сверить с Катей -->
-        <article class="plan plan--wide" data-reveal>
-          <h3 class="subhead plan__title">Продолжаю с&nbsp;Катей</h3>
-          <p class="plan__text">Вместо вас по&nbsp;инстанциям хожу&nbsp;я. Всё, что есть в&nbsp;«Делаю сам», и&nbsp;сверх этого:</p>
+        <!-- ЧЕРНОВИК: список того, что может входить в сопровождение, собран из слов заказчицы, сверить с Катей -->
+        <article class="plan plan--wide plan--accent" data-reveal>
+          <h3 class="subhead plan__title">С&nbsp;личным сопровождением</h3>
+          <p class="plan__text">Стану вашим представителем в&nbsp;итальянских инстанциях. Стоимость рассчитывается после консультации. В&nbsp;сопровождение может входить:</p>
           <ul class="plan__list plan__list--two">
-            <li>Сопровождение на&nbsp;всём пути</li>
-            <li>Официальное представительство в&nbsp;учреждениях</li>
-            <li>Подготовка, проверка и&nbsp;заполнение документов</li>
-            <li>Подача документов и&nbsp;запись в&nbsp;квестуру</li>
-            <li>Общение с&nbsp;учреждениями и&nbsp;походы на&nbsp;встречи</li>
-            <li>Довожу дело до&nbsp;конца</li>
+              <li>Подготовка, проверка и&nbsp;заполнение документов</li>
+              <li>Официальное представительство в&nbsp;учреждениях</li>
+              <li>Общение с&nbsp;учреждениями и&nbsp;походы на&nbsp;встречи</li>
+              <li>Подача документов и&nbsp;запись в&nbsp;квестуру</li>
+              <li>Поддержка на&nbsp;всём пути</li>
+              <li>Ведение дела до&nbsp;результата</li>
           </ul>
-          <p class="plan__price">Состав и&nbsp;стоимость считаю после консультации, под вашу ситуацию</p>
         </article>
-      </div>
-
-      <!-- Две линии от путей сливаются в одну стрелку к общему финалу -->
-      <div class="connector connector--merge" aria-hidden="true" data-reveal>
-        <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-          <path pathLength="1" d="M25,0 L25,120" />
-          <path pathLength="1" d="M425,0 C425,65 25,35 25,100" />
-        </svg>
-        <span class="connector__head" style="--x: 2.5%"></span>
       </div>
     </section>
 
-    <!-- Финал схемы и отзывы. Все восемь карточек — заглушки по шаблону:
-         имя и город, с чем пришёл, что получил, срок, затем сам отзыв (текст, видео или аудио). -->
+    <!-- Отзывы: тёмная полоса во всю ширину страницы, узкие карточки в ряд, листаются стрелками.
+         Все восемь карточек — заглушки трёх видов: текст (review--text), видео (review--video)
+         и аудио (review--audio). Внизу каждой — имя с городом и строка «с чем пришёл и что получил».
+         В видеокарточку фото или ролик кладётся фоном: тег <img> или <video> первым внутри <li>. -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head" data-reveal>
         <div>
@@ -293,122 +314,62 @@
           <p class="reviews__sub">Можно заказывать апероль.</p>
         </div>
         <div class="reviews__nav">
-          <button class="reviews__arrow" type="button" aria-label="Предыдущий отзыв" data-reviews-prev><svg viewBox="0 0 56 24" aria-hidden="true"><path pathLength="1" d="M54,12 H3 M13,3 L3,12 L13,21" /></svg></button>
-          <button class="reviews__arrow" type="button" aria-label="Следующий отзыв" data-reviews-next><svg viewBox="0 0 56 24" aria-hidden="true"><path pathLength="1" d="M2,12 H53 M43,3 L53,12 L43,21" /></svg></button>
+          <button class="reviews__arrow" type="button" aria-label="Предыдущий отзыв" data-reviews-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,12 H5 M11,6 L5,12 L11,18" /></svg></button>
+          <button class="reviews__arrow" type="button" aria-label="Следующий отзыв" data-reviews-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,12 H19 M13,6 L19,12 L13,18" /></svg></button>
         </div>
       </div>
 
       <ul class="reviews__track" data-reveal tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--text">
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <div class="review__media review__media--video" aria-hidden="true">
-              <span class="review__play"></span>
-              <span class="review__kind">Видео</span>
-            </div>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--video">
+            <span class="review__kind">Видео</span>
+            <span class="review__play" aria-hidden="true"></span>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <blockquote class="review__media review__media--text">
-              <p>[Текст отзыва: два-три предложения словами клиента]</p>
-            </blockquote>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--text">
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <div class="review__media review__media--audio" aria-hidden="true">
+            <p class="review__what">[С чем пришёл и что получил]</p>
+          </li>
+          <li class="review review--audio">
+            <span class="review__kind">Аудио</span>
+            <div class="review__sound" aria-hidden="true">
               <span class="review__play"></span>
               <span class="review__wave"></span>
-              <span class="review__kind">Аудио</span>
             </div>
-          </li>
-          <li class="review">
-            <div class="review__info">
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <div class="review__media review__media--video" aria-hidden="true">
-              <span class="review__play"></span>
-              <span class="review__kind">Видео</span>
-            </div>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--text">
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <blockquote class="review__media review__media--text">
-              <p>[Текст отзыва: два-три предложения словами клиента]</p>
-            </blockquote>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--video">
+            <span class="review__kind">Видео</span>
+            <span class="review__play" aria-hidden="true"></span>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <div class="review__media review__media--audio" aria-hidden="true">
-              <span class="review__play"></span>
-              <span class="review__wave"></span>
-              <span class="review__kind">Аудио</span>
-            </div>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--text">
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <div class="review__media review__media--video" aria-hidden="true">
-              <span class="review__play"></span>
-              <span class="review__kind">Видео</span>
-            </div>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review">
-            <div class="review__info">
+          <li class="review review--text">
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
             <p class="review__who">[Имя], [город]</p>
-            <dl class="review__facts">
-              <div><dt>С чем пришёл</dt><dd>[ситуация]</dd></div>
-              <div><dt>Что получил</dt><dd>[результат]</dd></div>
-              <div><dt>Срок</dt><dd>[срок]</dd></div>
-            </dl>
-            </div>
-            <blockquote class="review__media review__media--text">
-              <p>[Текст отзыва: два-три предложения словами клиента]</p>
-            </blockquote>
+            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
       </ul>
     </section>
@@ -417,8 +378,6 @@
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__head" data-reveal>
         <h2 class="section-title" id="services-title">Что ещё можно решить через меня</h2>
-        <!-- TODO: подставить номер Кати в формате https://wa.me/39XXXXXXXXXX -->
-        <a class="button button--accent button--large" href="https://wa.me/" target="_blank" rel="noopener">Спросить в&nbsp;WhatsApp</a>
       </div>
 
       <ul class="services__list">
@@ -430,27 +389,24 @@
           <h3 class="subhead service__title">Переводы и&nbsp;легализация</h3>
           <p class="service__text">Присяжный перевод, апостиль, легализация дипломов и&nbsp;свидетельств.</p>
         </li>
-        <li class="service" data-reveal>
-          <h3 class="subhead service__title">Первые документы</h3>
-          <p class="service__text"><span lang="it">Codice fiscale</span>, прописка, медицинская карта, <span lang="it">Partita IVA</span>.</p>
-        </li>
       </ul>
     </section>
 
   </main>
 
-  <!-- Контакты и подвал. TODO: подставить настоящие ссылки на WhatsApp, Telegram, Instagram и почту,
-       имя ассистента и срок ответа; решить, куда ведёт «Записаться на консультацию». -->
+  <!-- Контакты и подвал. WhatsApp менеджера Марии: +39 388 728 66 74 — на него ведут
+       кнопка «Написать в WhatsApp» и ссылка WhatsApp в списке. Сам номер на странице не показан.
+       TODO: подставить настоящие ссылки на Telegram, Instagram и почту. -->
   <footer class="footer" id="contact" aria-labelledby="contact-title">
     <div class="footer__inner">
       <div class="footer__main" data-reveal>
         <h2 class="footer__title" id="contact-title">Напишите мне</h2>
-        <p class="footer__text">Расскажите в&nbsp;двух словах о&nbsp;своей ситуации. Отвечу сама или мой ассистент [Мария], обычно в&nbsp;течение [срок].</p>
-        <a class="button button--light button--large" href="https://wa.me/" target="_blank" rel="noopener">Записаться на&nbsp;консультацию</a>
+        <p class="footer__text">В&nbsp;WhatsApp ответит менеджер Мария. Она разберёт ваш запрос и&nbsp;передаст его мне.</p>
+        <a class="button button--light button--large" href="https://wa.me/393887286674" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
       </div>
 
       <ul class="footer__links" data-reveal>
-        <li><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://wa.me/393887286674" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
         <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Instagram<sup>*</sup></span></a></li>
         <li><a href="mailto:">Почта</a></li>
@@ -461,12 +417,12 @@
     </div>
   </footer>
 
-  <!-- Тест «Какой тип ВНЖ подойдёт мне?». Вопросы и логика лежат в script.js -->
+  <!-- Тест «Не знаю, что выбрать». Вопросы и логика лежат в script.js -->
   <dialog class="quiz" id="quiz" aria-labelledby="quiz-heading">
     <button class="quiz__close" type="button" aria-label="Закрыть тест" data-quiz-close>×</button>
     <div class="quiz__body" id="quiz-body"></div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=38"></script>
 </body>
 </html>

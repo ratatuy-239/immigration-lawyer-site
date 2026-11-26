@@ -21,7 +21,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') setMenu(false);
 });
 
-// Переключатель «Хочу переехать» / «Уже в Италии»
+// Переключатель «Хочу переехать в Италию» / «Я уже в Италии»
 const tabs = [...document.querySelectorAll('.tabs__tab')];
 
 function selectTab(tab, focus = false) {
@@ -43,74 +43,127 @@ tabs.forEach((tab, index) => {
   });
 });
 
-// Тест «Какой ВНЖ мне подходит»
-// Черновик: пять вопросов, в конце список подходящих карточек со страницы.
-const QUESTIONS = [
-  {
-    key: 'where',
+// Тест «Не знаю, что выбрать»
+// Вопросы идут по развилке: сначала «где вы сейчас», дальше ветка «хочу переехать»
+// или «уже в Италии». В конце — названия подходящих карточек со страницы (сами варианты
+// никуда не ведут) и кнопка записи на консультацию.
+// ЧЕРНОВАЯ ЛОГИКА, её нужно согласовать с Катей.
+const YES_NO = [['yes', 'Да'], ['no', 'Нет']];
+
+const QUESTIONS = {
+  where: {
     text: 'Где вы сейчас?',
-    answers: [['italy', 'В Италии'], ['eu', 'В другой стране ЕС'], ['outside', 'За пределами ЕС']],
+    answers: [['abroad', 'Ещё не в Италии'], ['italy', 'Уже в Италии']],
   },
-  {
-    key: 'plan',
+
+  // Ветка «хочу переехать»: цель → проверка главного требования → родственники
+  plan: {
     text: 'Что вы планируете делать в Италии?',
     answers: [
       ['study', 'Учиться'],
-      ['work', 'Работать по найму'],
-      ['self', 'Работать на себя или удалённо'],
-      ['income', 'Жить на свои доходы'],
-      ['family', 'Переехать к семье'],
+      ['work', 'Работать по найму в итальянской компании'],
+      ['remote', 'Работать удалённо на зарубежную компанию или клиентов'],
+      ['self', 'Работать на себя'],
+      ['income', 'Жить на пассивный доход'],
+      ['family', 'Переехать к родственнику'],
+      ['protection', 'Мне нужна международная защита'],
     ],
   },
-  {
-    key: 'doc',
-    text: 'Есть ли у вас уже итальянский документ?',
-    answers: [['none', 'Нет'], ['tourist', 'Туристическая виза'], ['student', 'Студенческий ВНЖ'], ['other', 'Другой ВНЖ']],
+  relatives: {
+    text: 'Живёт ли в Италии ваш близкий родственник?',
+    answers: YES_NO,
   },
-  {
-    key: 'relatives',
-    text: 'Есть ли в Италии близкие родственники с гражданством или ВНЖ?',
-    answers: [['yes', 'Да'], ['no', 'Нет']],
+
+  // Ветка «уже в Италии»: что нужно сделать
+  need: {
+    text: 'Что вам нужно?',
+    answers: [
+      ['renewal', 'Продлить ВНЖ или сменить его основание'],
+      ['first', 'Оформить первые документы: codice fiscale, медкарту, прописку'],
+      ['cohesion', 'Остаться с родственником, который живёт в Италии'],
+      ['pmzh', 'Получить ПМЖ или гражданство'],
+      ['business', 'Открыть ИП или разобраться с налогами'],
+      ['admission', 'Поступить учиться'],
+      ['papers', 'Получить справку: о жилье или о несудимости'],
+      ['protection', 'Мне нужна международная защита'],
+    ],
   },
-  {
-    key: 'language',
-    text: 'Говорите ли вы по-итальянски или по-английски на уровне B2?',
-    answers: [['yes', 'Да'], ['no', 'Нет']],
+};
+
+// Цель переезда → карточка и вопрос про её главное требование.
+// Если ответ «нет», карточка всё равно показывается, но с предупреждением:
+// «Минимальное требование: <warn> Разберём на консультации, как быть.»
+const PLANS = {
+  study: {
+    card: 'study',
+    check: 'Знаете ли вы английский или итальянский на уровне B2 или выше?',
+    warn: 'английский или итальянский не ниже B2.',
   },
-];
+  work: {
+    card: 'work',
+    check: 'Есть ли у вас работодатель в Италии, готовый оформить разрешение на работу (nulla osta)?',
+    warn: 'работодатель в Италии, который оформит для вас nulla osta.',
+  },
+  remote: {
+    card: 'nomad',
+    check: 'Ваш доход от удалённой работы — от 26 000 евро в год?',
+    warn: 'доход от удалённой работы от 26 000 евро в год.',
+  },
+  self: {
+    card: 'self',
+    check: 'Ваш доход — более 8500 евро в год?',
+    warn: 'доход более 8500 евро в год.',
+  },
+  income: {
+    card: 'elettiva',
+    check: 'Ваш пассивный доход — от 31 000 евро в год?',
+    warn: 'подтверждённый пассивный доход от 31 000 евро в год.',
+  },
+  family: { card: 'family' },
+  protection: { card: 'protection' },
+};
 
-// Какие карточки показать в результате. Возвращает id карточек без приставки «opt-».
-// ЧЕРНОВАЯ ЛОГИКА, её нужно согласовать с Катей:
-// — есть итальянский ВНЖ → варианты из группы «Уже в Италии», иначе из «Хочу переехать»;
-// — дальше выбор по планам; родственники в Италии добавляют семейный вариант;
-// — ответы «Где вы сейчас?» и про язык пока на результат не влияют.
-function pickVariants({ plan, doc, relatives }) {
-  const hasPermit = doc === 'student' || doc === 'other';
-  let variants;
+// Что нужно в Италии → карточки вкладки «Я уже в Италии» (защита — карточка из первой вкладки)
+const NEEDS = {
+  renewal: ['renewal'],
+  first: ['first'],
+  cohesion: ['cohesion'],
+  pmzh: ['pmzh'],
+  business: ['partita', 'taxes'],
+  admission: ['admission'],
+  papers: ['idoneita', 'nesud'],
+  protection: ['protection'],
+};
 
-  if (hasPermit) {
-    if (plan === 'family') variants = ['family-reasons'];
-    else if (doc === 'student' && plan === 'study') variants = ['renewal'];
-    else if (doc === 'student' && (plan === 'work' || plan === 'self')) variants = ['after-study', 'conversion'];
-    else variants = ['conversion', 'renewal'];
-    if (relatives === 'yes') variants.push('family-reasons');
-  } else {
-    variants = {
-      study: ['study', 'research'],
-      work: ['work', 'bluecard'],
-      self: ['nomad', 'self'],
-      income: ['elettiva'],
-      family: ['family'],
-    }[plan];
-    if (relatives === 'yes') variants.push('family');
-  }
+// Какой вопрос задать следующим. null — вопросы кончились, пора показывать результат.
+function nextQuestion(answers) {
+  if (!answers.where) return QUESTIONS.where;
+  if (answers.where === 'italy') return answers.need ? null : QUESTIONS.need;
 
-  return [...new Set(variants)];
+  if (!answers.plan) return QUESTIONS.plan;
+  const plan = PLANS[answers.plan];
+  if (plan.check && !answers.check) return { key: 'check', text: plan.check, answers: YES_NO };
+  // про родственников спрашиваем всех, кроме тех, кто и так едет к семье или за защитой
+  if (plan.check && !answers.relatives) return QUESTIONS.relatives;
+  return null;
 }
+
+// Какие карточки показать в результате: [{ id — без приставки «opt-», warn — предупреждение }]
+function pickVariants(answers) {
+  if (answers.where === 'italy') return NEEDS[answers.need].map((id) => ({ id }));
+
+  const plan = PLANS[answers.plan];
+  const variants = [{ id: plan.card, warn: answers.check === 'no' ? plan.warn : '' }];
+  if (answers.relatives === 'yes') variants.push({ id: 'family' });
+  return variants;
+}
+
+Object.entries(QUESTIONS).forEach(([key, question]) => { question.key = key; });
 
 const quiz = document.getElementById('quiz');
 const quizBody = document.getElementById('quiz-body');
 let quizAnswers = {};
+let quizPath = []; // ключи вопросов, на которые уже ответили, по порядку
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -132,42 +185,49 @@ function quizHeading(text) {
   return heading;
 }
 
-function showQuestion(index) {
-  const question = QUESTIONS[index];
-  const list = el('ul', 'quiz__options');
+function quizBack() {
+  delete quizAnswers[quizPath.pop()];
+  showNext();
+}
 
+// Показывает следующий вопрос или, если вопросы кончились, результат
+function showNext() {
+  const question = nextQuestion(quizAnswers);
+  if (!question) {
+    showResult();
+    return;
+  }
+
+  const list = el('ul', 'quiz__options');
   question.answers.forEach(([value, label]) => {
     const item = el('li');
     item.append(quizButton('quiz__option', label, () => {
       quizAnswers[question.key] = value;
-      if (index + 1 < QUESTIONS.length) showQuestion(index + 1);
-      else showResult();
+      quizPath.push(question.key);
+      showNext();
     }));
     list.append(item);
   });
 
   quizBody.replaceChildren(
-    el('p', 'quiz__step', `Вопрос ${index + 1} из ${QUESTIONS.length}`),
+    el('p', 'quiz__step', `Вопрос ${quizPath.length + 1}`),
     quizHeading(question.text),
     list,
   );
-  if (index > 0) quizBody.append(quizButton('quiz__link', '← Назад', () => showQuestion(index - 1)));
+  if (quizPath.length) quizBody.append(quizButton('quiz__link', '← Назад', quizBack));
 }
 
 function showResult() {
   const list = el('ul', 'quiz__options');
 
-  pickVariants(quizAnswers).forEach((id) => {
+  pickVariants(quizAnswers).forEach(({ id, warn }) => {
     const card = document.getElementById(`opt-${id}`);
-    const button = quizButton('quiz__option quiz__option--variant', '', () => {
-      quiz.close();
-      selectTab(document.getElementById(card.closest('.help__panel').getAttribute('aria-labelledby')));
-      card.scrollIntoView({ block: 'center' });
-    });
-    button.append(
-      el('strong', '', card.querySelector('.card__title').textContent),
-      el('span', '', card.querySelector('.card__text').textContent),
-    );
+    // Вариант только называется: это не кнопка и никуда не ведёт
+    const button = el('div', 'quiz__option quiz__option--variant');
+    const sub = card.querySelector('.way__sub');
+    button.append(el('strong', '', card.querySelector('.way__title').textContent));
+    if (sub) button.append(el('span', '', sub.textContent));
+    if (warn) button.append(el('span', 'quiz__warn', `Минимальное требование: ${warn} Разберём на консультации, как быть.`));
     const item = el('li');
     item.append(button);
     list.append(item);
@@ -180,7 +240,7 @@ function showResult() {
   actions.append(book, quizButton('quiz__link', 'Пройти заново', startQuiz));
 
   quizBody.replaceChildren(
-    quizHeading('Вам могут подойти:'),
+    quizHeading(list.children.length > 1 ? 'Вам могут подойти:' : 'Вам может подойти:'),
     list,
     el('p', 'quiz__note', 'Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.'),
     actions,
@@ -189,7 +249,8 @@ function showResult() {
 
 function startQuiz() {
   quizAnswers = {};
-  showQuestion(0);
+  quizPath = [];
+  showNext();
 }
 
 document.querySelectorAll('[data-quiz-open]').forEach((button) => {
@@ -210,11 +271,9 @@ quiz.addEventListener('click', (event) => {
   if (!inside) quiz.close();
 });
 
-// Появление блоков по прокрутке и прилипание первого экрана.
+// Появление блоков по прокрутке.
 const revealItems = [...document.querySelectorAll('[data-reveal]')];
 const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Условие должно совпадать с медиазапросом в styles.css
-const pinQuery = window.matchMedia('(min-width: 901px) and (min-height: 720px)');
 
 if ('IntersectionObserver' in window && !calmMotion) {
   document.documentElement.classList.add('reveal-on');
@@ -232,128 +291,6 @@ if ('IntersectionObserver' in window && !calmMotion) {
   }, { threshold: 0.15 });
 
   revealItems.forEach((item) => revealObserver.observe(item));
-
-  // Линии-стрелки в схеме заданы в условных единицах 1000×120 и растянуты на ширину сетки.
-  // Чтобы линию можно было «рисовать», пересчитываем её в реальные пиксели блока.
-  const connectors = [...document.querySelectorAll('.connector svg')].map((svg) => ({
-    svg,
-    paths: [...svg.querySelectorAll('path')].map((path) => ({ path, d: path.getAttribute('d') })),
-  }));
-
-  function layoutConnectors() {
-    connectors.forEach(({ svg, paths }) => {
-      const width = svg.clientWidth;
-      const height = svg.clientHeight;
-      if (!width || !height) return;
-      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      svg.removeAttribute('preserveAspectRatio');
-      paths.forEach(({ path, d }) => {
-        path.setAttribute('d', d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (match, x, y) => (
-          `${((x * width) / 1000).toFixed(1)},${((y * height) / 120).toFixed(1)}`
-        )));
-      });
-    });
-  }
-
-  layoutConnectors();
-  window.addEventListener('resize', layoutConnectors);
-
-  // Первый экран стоит на месте, пока прокручивается высота .intro.
-  // До порога слева текст первого экрана, после — рассказ о Кате;
-  // сама смена — это движение в styles.css, оно всегда доезжает до конца.
-  const intro = document.querySelector('.intro');
-  const introPin = intro.querySelector('.hero');
-  const introTexts = intro.querySelector('.intro__texts');
-  const INTRO_SWITCH = 0.3; // доля прокрутки экрана, после которой текст меняется
-
-  function introDistance() {
-    return intro.offsetHeight - introPin.offsetHeight;
-  }
-
-  function updateIntro() {
-    let second = false;
-    if (pinQuery.matches) {
-      const stickTop = parseFloat(getComputedStyle(introPin).top) || 0;
-      const progress = (stickTop - introPin.parentElement.getBoundingClientRect().top) / introDistance();
-      second = progress >= INTRO_SWITCH;
-    }
-    introTexts.classList.toggle('is-second', second);
-  }
-
-  // Пункт меню «Обо мне»: прокручиваем до места, где уже виден рассказ
-  document.querySelectorAll('a[href="#about"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (!pinQuery.matches) return;
-      event.preventDefault();
-      const start = intro.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: start + introDistance() * 0.65 });
-    });
-  });
-
-  // Колёсико и тачпад: с первого экрана любая прокрутка, даже очень сильная,
-  // приводит ровно к рассказу о Кате и не дальше. Пока идёт смена текста (INTRO_HOLD),
-  // остаток инерции гасится. Обратно — так же, по одному шагу.
-  const INTRO_HOLD = 900; // мс
-  let introHoldUntil = 0;
-
-  function introPositions() {
-    const stickTop = parseFloat(getComputedStyle(introPin).top) || 0;
-    const base = Math.max(0, intro.getBoundingClientRect().top + window.scrollY - stickTop);
-    const distance = introDistance();
-    return {
-      first: base,
-      threshold: base + distance * INTRO_SWITCH,
-      second: base + distance * 0.65,
-    };
-  }
-
-  function introGo(top) {
-    introHoldUntil = performance.now() + INTRO_HOLD;
-    window.scrollTo({ top, behavior: 'instant' });
-    updateIntro();
-  }
-
-  window.addEventListener('wheel', (event) => {
-    if (!pinQuery.matches || event.ctrlKey || quiz.open) return;
-
-    if (performance.now() < introHoldUntil) {
-      event.preventDefault();
-      return;
-    }
-
-    const y = window.scrollY;
-    const { first, threshold, second } = introPositions();
-    const down = event.deltaY > 0;
-    const up = event.deltaY < 0;
-
-    if (down && y < threshold) {
-      // с первого текста вниз → рассказ о Кате
-      event.preventDefault();
-      introGo(second);
-    } else if (up && y >= threshold && y <= second + 2) {
-      // с рассказа вверх → первый текст
-      event.preventDefault();
-      introGo(first);
-    } else if (up && y > second && y + event.deltaY < second) {
-      // возвращаемся снизу страницы: останавливаемся на рассказе, а не пролетаем к началу
-      event.preventDefault();
-      introGo(second);
-    }
-  }, { passive: false });
-
-  let pinFrame = 0;
-  function requestPinUpdate() {
-    if (pinFrame) return;
-    pinFrame = requestAnimationFrame(() => {
-      pinFrame = 0;
-      updateIntro();
-    });
-  }
-
-  window.addEventListener('scroll', requestPinUpdate, { passive: true });
-  window.addEventListener('resize', requestPinUpdate);
-  pinQuery.addEventListener('change', updateIntro);
-  updateIntro();
 }
 
 // Галерея отзывов: стрелки листают по одной карточке
@@ -378,17 +315,17 @@ reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
 window.addEventListener('resize', updateReviewArrows);
 updateReviewArrows();
 
-// Ролики на странице (первый экран, блок о Кате): идут по кругу, замедленно.
-// Скорость берётся из data-rate у контейнера.
-document.querySelectorAll('[data-rate] video').forEach((video) => {
-  if (calmMotion) {
-    // «Уменьшение движения»: остаётся неподвижный первый кадр
-    video.autoplay = false;
-    video.pause();
-    return;
-  }
-  const rate = Number(video.closest('[data-rate]').dataset.rate) || 1;
-  video.defaultPlaybackRate = rate;
-  video.playbackRate = rate;
-  video.play().catch(() => {});
-});
+// На первом экране меню скрыто, видна только фотография.
+// Меню появляется, когда экран с фото пройден.
+const siteHeader = document.querySelector('.site-header');
+const heroBlock = document.querySelector('.hero');
+
+function updateHeader() {
+  const overHero = heroBlock.getBoundingClientRect().bottom > siteHeader.offsetHeight;
+  siteHeader.classList.toggle('is-over-hero', overHero);
+  if (overHero && burger.getAttribute('aria-expanded') === 'true') setMenu(false);
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+updateHeader();
