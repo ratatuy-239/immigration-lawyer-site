@@ -2,15 +2,15 @@
 
 :root {
   --bg: #fefbf4;          /* 1. фон — Floral White */
-  --surface: #f1e6d6;     /* 2. подложки — Antique White */
+  --surface: #f4ebde;     /* 2. подложки — Antique White, чуть светлее */
   --accent: #2f4a6d;      /* 3. акценты — чернильный синий */
   --text: #2d2d29;        /* 4. текст — Graphite */
   --text-muted: #747669;  /* 5. светлый текст и тёмные подложки — Grey Olive */
   --accent-hover: #3d5d87; /* при наведении светлее: темнее уже почти графит */
   --accent-text: var(--accent); /* текст и цифры акцентным цветом на светлом фоне */
   --on-fill: var(--on-accent); /* текст на акцентной заливке */
-  --olive: #747669;       /* оливковые карточки; светлый текст на них — --on-olive */
-  --on-olive: var(--on-accent);
+  --olive: #a8aa98;       /* оливковые карточки, светлее серого текста */
+  --on-olive: var(--text); /* на светлом оливковом белый не читается — графит */
   --on-accent: #fefbf4;   /* светлый текст на фото, графитовом и оливковом */
   --line: color-mix(in srgb, var(--text-muted) 30%, var(--bg));
 
