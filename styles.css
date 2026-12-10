@@ -9,6 +9,8 @@
   --accent-hover: #3d5d87; /* при наведении светлее: темнее уже почти графит */
   --accent-text: var(--accent); /* текст и цифры акцентным цветом на светлом фоне */
   --on-fill: var(--on-accent); /* текст на акцентной заливке */
+  --olive: #747669;       /* оливковые карточки; светлый текст на них — --on-olive */
+  --on-olive: var(--on-accent);
   --on-accent: #fefbf4;   /* светлый текст на фото, графитовом и оливковом */
   --line: color-mix(in srgb, var(--text-muted) 30%, var(--bg));
 
@@ -700,8 +702,8 @@ a {
 }
 
 .way--dark {
-  background: var(--text-muted);
-  color: var(--on-accent);
+  background: var(--olive);
+  color: var(--on-olive);
 }
 
 .way--accent {
@@ -725,7 +727,7 @@ a {
 }
 
 .way--dark .way__sub {
-  color: color-mix(in srgb, var(--on-accent) 75%, transparent);
+  color: color-mix(in srgb, var(--on-olive) 75%, transparent);
 }
 
 .way__text,
@@ -769,7 +771,7 @@ a {
 }
 
 .way--dark .way__list li::before {
-  background: var(--on-accent);
+  background: var(--on-olive);
 }
 
 /* Приписка про семью: прижата к низу карточки и отделена линией,
@@ -1371,7 +1373,7 @@ a {
 
 /* Видео: карточка-заглушка под кадр, кнопка воспроизведения по центру, подписи светлые */
 .review--video {
-  background: var(--text-muted);
+  background: var(--olive);
   color: var(--on-accent);
 }
 
