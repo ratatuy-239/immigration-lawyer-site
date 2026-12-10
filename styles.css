@@ -9,8 +9,9 @@
   --accent-hover: #3438d9;
   --accent-text: var(--accent); /* текст и цифры акцентным цветом на светлом фоне */
   --on-fill: var(--on-accent); /* текст на акцентной заливке */
-  --olive: #a8aa98;       /* оливковые карточки, светлее серого текста */
-  --on-olive: var(--text); /* на светлом оливковом белый не читается — графит */
+  --olive: #a8aa98;       /* оливковая заглушка видеоотзыва */
+  --card-dark: var(--text); /* тёмная карточка среди бежевых («Воссоединение семьи») — графит */
+  --on-card-dark: var(--on-accent);
   --on-accent: #fefbf4;   /* светлый текст на фото, графитовом и оливковом */
   --line: color-mix(in srgb, var(--text-muted) 30%, var(--bg));
 
@@ -702,8 +703,8 @@ a {
 }
 
 .way--dark {
-  background: var(--olive);
-  color: var(--on-olive);
+  background: var(--card-dark);
+  color: var(--on-card-dark);
 }
 
 .way--accent {
@@ -727,7 +728,7 @@ a {
 }
 
 .way--dark .way__sub {
-  color: color-mix(in srgb, var(--on-olive) 75%, transparent);
+  color: color-mix(in srgb, var(--on-card-dark) 75%, transparent);
 }
 
 .way__text,
@@ -771,7 +772,7 @@ a {
 }
 
 .way--dark .way__list li::before {
-  background: var(--on-olive);
+  background: var(--on-card-dark);
 }
 
 /* Приписка про семью: прижата к низу карточки и отделена линией,
