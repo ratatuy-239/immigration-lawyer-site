@@ -1969,3 +1969,123 @@ div.quiz__option:hover {
     transition: none !important;
   }
 }
+
+/* ---------- Вариант первого экрана с вертикальным фото (hero-vertical.html) ----------
+   Текст слева на светлой подложке, фото справа во всю высоту экрана.
+   На планшете и телефоне фото сверху, текст под ним. */
+
+.hero--split {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto auto auto;
+  grid-template-areas:
+    "stats   photo"
+    ".       photo"
+    "title   photo"
+    "text    photo"
+    "actions photo";
+  column-gap: clamp(32px, 5vw, 96px);
+  row-gap: 24px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hero--split .hero__photo {
+  position: relative;
+  inset: auto;
+  grid-area: photo;
+  display: block;
+  /* высота экрана минус поля, но не шире 40% окна, чтобы тексту хватало места */
+  width: min(calc((var(--hero-h) - 2 * clamp(28px, 3.5vw, 56px)) * 2 / 3), 40vw);
+  aspect-ratio: 2 / 3;
+  align-self: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* на светлом фоне затемнение не нужно */
+.hero--split .hero__photo::after {
+  content: none;
+}
+
+.hero--split .hero__photo img {
+  object-position: 50% 30%;
+}
+
+.hero--split .hero__stats {
+  grid-area: stats;
+}
+
+.hero--split .hero__title {
+  grid-area: title;
+  max-width: 10em;
+}
+
+.hero--split .hero__text {
+  grid-area: text;
+  justify-self: start;
+  width: auto;
+  max-width: 28em;
+  text-align: left;
+}
+
+.hero--split .hero__actions {
+  grid-area: actions;
+  justify-self: start;
+  justify-content: flex-start;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* вторая кнопка на светлом фоне: та же, что ghost, но графитовая */
+.button--outline {
+  box-shadow: inset 0 0 0 2px var(--text);
+  color: var(--text);
+}
+
+.button--outline:hover {
+  background: var(--text);
+  color: var(--on-accent);
+}
+
+@media (max-width: 900px) {
+  .hero--split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "photo"
+      "stats"
+      "title"
+      "text"
+      "actions";
+    min-height: 0;
+    padding-top: calc(var(--header-h) + 8px);
+  }
+
+  .hero--split .hero__photo {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    width: 100%;
+  }
+
+  /* базовые правила ставят grid-row по номерам, возвращаем именованные области */
+  .hero--split .hero__title {
+    grid-area: title;
+  }
+
+  .hero--split .hero__text {
+    grid-area: text;
+  }
+
+  .hero--split .hero__photo img {
+    object-position: 50% 25%;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero--split .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
