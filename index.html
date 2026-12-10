@@ -44,10 +44,14 @@
 
     <!-- Первый экран: фотография во всю ширину, текст лежит поверх неё.
          Вверху слева цифры, вверху справа короткое описание, внизу заголовок и кнопки.
-         Чтобы подставить фото, положите внутрь .hero__photo тег <img src="media/…" alt="">
-         вместо <span>Фото</span>. Затемнение для читаемости текста уже есть в стилях. -->
+         Фото — media/hero-1280 и hero-2560 (WebP и JPEG). Затемнение для читаемости текста есть в стилях. -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__photo" aria-hidden="true"><span>Фото</span></div>
+      <div class="hero__photo" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="media/hero-1280.webp 1280w, media/hero-2560.webp 2560w" sizes="100vw">
+          <img src="media/hero-1280.jpg" srcset="media/hero-1280.jpg 1280w, media/hero-2560.jpg 2560w" sizes="100vw" alt="" width="2560" height="1707" fetchpriority="high">
+        </picture>
+      </div>
 
       <ul class="hero__stats" data-reveal>
         <li><strong>2000+</strong> <span>успешных кейсов по&nbsp;переезду</span></li>
