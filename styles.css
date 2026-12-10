@@ -3,10 +3,10 @@
 :root {
   --bg: #fefbf4;          /* 1. фон — Floral White */
   --surface: #f1e6d6;     /* 2. подложки — Antique White */
-  --accent: #4e8ff3;      /* 3. акценты — Blue Energy */
+  --accent: #6082b6;      /* 3. акценты — синий */
   --text: #2d2d29;        /* 4. текст — Graphite */
   --text-muted: #747669;  /* 5. светлый текст и тёмные подложки — Grey Olive */
-  --accent-hover: #3a78db;
+  --accent-hover: #54719e;
   --on-accent: #fefbf4;   /* текст на синем, графитовом и оливковом */
   --line: color-mix(in srgb, var(--text-muted) 30%, var(--bg));
 
