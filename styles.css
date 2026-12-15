@@ -189,6 +189,17 @@ a {
   order: 2;
 }
 
+.lang {
+  order: 3;
+  font-size: var(--fs-menu);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.lang:hover {
+  color: var(--accent-text);
+}
+
 /* Короткая подпись кнопки в меню — только на телефоне */
 .button__short {
   display: none;
@@ -370,6 +381,29 @@ a {
   text-align: right;
 }
 
+/* Переключатель языка в правом верхнем углу фото. Отступы вокруг букв — зона нажатия,
+   сдвиг на те же 12px ставит сами буквы ровно на поле страницы. */
+.hero .hero__lang {
+  position: absolute;
+  z-index: 1;
+  top: calc(clamp(28px, 3.5vw, 56px) - 12px);
+  right: calc(var(--page-pad) - 12px);
+  padding: 12px;
+  font-size: var(--fs-menu);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.hero__lang:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Описание отступает от переключателя */
+.hero__lang ~ .hero__text {
+  margin-right: 64px;
+}
+
 .hero__title {
   align-self: end;
   max-width: 11em;
@@ -438,7 +472,7 @@ a {
 }
 
 /* ---------- Рассказ о Кате ---------- */
-/* Слева вертикальное фото на две колонки, справа на три: заголовок, теги с фактами, текст */
+/* Слева вертикальное фото на две колонки, справа на три: заголовок и текст */
 
 .about {
   grid-column: 1 / -1;
@@ -468,10 +502,6 @@ a {
   max-width: 16em;
 }
 
-.about__chips {
-  margin-top: 28px;
-}
-
 .about__text {
   max-width: 36em;
   margin-top: 28px;
@@ -487,34 +517,8 @@ a {
   margin-top: 1.1em;
 }
 
-/* Маркер: фраза внутри абзаца, выделенная акцентной заливкой со светлым текстом.
-   Заливка повторяется на каждой строке, если фраза переносится. */
-.marker {
-  padding: 0.08em 0.3em;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--on-fill);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* Теги с короткими фактами */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chips li {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: var(--fs-small);
+.about__text strong {
   font-weight: 600;
-  line-height: 1.2;
 }
 
 /* ---------- Адвокат и специалисты ---------- */
@@ -1480,20 +1484,40 @@ a {
   transform: translate(-50%, -50%);
 }
 
-/* Аудио: карточка на подложке, кнопка и «звуковая дорожка» по центру */
-.review--audio {
+/* Документ: карточка на подложке. Сверху фото ВНЖ или визы в рамке, под ним вид документа
+   и короткая подпись, внизу имя. */
+.review--doc {
   background: var(--surface);
 }
 
-.review__sound {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: auto 0;
+.review__doc {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8 / 5; /* пропорции пластиковой карты ВНЖ и визовой наклейки */
+  margin: 0 0 18px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  overflow: hidden;
 }
 
-.review--audio .review__who {
-  margin-top: 0;
+.review__doc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review--doc .review__kind {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+}
+
+.review__caption {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
 .review__play {
@@ -1512,18 +1536,6 @@ a {
   border-style: solid;
   border-width: 10px 0 10px 16px;
   border-color: transparent transparent transparent var(--on-fill);
-}
-
-.review__wave {
-  flex: 1;
-  height: 44px;
-  background: repeating-linear-gradient(
-    to right,
-    color-mix(in srgb, var(--text-muted) 70%, var(--surface)) 0 3px,
-    transparent 3px 8px
-  );
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
-  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 75%);
 }
 
 .review__kind {
@@ -1853,6 +1865,13 @@ div.quiz__option:hover {
     border-top: 1px solid var(--line);
   }
 
+  .lang {
+    display: block;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-h3);
+  }
+
   .site-header .button {
     margin-left: auto;
   }
@@ -1886,6 +1905,15 @@ div.quiz__option:hover {
 
   .hero__title {
     grid-row: 2;
+  }
+
+  /* Описание уходит вниз, к переключателю теперь близко только цифры */
+  .hero__lang ~ .hero__text {
+    margin-right: 0;
+  }
+
+  .hero__lang ~ .hero__stats {
+    padding-right: 36px;
   }
 
   .hero__text {
@@ -1959,8 +1987,10 @@ div.quiz__option:hover {
     display: inline;
   }
 
+  /* цифры всегда в одну строку: вторая строка ложится на лицо */
   .hero__stats {
-    gap: 16px 28px;
+    flex-wrap: nowrap;
+    gap: 16px;
   }
 
   .hero__actions {

@@ -1,0 +1,415 @@
+<!doctype html>
+<!-- Английская версия. Структура, классы и id те же, что в ../index.html: правки текста и блоков
+     нужно вносить в оба файла. Стили, скрипт и картинки общие. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katya Minich — immigration consultant in Italy</title>
+  <meta name="description" content="Immigration consultant in Pisa. In a consultation, I’ll review your situation and make a plan: which residence permit fits, which documents to collect, and where and when to apply.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=69">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <!-- TODO: уточнить у Кати, как её имя пишется латиницей (Katya Minich — транслитерация) -->
+    <a class="logo" href="#top">Katya Minich</a>
+
+    <nav class="nav" id="nav" aria-label="Main menu">
+      <ul class="nav__list">
+        <li><a href="#about">About me</a></li>
+        <li><a href="#vnzh">Ways to move</a></li>
+        <li><a href="#process">How I&nbsp;work</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+
+      <a class="lang" href="../index.html" lang="ru" hreflang="ru" aria-label="RU — русская версия">RU</a>
+    </nav>
+
+    <a class="button button--accent" href="https://wa.me/393887286674" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><span class="button__long">Book on WhatsApp</span><span class="button__short">Book</span></a>
+
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <script>document.getElementById('top').classList.add('is-over-hero');</script>
+
+  <main class="grid">
+
+    <!-- Первый экран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__photo" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="../media/hero-1280.webp 1280w, ../media/hero-2560.webp 2560w" sizes="100vw">
+          <img src="../media/hero-1280.jpg" srcset="../media/hero-1280.jpg 1280w, ../media/hero-2560.jpg 2560w" sizes="100vw" alt="" width="2560" height="1707" fetchpriority="high">
+        </picture>
+      </div>
+
+      <!-- Язык поверх фото: меню на первом экране скрыто, а переключатель нужен сразу -->
+      <a class="hero__lang" href="../index.html" lang="ru" hreflang="ru" aria-label="RU — русская версия" data-reveal>RU</a>
+
+      <ul class="hero__stats" data-reveal>
+        <li><strong>11&nbsp;years</strong> <span>in Italy, five of them helping people move</span></li>
+        <li><strong>2,000+</strong> <span>successful cases</span></li>
+      </ul>
+
+      <p class="hero__text" data-reveal>Katya Minich, immigration consultant in Pisa. I&nbsp;help with residence permits and paperwork in Italy.</p>
+
+      <h1 class="hero__title" id="hero-title" data-reveal>I&nbsp;only take a&nbsp;case if I&nbsp;see a&nbsp;solution</h1>
+
+      <div class="hero__actions" data-reveal>
+        <a class="button button--accent button--large" href="https://wa.me/393887286674" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="button button--ghost button--large" href="#vnzh">Ways to move to Italy</a>
+      </div>
+    </section>
+
+    <!-- О Кате -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="photo about__photo" data-reveal>
+        <picture>
+          <source type="image/webp" srcset="../media/hero-vertical-800.webp 800w, ../media/hero-vertical-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw">
+          <img src="../media/hero-vertical-800.jpg" srcset="../media/hero-vertical-800.jpg 800w, ../media/hero-vertical-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 40vw" alt="Katya Minich" width="800" height="1200" loading="lazy">
+        </picture>
+      </div>
+
+      <div class="about__body">
+        <h2 class="section-title about__title" data-reveal id="about-title">I&nbsp;worked in the immigration office of Pisa’s police headquarters for two years</h2>
+
+        <div class="about__text" data-reveal>
+          <p>I’ve lived in Italy for 11&nbsp;years, and for five of them I’ve been helping people move here and get their documents. In that time, I’ve successfully handled more than 2,000&nbsp;cases.</p>
+          <p>I&nbsp;have a&nbsp;master’s degree in Migration Governance (<span lang="it">Governance delle migrazioni</span>) from the University of Pisa. After that, I&nbsp;worked as an assistant at the <span lang="it">Questura</span>, the police headquarters that issues residence permits. <strong>So I&nbsp;know the process from both sides: how people apply and how their applications are reviewed.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Способы и требования. id карточек (opt-…) использует тест в script.js -->
+    <section class="help" id="vnzh" aria-labelledby="help-title">
+      <h2 class="section-title help__title" data-reveal id="help-title">Ways to move to Italy and what you need for each</h2>
+
+      <div class="help__intro" data-reveal>
+        <p>These are the minimum requirements for each option. In the consultation, we’ll work out which one is right for you.</p>
+      </div>
+
+      <div class="tabs" role="tablist" data-reveal aria-label="Your situation">
+        <button class="tabs__tab" type="button" role="tab" id="tab-move" aria-controls="panel-move" aria-selected="true">I&nbsp;want to move to Italy</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-here" aria-controls="panel-here" aria-selected="false" tabindex="-1">I’m already in Italy</button>
+      </div>
+
+      <div class="help__panel" role="tabpanel" id="panel-move" aria-labelledby="tab-move">
+        <ul class="ways ways--compact">
+          <li class="way way--w3" id="opt-study" data-reveal>
+            <h3 class="way__title">Student visa for Italy</h3>
+            <ul class="way__list">
+              <li>English or Italian at B2 or higher</li>
+              <li>A source of income: a&nbsp;job, your own passive income, or a&nbsp;close relative who sponsors you</li>
+            </ul>
+          </li>
+          <li class="way way--w3 way--tall" id="opt-nomad" data-reveal>
+            <h3 class="way__title">Digital nomad visa</h3>
+            <p class="way__sub" lang="it">Nomadi digitali</p>
+            <!-- TODO: те же сроки опыта 5 и 3 года, что в русской версии, подтвердить у Кати -->
+            <ul class="way__list">
+              <li>A university degree or, without one, at least 5&nbsp;years of documented work experience (for IT&nbsp;specialists, at least 3&nbsp;years within the last 7)</li>
+              <li>At least €26,000 a&nbsp;year from remote work</li>
+            </ul>
+          </li>
+          <li class="way way--w3" id="opt-self" data-reveal>
+            <h3 class="way__title">Residence permit for the self-employed</h3>
+            <p class="way__sub" lang="it">Lavoro autonomo</p>
+            <ul class="way__list">
+              <li>Income of more than €8,500 a&nbsp;year</li>
+              <li>A knowledge-based profession</li>
+              <li>Documented work experience</li>
+            </ul>
+          </li>
+          <li class="way way--w3 way--tall way--dark" id="opt-family" data-reveal>
+            <h3 class="way__title">Family reunification on a&nbsp;type&nbsp;D visa</h3>
+            <p class="way__sub" lang="it">Ricongiungimento familiare</p>
+            <!-- TODO: как и в русской версии, подтвердить у Кати, чьи прописка и доход имеются в виду -->
+            <p class="way__text">Requirements depend on the citizenship of your relative in Italy:</p>
+            <ul class="way__list">
+              <li>EU citizen: registered residence in Italy and documented income</li>
+              <li>Non-EU citizen: more than two years of living in Italy</li>
+            </ul>
+            <p class="way__text">If your relative has been granted a&nbsp;type&nbsp;D visa for study or work, you can apply for an accompanying family member visa, <span lang="it">D&nbsp;al&nbsp;seguito</span>.</p>
+          </li>
+          <li class="way way--w3" id="opt-work" data-reveal>
+            <h3 class="way__title">Work visa: employment</h3>
+            <p class="way__sub" lang="it">Lavoro subordinato</p>
+            <p class="way__text">An employer in Italy who is willing to get you a <span lang="it">nulla osta al lavoro</span>, the authorization to hire a&nbsp;foreign worker.</p>
+          </li>
+          <li class="way way--w3" id="opt-elettiva" data-reveal>
+            <h3 class="way__title">Residence permit for the financially independent</h3>
+            <p class="way__sub" lang="it">Residenza elettiva</p>
+            <p class="way__text">Documented passive income of at least €31,000 a&nbsp;year.</p>
+            <p class="way__note">The whole family can apply for this visa at the same time.</p>
+          </li>
+          <li class="way way--w3" id="opt-protection" data-reveal>
+            <h3 class="way__title">International protection</h3>
+            <p class="way__text">We’ll go over the conditions in a&nbsp;one-on-one consultation.</p>
+          </li>
+          <li class="way way--w9 way--strip way--accent" data-reveal>
+            <div>
+              <h3 class="way__title">Not sure which one to choose?</h3>
+              <p class="way__text">Answer a&nbsp;few questions and I’ll show you the options that may fit.</p>
+            </div>
+            <button class="button button--light button--large" type="button" data-quiz-open>Take the quiz</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="help__panel" role="tabpanel" id="panel-here" aria-labelledby="tab-here" hidden>
+        <ul class="ways ways--compact">
+          <li class="way way--w3" id="opt-renewal" data-reveal>
+            <h3 class="way__title">Permit renewal and conversion</h3>
+            <p class="way__text">Renewing your <span lang="it">permesso di soggiorno</span> or converting it to a&nbsp;different type.</p>
+          </li>
+          <li class="way way--w3 way--tall" id="opt-first" data-reveal>
+            <h3 class="way__title">Your first documents</h3>
+            <ul class="way__list">
+              <li><strong lang="it">Codice fiscale</strong>: your tax number. Without it, you can’t rent a&nbsp;home, open a&nbsp;bank account, or sign a&nbsp;contract.</li>
+              <li><strong lang="it">Tessera sanitaria</strong>: your public healthcare card.</li>
+              <li><strong>Registered residence (<span lang="it">residenza</span>) and <span lang="it">carta d’identità</span></strong>, the Italian identity card.</li>
+            </ul>
+          </li>
+          <li class="way way--w3 way--tall3 way--dark" id="opt-cohesion" data-reveal>
+            <h3 class="way__title">Joining a&nbsp;relative when you’re already in Italy</h3>
+            <p class="way__sub" lang="it">Coesione familiare</p>
+            <p class="way__text">Requirements depend on your relative’s citizenship:</p>
+            <ul class="way__list">
+              <li>EU citizen: registered residence in Italy and documented income</li>
+              <li>Non-EU citizen: more than two years of living in Italy, registered residence, and documented income</li>
+              <li>Italian citizen: you’re related within the second degree. Income isn’t required, but it helps</li>
+            </ul>
+          </li>
+          <li class="way way--w3" id="opt-partita" data-reveal>
+            <h3 class="way__title"><span lang="it">Partita IVA</span></h3>
+            <p class="way__text">Registering as self-employed: opening a&nbsp;VAT number, choosing a&nbsp;tax regime, and issuing your first invoices.</p>
+          </li>
+          <li class="way way--w3" id="opt-pmzh" data-reveal>
+            <h3 class="way__title">Permanent residence and Italian citizenship</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">I’ll check whether you’ve lived in Italy long enough and meet the other requirements, then help you prepare and submit the documents.</p>
+          </li>
+          <li class="way way--w3" id="opt-taxes" data-reveal>
+            <h3 class="way__title">Tax consultations</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">Together with an accountant, we’ll work out which taxes and tax returns apply to you.</p>
+          </li>
+          <li class="way way--w3" id="opt-nesud" data-reveal>
+            <h3 class="way__title">Italian criminal record certificates</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">I’ll help you request a&nbsp;certificate for a&nbsp;residence permit, citizenship, or a&nbsp;job.</p>
+          </li>
+          <li class="way way--w3" id="opt-idoneita" data-reveal>
+            <h3 class="way__title"><span lang="it">Idoneità alloggiativa</span></h3>
+            <p class="way__text">A certificate that your home meets the size and sanitary standards for housing.</p>
+          </li>
+          <li class="way way--w3" id="opt-admission" data-reveal>
+            <h3 class="way__title">Applying to study in Italy</h3>
+            <!-- TODO: строка-пояснение черновая, сверить с Катей -->
+            <p class="way__text">I’ll help you choose a&nbsp;program, prepare the documents, and apply.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Как устроена работа -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <h2 class="section-title process__title" data-reveal id="process-title">Two steps from the first conversation to your documents</h2>
+
+      <!-- Экран 1: консультация -->
+      <article class="consult" data-reveal>
+        <div class="consult__main">
+          <p class="tag">Step 1</p>
+          <h3 class="subhead consult__title">Consultation</h3>
+          <p class="consult__text">You message Maria, my client manager, on WhatsApp, and she goes through your request. Then I&nbsp;review it myself. I&nbsp;only offer a&nbsp;consultation if there’s a&nbsp;solution for your situation. Consultations last at least an hour.</p>
+
+          <p class="consult__get-lead">In the consultation, you’ll get:</p>
+          <ul class="plan__list consult__get">
+              <li>A review of your situation</li>
+              <li>Answers to your questions</li>
+              <li>A plan: what to submit, where, and when</li>
+              <li>A list of documents</li>
+          </ul>
+        </div>
+
+        <!-- ЧЕРНОВИК, как и в русской версии: шаги и пример сверить с Катей -->
+        <div class="consult__how">
+          <h4 class="consult__subtitle">How the consultation works</h4>
+          <ol class="consult__steps">
+              <li>We meet online on Zoom, or in person if you’re in Pisa.</li>
+              <li>You tell me where you are now, which documents you already have, and what you want.</li>
+              <li>I&nbsp;ask questions and tell you which options fit your case.</li>
+          </ol>
+          <p class="consult__case"><strong>For example,</strong> you’re about to graduate from an Italian university and want to stay and work. In the consultation, we’ll work out whether to apply for a&nbsp;job-seeking permit or convert yours to a&nbsp;work permit, and in what order to collect the documents.</p>
+        </div>
+
+        <div class="consult__pay">
+          <p class="consult__price">€180</p>
+          <p class="consult__pay-note">Full payment in advance</p>
+          <a class="button button--accent button--large" href="https://wa.me/393887286674" target="_blank" rel="noopener">Book on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Экран 2: два варианта -->
+      <div class="choice" data-reveal>
+        <p class="tag">Step 2</p>
+        <h3 class="subhead choice__title">After the consultation, you decide how to proceed</h3>
+      </div>
+
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3 class="subhead plan__title">On your own</h3>
+          <p class="plan__text">You’ll have a&nbsp;plan and a&nbsp;list of documents. For a&nbsp;couple of days after the consultation, you can ask me follow-up questions about what we discussed, free of charge. New questions and tasks cost extra. I&nbsp;can also put you in touch with specialists or send you a&nbsp;short summary of the consultation for a&nbsp;separate fee.</p>
+        </article>
+
+        <!-- ЧЕРНОВИК, как и в русской версии: состав сопровождения сверить с Катей -->
+        <article class="plan plan--wide plan--accent" data-reveal>
+          <h3 class="subhead plan__title">With my personal support</h3>
+          <p class="plan__text">I&nbsp;represent you in dealings with Italian authorities. After the consultation, I’ll quote a&nbsp;price for your case. Support can include:</p>
+          <ul class="plan__list plan__list--two">
+              <li>Preparing, checking, and filling in documents</li>
+              <li>Booking a <span lang="it">Questura</span> appointment and submitting documents</li>
+              <li>Writing to the authorities and going to meetings with you or in your place</li>
+              <li>Handling your case until you have your document</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Отзывы: те же восемь заглушек, что в русской версии -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews__head" data-reveal>
+        <div>
+          <h2 class="section-title" id="reviews-title">Your documents are in hand</h2>
+          <p class="reviews__sub">Time to order an Aperol spritz.</p>
+        </div>
+        <div class="reviews__nav">
+          <button class="reviews__arrow" type="button" aria-label="Previous review" data-reviews-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19,12 H5 M11,6 L5,12 L11,18" /></svg></button>
+          <button class="reviews__arrow" type="button" aria-label="Next review" data-reviews-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,12 H19 M13,6 L19,12 L13,18" /></svg></button>
+        </div>
+      </div>
+
+      <ul class="reviews__track" tabindex="0" aria-label="Reviews, scroll horizontally">
+          <li class="review review--text" data-reveal>
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">“[Review text: two or three sentences in the client’s words]”</blockquote>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+          <li class="review review--video" data-reveal>
+            <span class="review__kind">Video</span>
+            <span class="review__play" aria-hidden="true"></span>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+          <li class="review review--text" data-reveal>
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">“[Review text: two or three sentences in the client’s words]”</blockquote>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+          <li class="review review--doc" data-reveal>
+            <figure class="review__doc">
+              <!-- Сюда кладётся фото документа: <img src="../media/…" alt="Client’s residence permit">.
+                   Личные данные на снимке (имя, номер, фото, подпись) должны быть закрыты. -->
+              <span>Photo of a&nbsp;permit or visa</span>
+            </figure>
+            <p class="review__kind">[Which document]</p>
+            <p class="review__caption">[Caption: what the person needed and how long it took]</p>
+            <p class="review__who">[Name], [city]</p>
+          </li>
+          <li class="review review--text" data-reveal>
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">“[Review text: two or three sentences in the client’s words]”</blockquote>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+          <li class="review review--video" data-reveal>
+            <span class="review__kind">Video</span>
+            <span class="review__play" aria-hidden="true"></span>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+          <li class="review review--doc" data-reveal>
+            <figure class="review__doc">
+              <!-- Сюда кладётся фото документа, личные данные на снимке должны быть закрыты. -->
+              <span>Photo of a&nbsp;permit or visa</span>
+            </figure>
+            <p class="review__kind">[Which document]</p>
+            <p class="review__caption">[Caption: what the person needed and how long it took]</p>
+            <p class="review__who">[Name], [city]</p>
+          </li>
+          <li class="review review--text" data-reveal>
+            <div class="review__avatar" aria-hidden="true"></div>
+            <blockquote class="review__quote">“[Review text: two or three sentences in the client’s words]”</blockquote>
+            <p class="review__who">[Name], [city]</p>
+            <p class="review__what">[What they needed and what they got]</p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- Адвокат и специалисты -->
+    <section class="team" id="team" aria-labelledby="team-title">
+      <article class="team__card" data-reveal>
+        <div class="team__top">
+          <div class="photo team__photo"><img src="../media/lawyer.png" alt="Lawyer Jacopo Prediletto" width="400" height="400" loading="lazy"></div>
+          <div>
+            <h2 class="team__title" id="team-title"><span class="overline">The lawyer I&nbsp;work with</span> Jacopo Prediletto</h2>
+            <p class="team__sub"><span lang="it">Avvocato</span> · <a class="team__link" href="https://www.linkedin.com/in/jacopo-prediletto-94a479112/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">&nbsp;↗</span></a></p>
+          </div>
+        </div>
+        <p class="team__text">Jacopo is a&nbsp;member of the Pisa Bar Association and works with the law firm <span lang="it">Studio Legale Virgone</span>. He has a&nbsp;law degree from the University of Pisa and studied at the Sant’Anna School of Advanced Studies and at LUISS University in Rome. He handles criminal and civil cases. In immigration law, he helps with residence permits, international protection, family reunification, and Italian citizenship.</p>
+      </article>
+
+      <div class="extras" id="services" data-reveal>
+        <h2 class="subhead extras__title">What else I&nbsp;can help you with</h2>
+        <p class="extras__lead">I&nbsp;bring in specialists I&nbsp;work with for these tasks.</p>
+
+        <ul class="experts">
+          <li><strong>Taxes, tax returns, and <span lang="it">Partita IVA</span></strong> <span class="experts__note">with an accountant</span></li>
+          <li><strong>Renting and buying a&nbsp;home</strong> <span class="experts__note">with a&nbsp;real estate consultant</span></li>
+          <li><strong>Floor plans, land registry, and property approvals</strong> <span class="experts__note">with a&nbsp;surveyor (<span lang="it">geometra</span>)</span></li>
+          <li><strong>Translating documents for Italian authorities</strong> <span class="experts__note">with a&nbsp;sworn translator</span></li>
+          <li><strong>Apostilles and legalization of diplomas and certificates</strong> <span class="experts__note">with a&nbsp;legalization agent</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Контакты и подвал. Сноски про Meta здесь нет: это требование российского закона для русской версии.
+       TODO: подставить настоящие ссылки на Telegram, Instagram и почту. -->
+  <footer class="footer" id="contact" aria-labelledby="contact-title">
+    <div class="footer__inner">
+      <div class="footer__main" data-reveal>
+        <h2 class="footer__title" id="contact-title">Book a&nbsp;consultation</h2>
+        <p class="footer__text">Maria, my client manager, usually replies within a&nbsp;day. She’ll go through your request and pass it on to me.</p>
+        <a class="button button--light button--large" href="https://wa.me/393887286674" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+
+      <ul class="footer__links" data-reveal>
+        <li><a href="https://wa.me/393887286674" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:">Email</a></li>
+      </ul>
+
+      <p class="footer__copy">© 2026 Katya Minich. Immigration consultant in Italy.</p>
+    </div>
+  </footer>
+
+  <!-- Тест: вопросы на обоих языках лежат в ../script.js -->
+  <dialog class="quiz" id="quiz" aria-labelledby="quiz-heading">
+    <button class="quiz__close" type="button" aria-label="Close quiz" data-quiz-close>×</button>
+    <div class="quiz__body" id="quiz-body"></div>
+  </dialog>
+
+  <script src="../script.js?v=69"></script>
+</body>
+</html>

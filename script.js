@@ -1,3 +1,8 @@
+// Скрипт общий для русской (index.html) и английской (en/index.html) страниц.
+// t('по-русски', 'in English') берёт строку на языке страницы — из <html lang="…">.
+const isEnglish = document.documentElement.lang === 'en';
+const t = (ru, en) => (isEnglish ? en : ru);
+
 // Меню-бургер на узких экранах
 const burger = document.querySelector('.burger');
 const nav = document.getElementById('nav');
@@ -5,7 +10,7 @@ const nav = document.getElementById('nav');
 function setMenu(open) {
   nav.classList.toggle('is-open', open);
   burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  burger.setAttribute('aria-label', open ? t('Закрыть меню', 'Close menu') : t('Открыть меню', 'Open menu'));
 }
 
 burger.addEventListener('click', () => {
@@ -48,44 +53,44 @@ tabs.forEach((tab, index) => {
 // или «уже в Италии». В конце — названия подходящих карточек со страницы (сами варианты
 // никуда не ведут) и кнопка записи на консультацию.
 // ЧЕРНОВАЯ ЛОГИКА, её нужно согласовать с Катей.
-const YES_NO = [['yes', 'Да'], ['no', 'Нет']];
+const YES_NO = [['yes', t('Да', 'Yes')], ['no', t('Нет', 'No')]];
 
 const QUESTIONS = {
   where: {
-    text: 'Где вы сейчас?',
-    answers: [['abroad', 'Ещё не в Италии'], ['italy', 'Уже в Италии']],
+    text: t('Где вы сейчас?', 'Where are you now?'),
+    answers: [['abroad', t('Ещё не в Италии', 'Not in Italy yet')], ['italy', t('Уже в Италии', 'Already in Italy')]],
   },
 
   // Ветка «хочу переехать»: цель → проверка главного требования → родственники
   plan: {
-    text: 'Что вы планируете делать в Италии?',
+    text: t('Что вы планируете делать в Италии?', 'What do you plan to do in Italy?'),
     answers: [
-      ['study', 'Учиться'],
-      ['work', 'Работать по найму в итальянской компании'],
-      ['remote', 'Работать удалённо на зарубежную компанию или клиентов'],
-      ['self', 'Работать на себя'],
-      ['income', 'Жить на пассивный доход'],
-      ['family', 'Переехать к родственнику'],
-      ['protection', 'Мне нужна международная защита'],
+      ['study', t('Учиться', 'Study')],
+      ['work', t('Работать по найму в итальянской компании', 'Work for an Italian company')],
+      ['remote', t('Работать удалённо на зарубежную компанию или клиентов', 'Work remotely for a foreign company or clients')],
+      ['self', t('Работать на себя', 'Work for myself')],
+      ['income', t('Жить на пассивный доход', 'Live on passive income')],
+      ['family', t('Переехать к родственнику', 'Join a relative')],
+      ['protection', t('Мне нужна международная защита', 'I need international protection')],
     ],
   },
   relatives: {
-    text: 'Живёт ли в Италии ваш близкий родственник?',
+    text: t('Живёт ли в Италии ваш близкий родственник?', 'Do you have a close relative living in Italy?'),
     answers: YES_NO,
   },
 
   // Ветка «уже в Италии»: что нужно сделать
   need: {
-    text: 'Что вам нужно?',
+    text: t('Что вам нужно?', 'What do you need?'),
     answers: [
-      ['renewal', 'Продлить ВНЖ или сменить его основание'],
-      ['first', 'Оформить первые документы: codice fiscale, медкарту, прописку'],
-      ['cohesion', 'Остаться с родственником, который живёт в Италии'],
-      ['pmzh', 'Получить ПМЖ или гражданство'],
-      ['business', 'Открыть ИП или разобраться с налогами'],
-      ['admission', 'Поступить учиться'],
-      ['papers', 'Получить справку: о жилье или о несудимости'],
-      ['protection', 'Мне нужна международная защита'],
+      ['renewal', t('Продлить ВНЖ или сменить его основание', 'Renew my residence permit or convert it to a different type')],
+      ['first', t('Оформить первые документы: codice fiscale, медкарту, прописку', 'Get my first documents: codice fiscale, health card, and registered residence')],
+      ['cohesion', t('Остаться с родственником, который живёт в Италии', 'Stay with a relative who lives in Italy')],
+      ['pmzh', t('Получить ПМЖ или гражданство', 'Get permanent residence or citizenship')],
+      ['business', t('Открыть ИП или разобраться с налогами', 'Register as self-employed or sort out taxes')],
+      ['admission', t('Поступить учиться', 'Apply to study')],
+      ['papers', t('Получить справку: о жилье или о несудимости', 'Get a housing or criminal record certificate')],
+      ['protection', t('Мне нужна международная защита', 'I need international protection')],
     ],
   },
 };
@@ -96,28 +101,28 @@ const QUESTIONS = {
 const PLANS = {
   study: {
     card: 'study',
-    check: 'Знаете ли вы английский или итальянский на уровне B2 или выше?',
-    warn: 'английский или итальянский не ниже B2.',
+    check: t('Знаете ли вы английский или итальянский на уровне B2 или выше?', 'Is your English or Italian at B2 or higher?'),
+    warn: t('английский или итальянский не ниже B2.', 'English or Italian at B2 or higher.'),
   },
   work: {
     card: 'work',
-    check: 'Есть ли у вас работодатель в Италии, готовый оформить разрешение на работу (nulla osta)?',
-    warn: 'работодатель в Италии, который оформит для вас nulla osta.',
+    check: t('Есть ли у вас работодатель в Италии, готовый оформить разрешение на работу (nulla osta)?', 'Do you have an employer in Italy who is willing to get you a work authorization (nulla osta)?'),
+    warn: t('работодатель в Италии, который оформит для вас nulla osta.', 'an employer in Italy who will get you a nulla osta.'),
   },
   remote: {
     card: 'nomad',
-    check: 'Ваш доход от удалённой работы — от 26 000 евро в год?',
-    warn: 'доход от удалённой работы от 26 000 евро в год.',
+    check: t('Ваш доход от удалённой работы — от 26 000 евро в год?', 'Do you earn at least €26,000 a year from remote work?'),
+    warn: t('доход от удалённой работы от 26 000 евро в год.', 'income from remote work of at least €26,000 a year.'),
   },
   self: {
     card: 'self',
-    check: 'Ваш доход — более 8500 евро в год?',
-    warn: 'доход более 8500 евро в год.',
+    check: t('Ваш доход — более 8500 евро в год?', 'Is your income more than €8,500 a year?'),
+    warn: t('доход более 8500 евро в год.', 'income of more than €8,500 a year.'),
   },
   income: {
     card: 'elettiva',
-    check: 'Ваш пассивный доход — от 31 000 евро в год?',
-    warn: 'подтверждённый пассивный доход от 31 000 евро в год.',
+    check: t('Ваш пассивный доход — от 31 000 евро в год?', 'Is your passive income at least €31,000 a year?'),
+    warn: t('подтверждённый пассивный доход от 31 000 евро в год.', 'documented passive income of at least €31,000 a year.'),
   },
   family: { card: 'family' },
   protection: { card: 'protection' },
@@ -210,11 +215,11 @@ function showNext() {
   });
 
   quizBody.replaceChildren(
-    el('p', 'quiz__step', `Вопрос ${quizPath.length + 1}`),
+    el('p', 'quiz__step', `${t('Вопрос', 'Question')} ${quizPath.length + 1}`),
     quizHeading(question.text),
     list,
   );
-  if (quizPath.length) quizBody.append(quizButton('quiz__link', '← Назад', quizBack));
+  if (quizPath.length) quizBody.append(quizButton('quiz__link', t('← Назад', '← Back'), quizBack));
 }
 
 function showResult() {
@@ -227,22 +232,22 @@ function showResult() {
     const sub = card.querySelector('.way__sub');
     button.append(el('strong', '', card.querySelector('.way__title').textContent));
     if (sub) button.append(el('span', '', sub.textContent));
-    if (warn) button.append(el('span', 'quiz__warn', `Минимальное требование: ${warn} Разберём на консультации, как быть.`));
+    if (warn) button.append(el('span', 'quiz__warn', t(`Минимальное требование: ${warn} Разберём на консультации, как быть.`, `Minimum requirement: ${warn} We’ll work out what to do in the consultation.`)));
     const item = el('li');
     item.append(button);
     list.append(item);
   });
 
   const actions = el('div', 'quiz__actions');
-  const book = el('a', 'button button--accent button--large', 'Записаться на консультацию');
+  const book = el('a', 'button button--accent button--large', t('Записаться на консультацию', 'Book a consultation'));
   book.href = '#contact';
   book.addEventListener('click', () => quiz.close());
-  actions.append(book, quizButton('quiz__link', 'Пройти заново', startQuiz));
+  actions.append(book, quizButton('quiz__link', t('Пройти заново', 'Start again'), startQuiz));
 
   quizBody.replaceChildren(
-    quizHeading(list.children.length > 1 ? 'Вам могут подойти:' : 'Вам может подойти:'),
+    quizHeading(list.children.length > 1 ? t('Вам могут подойти:', 'These options may work for you:') : t('Вам может подойти:', 'This option may work for you:')),
     list,
-    el('p', 'quiz__note', 'Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.'),
+    el('p', 'quiz__note', t('Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.', 'This is a preliminary answer. In the consultation, you’ll get a detailed plan with documents and dates.')),
     actions,
   );
 }

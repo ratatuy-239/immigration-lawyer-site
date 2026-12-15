@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="styles.css?v=69">
 </head>
 <body>
 
@@ -23,6 +23,10 @@
         <li><a href="#process">Как я работаю</a></li>
         <li><a href="#reviews">Отзывы</a></li>
       </ul>
+
+      <!-- Переключатель языка: здесь показан только EN, на английской странице — только RU.
+           Правки текста нужно вносить в оба файла: index.html и en/index.html. -->
+      <a class="lang" href="en/index.html" lang="en" hreflang="en" aria-label="EN — English version">EN</a>
     </nav>
 
     <!-- На телефоне на кнопке короткая подпись: длинная не помещается рядом с логотипом и меню -->
@@ -49,12 +53,15 @@
         </picture>
       </div>
 
+      <!-- Язык поверх фото: меню на первом экране скрыто, а переключатель нужен сразу -->
+      <a class="hero__lang" href="en/index.html" lang="en" hreflang="en" aria-label="EN — English version" data-reveal>EN</a>
+
       <ul class="hero__stats" data-reveal>
         <li><strong>11&nbsp;лет</strong> <span>в&nbsp;Италии, пять из&nbsp;них помогаю с&nbsp;переездом</span></li>
         <li><strong>2000+</strong> <span>успешных кейсов</span></li>
       </ul>
 
-      <p class="hero__text" data-reveal>За&nbsp;час разберём вашу ситуацию и&nbsp;составим план: какой ВНЖ подходит, какие документы собрать, куда и&nbsp;когда подавать.</p>
+      <p class="hero__text" data-reveal>Катя Минич, иммиграционный консультант в&nbsp;Пизе. Помогаю с&nbsp;ВНЖ и&nbsp;документами в&nbsp;Италии.</p>
 
       <h1 class="hero__title" id="hero-title" data-reveal>Записываю на&nbsp;консультацию, только если вижу решение</h1>
 
@@ -64,8 +71,8 @@
       </div>
     </section>
 
-    <!-- О Кате: слева вертикальное фото (media/hero-vertical-800 и -1600), справа заголовок,
-         теги с главными фактами и текст. -->
+    <!-- О Кате: слева вертикальное фото (media/hero-vertical-800 и -1600), справа заголовок
+         и текст. -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="photo about__photo" data-reveal>
         <picture>
@@ -77,16 +84,9 @@
       <div class="about__body">
         <h2 class="section-title about__title" data-reveal id="about-title">Два года я&nbsp;работала в&nbsp;иммиграционном отделе квестуры Пизы</h2>
 
-        <ul class="chips about__chips" data-reveal>
-          <li>11&nbsp;лет в&nbsp;Италии</li>
-          <li>5&nbsp;лет помогаю с&nbsp;переездом</li>
-          <li>Магистратура по&nbsp;управлению миграцией</li>
-          <li>2&nbsp;года в&nbsp;квестуре Пизы</li>
-        </ul>
-
         <div class="about__text" data-reveal>
-          <p>Меня зовут Катя Минич. Я&nbsp;11&nbsp;лет живу в&nbsp;Италии и&nbsp;пять из&nbsp;них помогаю людям переехать и&nbsp;оформить документы. За&nbsp;это время у&nbsp;меня больше 2000&nbsp;успешных кейсов.</p>
-          <p>По&nbsp;образованию я&nbsp;специалист по&nbsp;миграции: окончила магистратуру Пизанского университета «Управление миграцией» (<span lang="it">Governance delle migrazioni</span>). Потом работала помощником в&nbsp;квестуре. <mark class="marker">Поэтому знаю процесс с&nbsp;обеих сторон: как документы подаёт заявитель и&nbsp;как их&nbsp;рассматривают.</mark></p>
+          <p>Я&nbsp;11&nbsp;лет живу в&nbsp;Италии и&nbsp;пять из&nbsp;них помогаю людям переехать и&nbsp;оформить документы. За&nbsp;это время у&nbsp;меня больше 2000&nbsp;успешных кейсов.</p>
+          <p>По&nbsp;образованию я&nbsp;специалист по&nbsp;миграции: окончила магистратуру Пизанского университета «Управление миграцией» (<span lang="it">Governance delle migrazioni</span>). Потом работала помощником в&nbsp;квестуре. <strong>Поэтому знаю процесс с&nbsp;обеих сторон: как документы подаёт заявитель и&nbsp;как их&nbsp;рассматривают.</strong></p>
         </div>
       </div>
     </section>
@@ -295,7 +295,7 @@
 
     <!-- Отзывы: тёмная полоса во всю ширину страницы, узкие карточки в ряд, листаются стрелками.
          Все восемь карточек — заглушки трёх видов: текст (review--text), видео (review--video)
-         и аудио (review--audio). Внизу каждой — имя с городом и строка «с чем пришёл и что получил».
+         и документ (review--doc: фото ВНЖ или визы с подписью).
          В видеокарточку фото или ролик кладётся фоном: тег <img> или <video> первым внутри <li>. -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head" data-reveal>
@@ -328,14 +328,15 @@
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--audio" data-reveal>
-            <span class="review__kind">Аудио</span>
-            <div class="review__sound" aria-hidden="true">
-              <span class="review__play"></span>
-              <span class="review__wave"></span>
-            </div>
+          <li class="review review--doc" data-reveal>
+            <figure class="review__doc">
+              <!-- Сюда кладётся фото документа: <img src="media/…" alt="ВНЖ клиента">.
+                   Личные данные на снимке (имя, номер, фото, подпись) должны быть закрыты. -->
+              <span>Фото ВНЖ или визы</span>
+            </figure>
+            <p class="review__kind">[Какой документ]</p>
+            <p class="review__caption">[Подпись: с чем пришёл человек и за сколько получил документ]</p>
             <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
           <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
@@ -349,11 +350,15 @@
             <p class="review__who">[Имя], [город]</p>
             <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
-          <li class="review review--text" data-reveal>
-            <div class="review__avatar" aria-hidden="true"></div>
-            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
+          <li class="review review--doc" data-reveal>
+            <figure class="review__doc">
+              <!-- Сюда кладётся фото документа: <img src="media/…" alt="ВНЖ клиента">.
+                   Личные данные на снимке (имя, номер, фото, подпись) должны быть закрыты. -->
+              <span>Фото ВНЖ или визы</span>
+            </figure>
+            <p class="review__kind">[Какой документ]</p>
+            <p class="review__caption">[Подпись: с чем пришёл человек и за сколько получил документ]</p>
             <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
           </li>
           <li class="review review--text" data-reveal>
             <div class="review__avatar" aria-hidden="true"></div>
@@ -424,6 +429,6 @@
     <div class="quiz__body" id="quiz-body"></div>
   </dialog>
 
-  <script src="script.js?v=64"></script>
+  <script src="script.js?v=69"></script>
 </body>
 </html>
