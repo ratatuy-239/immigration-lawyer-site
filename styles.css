@@ -189,15 +189,9 @@ a {
   order: 2;
 }
 
-.lang {
-  order: 3;
-  font-size: var(--fs-menu);
-  font-weight: 600;
-  transition: color 0.2s;
-}
-
-.lang[href]:hover {
-  color: var(--accent-text);
+/* Короткая подпись кнопки в меню — только на телефоне */
+.button__short {
+  display: none;
 }
 
 .burger {
@@ -444,25 +438,43 @@ a {
 }
 
 /* ---------- Рассказ о Кате ---------- */
-/* Заголовок слева на две колонки, текст справа на три */
+/* Слева вертикальное фото на две колонки, справа на три: заголовок, теги с фактами, текст */
 
 .about {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  align-items: start;
+  align-items: center;
   padding-top: var(--section-gap);
   scroll-margin-top: var(--header-h);
 }
 
-.about__title {
+.about__photo {
   grid-column: 1 / span 2;
-  padding-right: 24px;
+  aspect-ratio: 4 / 5;
+}
+
+/* лицо в верхней трети снимка: держим его в кадре при обрезке */
+.about__photo img {
+  object-position: 50% 12%;
+}
+
+.about__body {
+  grid-column: 3 / -1;
+  padding-left: 24px;
+}
+
+.about__title {
+  max-width: 16em;
+}
+
+.about__chips {
+  margin-top: 28px;
 }
 
 .about__text {
-  grid-column: 3 / -1;
   max-width: 36em;
+  margin-top: 28px;
   font-size: var(--fs-text);
   line-height: 1.45;
 }
@@ -475,16 +487,39 @@ a {
   margin-top: 1.1em;
 }
 
-.about__text .about__lead {
-  margin-bottom: 1.4em;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+/* Маркер: фраза внутри абзаца, выделенная акцентной заливкой со светлым текстом.
+   Заливка повторяется на каждой строке, если фраза переносится. */
+.marker {
+  padding: 0.08em 0.3em;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-fill);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Теги с короткими фактами */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 /* ---------- Адвокат и специалисты ---------- */
-/* Слева небольшое фото адвоката на одну колонку, рядом рассказ о нём на две колонки,
-   справа на две колонки — список специалистов. */
+/* Плотный блок в конце страницы: слева карточка адвоката на две колонки,
+   справа на три — строки «задача — с кем из специалистов». */
 
 .team {
   grid-column: 1 / -1;
@@ -495,42 +530,41 @@ a {
   scroll-margin-top: var(--header-h);
 }
 
+.team__card {
+  grid-column: 1 / span 2;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.team__top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .team__photo {
-  grid-column: 1 / span 1;
+  flex: none;
+  width: 104px;
   aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: var(--bg);
 }
 
-.team__body {
-  grid-column: 2 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-}
-
-.team__lawyer,
-.team__experts {
-  grid-column: span 2;
-}
-
-.team__lawyer {
-  padding-right: 24px;
-}
-
-/* В блоке три размера текста: надстрочник и пояснения (мелкий), имя адвоката (подзаголовок),
-   всё остальное — основной текст. */
 .team__title {
   margin: 0;
-  font-size: var(--fs-h2s);
+  font-size: var(--fs-h3);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .team__title .overline {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .team__sub {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--text-muted);
   font-size: var(--fs-small);
   font-weight: 500;
@@ -551,18 +585,28 @@ a {
 }
 
 .team__text {
-  max-width: 36em;
-  margin: 16px 0 0;
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.extras {
+  grid-column: 3 / -1;
+  padding-left: 24px;
+  scroll-margin-top: var(--header-h);
+}
+
+.extras__title {
+  margin: 0;
+}
+
+.extras__lead {
+  margin: 12px 0 20px;
   font-size: var(--fs-text);
   line-height: 1.45;
 }
 
-/* Надстрочник над списком специалистов — на одной линии с надстрочником слева */
-.team__lead {
-  margin: 0 0 14px;
-}
-
-/* Список специалистов: строки через тонкие линии, пояснение мелким текстом под названием */
+/* Строки через тонкие линии: задача слева, специалист справа */
 .experts {
   margin: 0;
   padding: 0;
@@ -571,12 +615,12 @@ a {
 }
 
 .experts li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 2px 24px;
   padding: 12px 0;
   border-top: 1px solid var(--line);
-  line-height: 1.3;
 }
 
 .experts strong {
@@ -586,9 +630,8 @@ a {
 }
 
 .experts__note {
-  max-width: 22em;
   color: var(--text-muted);
-  font-size: var(--fs-small);
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -1040,15 +1083,34 @@ a {
   grid-column: 5 / -1;
 }
 
+/* Длинная подпись в узкой колонке: кнопка во всю ширину, текст в две строки */
+.consult__pay .button {
+  width: 100%;
+  padding-inline: 16px;
+  white-space: normal;
+  text-align: center;
+}
+
+.consult__get-lead {
+  margin: 24px 0 0;
+  font-size: var(--fs-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.consult__get-lead + .consult__get {
+  margin-top: 12px;
+}
+
 .consult__pay-note {
-  margin: 0 0 6px;
+  margin: 0 0 20px;
   color: var(--text-muted);
   font-size: var(--fs-small);
   font-weight: 500;
 }
 
 .consult__price {
-  margin: 0 0 20px;
+  margin: 0 0 8px;
   color: var(--accent-text);
   font-size: var(--fs-h2);
   font-weight: 700;
@@ -1195,6 +1257,10 @@ a {
   .consult__pay {
     grid-column: 1 / span 2;
     grid-row: 2;
+  }
+
+  .consult__pay .button {
+    width: auto;
   }
 }
 
@@ -1478,51 +1544,6 @@ a {
   }
 }
 
-/* ---------- Дополнительные услуги ---------- */
-/* Слева заголовок с кнопкой (2 колонки), справа три услуги — по одной в колонке */
-
-.services {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  padding-top: var(--section-gap);
-  scroll-margin-top: var(--header-h);
-}
-
-.services__head {
-  grid-column: 1 / span 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
-  padding-right: 24px;
-}
-
-.services__list {
-  grid-column: 3 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.service {
-  padding-top: 20px;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bg));
-}
-
-.service__title {
-  margin: 0 0 14px;
-}
-
-.service__text {
-  margin: 0;
-  font-size: var(--fs-text);
-  line-height: 1.45;
-}
-
 /* ---------- Контакты и подвал ---------- */
 
 .footer {
@@ -1620,19 +1641,6 @@ a {
 }
 
 @media (max-width: 900px) {
-  .services__head,
-  .services__list {
-    grid-column: 1 / -1;
-    padding-right: 0;
-  }
-
-  .services__list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    margin-top: 40px;
-  }
-
   .footer {
     padding-top: 64px;
   }
@@ -1838,13 +1846,6 @@ div.quiz__option:hover {
     margin: 0;
   }
 
-  .lang {
-    display: block;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-h3);
-  }
-
   .nav__list a {
     display: block;
     padding: 14px 0;
@@ -1900,35 +1901,32 @@ div.quiz__option:hover {
     justify-content: flex-start;
   }
 
-  .about__title,
-  .about__text {
-    grid-column: 1 / -1;
+  .about {
+    row-gap: 32px;
   }
 
-  .about__text {
-    margin-top: 24px;
+  .about__photo {
+    grid-column: 1 / -1;
+    width: min(420px, 100%);
+  }
+
+  .about__body {
+    grid-column: 1 / -1;
+    padding-left: 0;
   }
 
   .team {
-    row-gap: 28px;
+    row-gap: 40px;
   }
 
-  .team__photo {
+  .team__card,
+  .extras {
     grid-column: 1 / -1;
-    width: min(220px, 60%);
+    padding-left: 0;
   }
 
-  .team__body {
-    grid-column: 1 / -1;
-    display: block;
-  }
-
-  .team__lawyer {
-    padding-right: 0;
-  }
-
-  .team__experts {
-    margin-top: 40px;
+  .team__card {
+    padding: 24px;
   }
 }
 
@@ -1944,9 +1942,21 @@ div.quiz__option:hover {
     grid-column: 1 / -1;
   }
 
+  .experts li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .site-header .button {
     padding: 10px 16px;
     font-size: var(--fs-small);
+  }
+
+  .button__long {
+    display: none;
+  }
+
+  .button__short {
+    display: inline;
   }
 
   .hero__stats {
