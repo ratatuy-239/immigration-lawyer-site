@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=69">
+  <link rel="stylesheet" href="styles.css?v=83">
 </head>
 <body>
 
@@ -262,7 +262,7 @@
 
         <div class="consult__pay">
           <p class="consult__price">180&nbsp;€</p>
-          <p class="consult__pay-note">Полная предоплата</p>
+          <p class="consult__pay-note">Полная предоплата.</p>
           <a class="button button--accent button--large" href="https://wa.me/393887286674" target="_blank" rel="noopener">Записаться через WhatsApp</a>
         </div>
       </article>
@@ -294,9 +294,12 @@
     </section>
 
     <!-- Отзывы: тёмная полоса во всю ширину страницы, узкие карточки в ряд, листаются стрелками.
-         Все восемь карточек — заглушки трёх видов: текст (review--text), видео (review--video)
+         Карточки трёх видов: текст (review--text), видео (review--video)
          и документ (review--doc: фото ВНЖ или визы с подписью).
          В видеокарточку фото или ролик кладётся фоном: тег <img> или <video> первым внутри <li>. -->
+    <!-- Подпись карточки: имя (review__who), под ним ситуация (review__what): виза или ВНЖ, сколько лет в Италии.
+         Если имени нет, в review__who пишется только результат, без второй строки.
+         Высота у карточек одна, ширина разная: review--w2 и review--w3 шире обычной. -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="reviews__head" data-reveal>
         <div>
@@ -310,66 +313,82 @@
       </div>
 
       <ul class="reviews__track" tabindex="0" aria-label="Отзывы, прокручиваются по горизонтали">
-          <li class="review review--text" data-reveal>
-            <div class="review__avatar" aria-hidden="true"></div>
-            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
+          <li class="review review--text review--w3" data-reveal>
+            <blockquote class="review__quote">«Мы&nbsp;познакомились буквально на&nbsp;второй день моей иммиграции&nbsp;— прямо в&nbsp;квестуре, и&nbsp;Катя сразу взяла меня под своё крылышко. &lt;…&gt; Однажды я&nbsp;просто проспала сдачу отпечатков пальцев. И&nbsp;первым человеком, который мне позвонил, была Катя: „Где ты? Почему ты&nbsp;не&nbsp;на&nbsp;отпечатках пальцев?“ Она не&nbsp;просто не&nbsp;оставила меня одну с&nbsp;этой проблемой, а&nbsp;помогла решить вопрос так, что меня дождались и&nbsp;я&nbsp;всё сдала в&nbsp;тот&nbsp;же день».</blockquote>
+            <button class="review__more" type="button" aria-haspopup="dialog" data-review-open>Читать полностью</button>
+            <p class="review__who">Богдана</p>
+            <p class="review__what"><span lang="it">Lavoro autonomo</span>, четыре года в&nbsp;Италии</p>
+            <div class="review__full" hidden>
+              <p>Хочу от всей души поблагодарить Екатерину Минич за четыре года моего спокойного и лёгкого переезда и жизни в Италии.</p>
+              <p>Мы познакомились буквально на второй день моей иммиграции — прямо в квестуре, и Катя сразу взяла меня под своё крылышко. Благодаря ей мой переезд прошёл без стресса и каких-то пугающих ситуаций с бюрократией. Всеми моими документами всё это время занимается Екатерина: я честно до сих пор не знаю, что такое самостоятельно подавать <span lang="it">kit postale</span> или собирать пакет бумаг на ВНЖ — и за это огромное спасибо!</p>
+              <p>Катя всегда подходит к каждому кейсу максимально профессионально и по-настоящему с сердечком. И отдельный пример её заботы — смешная, но очень показательная история: однажды я просто проспала сдачу отпечатков пальцев. И первым человеком, который мне позвонил, была Катя: «Где ты? Почему ты не на отпечатках пальцев?» Она не просто не оставила меня одну с этой проблемой, а помогла решить вопрос так, что меня дождались и я всё сдала в тот же день. Хотя, казалось бы, она вообще не обязана контролировать, проснулась я или пришла вовремя.</p>
+              <p>Катя, спасибо тебе за надёжность, терпение и человеческое тепло. Очень ценю и от души рекомендую тем, кто ценит спокойствие в итальянских делах!</p>
+            </div>
           </li>
-          <li class="review review--video" data-reveal>
+          <li class="review review--video review--note" data-reveal>
             <span class="review__kind">Видео</span>
-            <span class="review__play" aria-hidden="true"></span>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
-          </li>
-          <li class="review review--text" data-reveal>
-            <div class="review__avatar" aria-hidden="true"></div>
-            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
+            <!-- Карточка ВНЖ в ролике размыта: на исходнике читался её номер -->
+            <div class="review__circle">
+              <video src="media/reviews/client-video.mp4" poster="media/reviews/client-video.jpg" width="410" height="410" preload="none" playsinline></video>
+              <button class="review__play" type="button" aria-label="Смотреть видео клиентки" data-note-play></button>
+            </div>
+            <p class="review__who">Конвертация с&nbsp;семейного ВНЖ на&nbsp;<span lang="it">lavoro autonomo</span></p>
           </li>
           <li class="review review--doc" data-reveal>
-            <figure class="review__doc">
-              <!-- Сюда кладётся фото документа: <img src="media/…" alt="ВНЖ клиента">.
-                   Личные данные на снимке (имя, номер, фото, подпись) должны быть закрыты. -->
-              <span>Фото ВНЖ или визы</span>
-            </figure>
-            <p class="review__kind">[Какой документ]</p>
-            <p class="review__caption">[Подпись: с чем пришёл человек и за сколько получил документ]</p>
-            <p class="review__who">[Имя], [город]</p>
+            <picture class="review__doc">
+              <source type="image/webp" srcset="media/reviews/visa-lavoro-autonomo.webp">
+              <img src="media/reviews/visa-lavoro-autonomo.jpg" alt="Виза D в паспорте, личные данные закрыты" width="826" height="628" loading="lazy">
+            </picture>
+            <p class="review__caption">Национальная виза для людей свободной профессии и&nbsp;фрилансеров. По&nbsp;ней дают ВНЖ на&nbsp;срок от&nbsp;года до&nbsp;трёх лет.</p>
+            <p class="review__who">Виза&nbsp;D <span lang="it">lavoro autonomo</span></p>
           </li>
           <li class="review review--text" data-reveal>
-            <div class="review__avatar" aria-hidden="true"></div>
-            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
-          </li>
-          <li class="review review--video" data-reveal>
-            <span class="review__kind">Видео</span>
-            <span class="review__play" aria-hidden="true"></span>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
+            <blockquote class="review__quote">«Было видно, что даже в&nbsp;случае каких-то препятствий есть запасные варианты, что внушало уверенность. &lt;…&gt; В&nbsp;данный момент я&nbsp;нахожусь в&nbsp;Италии, именно в&nbsp;той точке, которую мы&nbsp;наметили в&nbsp;начале. Так&nbsp;же чувствовалось именно человеческое внимание, а&nbsp;не&nbsp;просто отношение как к&nbsp;клиенту».</blockquote>
+            <button class="review__more" type="button" aria-haspopup="dialog" data-review-open>Читать полностью</button>
+            <p class="review__who">Павел</p>
+            <p class="review__what">Студенческая виза&nbsp;D</p>
+            <div class="review__full" hidden>
+              <p>Я узнал о Екатерине от знакомой. Рассматривал разные варианты переезда в Италию, но после консультации был предложен самый подходящий вариант. Решил довериться, и мы начали работать над моим кейсом.</p>
+              <p>Дальше все больше убеждался в правильности этого решения. Мы могли обсудить все возникающие вопросы. Было видно, что даже в случае каких-то препятствий есть запасные варианты, что внушало уверенность.</p>
+              <p>Старался четко следовать намеченному плану, и мы успешно проходили этап за этапом. На этом пути были сложные моменты, которые всегда будут возникать при эмиграции, но мы их прошли.</p>
+              <p>В данный момент я нахожусь в Италии, именно в той точке, которую мы наметили в начале. Так же чувствовалось именно человеческое внимание, а не просто отношение как к клиенту. Большое спасибо!</p>
+            </div>
           </li>
           <li class="review review--doc" data-reveal>
-            <figure class="review__doc">
-              <!-- Сюда кладётся фото документа: <img src="media/…" alt="ВНЖ клиента">.
-                   Личные данные на снимке (имя, номер, фото, подпись) должны быть закрыты. -->
-              <span>Фото ВНЖ или визы</span>
-            </figure>
-            <p class="review__kind">[Какой документ]</p>
-            <p class="review__caption">[Подпись: с чем пришёл человек и за сколько получил документ]</p>
-            <p class="review__who">[Имя], [город]</p>
+            <picture class="review__doc">
+              <source type="image/webp" srcset="media/reviews/visa-al-seguito.webp">
+              <img src="media/reviews/visa-al-seguito.jpg" alt="Виза D в паспорте, личные данные закрыты" width="810" height="636" loading="lazy">
+            </picture>
+            <p class="review__caption">Долгосрочную визу для родственника запросили сразу после того, как визу получил основной заявитель.</p>
+            <p class="review__who">Виза&nbsp;D <span lang="it">al&nbsp;seguito</span></p>
           </li>
-          <li class="review review--text" data-reveal>
-            <div class="review__avatar" aria-hidden="true"></div>
-            <blockquote class="review__quote">«[Текст отзыва: два-три предложения словами клиента]»</blockquote>
-            <p class="review__who">[Имя], [город]</p>
-            <p class="review__what">[С чем пришёл и что получил]</p>
+          <li class="review review--text review--w2" data-reveal>
+            <blockquote class="review__quote">
+              <p>«Всё никак не&nbsp;могла найти время, чтобы написать Кате и&nbsp;поблагодарить&nbsp;её. Спасибо ей&nbsp;за&nbsp;трепетное отношение и&nbsp;помощь! Я&nbsp;не&nbsp;ожидала, что в&nbsp;день похода в&nbsp;квестуру она быстро вникнет в&nbsp;мою проблему, позвонит и&nbsp;успокоит 🤍 Я&nbsp;получила ВНЖ, и&nbsp;всё так, как Катя и&nbsp;говорила, мне выдали пластик на&nbsp;год!</p>
+              <p>Обязательно следующий ВНЖ по&nbsp;<span lang="it">cerca lavoro</span> буду делать с&nbsp;ней! Идём по&nbsp;плану, который мы&nbsp;с&nbsp;ней обговаривали. Спасибо за&nbsp;профессионализм и&nbsp;такой неравнодушный подход».</p>
+            </blockquote>
+            <p class="review__who">ВНЖ на&nbsp;год</p>
+          </li>
+          <li class="review review--doc" data-reveal>
+            <picture class="review__doc">
+              <source type="image/webp" srcset="media/reviews/permesso-lavoro-autonomo.webp">
+              <img src="media/reviews/permesso-lavoro-autonomo.jpg" alt="Карта ВНЖ, личные данные закрыты" width="858" height="574" loading="lazy">
+            </picture>
+            <p class="review__caption">Конвертация в&nbsp;Пизе. Карту ждали около полутора лет, но&nbsp;срок ВНЖ ещё не&nbsp;вышел: он&nbsp;действует до&nbsp;июня 2028&nbsp;года.</p>
+            <p class="review__who">ВНЖ <span lang="it">lavoro autonomo</span></p>
+          </li>
+          <li class="review review--doc" data-reveal>
+            <picture class="review__doc">
+              <source type="image/webp" srcset="media/reviews/visa-al-seguito-2.webp">
+              <img src="media/reviews/visa-al-seguito-2.jpg" alt="Виза D в паспорте, личные данные закрыты" width="834" height="630" loading="lazy">
+            </picture>
+            <p class="review__caption">Семейный мотив: две визы получили в&nbsp;Казахстане.</p>
+            <p class="review__who">Две визы&nbsp;D <span lang="it">al&nbsp;seguito</span></p>
           </li>
       </ul>
     </section>
 
-    <!-- Адвокат и специалисты: плотный блок в конце страницы. Слева карточка адвоката
+    <!-- Адвокат и специалисты: плотный блок после отзывов. Слева карточка адвоката
          (фото media/lawyer.png — человек вырезан из фона), справа строки «задача — с кем из специалистов». -->
     <section class="team" id="team" aria-labelledby="team-title">
       <article class="team__card" data-reveal>
@@ -397,6 +416,48 @@
       </div>
     </section>
 
+    <!-- Видео из Instagram Кати, последний блок перед подвалом: ролик играет прямо в карточке после клика, кнопка ведёт в профиль -->
+    <section class="insta" id="instagram" aria-labelledby="insta-title">
+      <div class="insta__head" data-reveal>
+        <div>
+          <h2 class="section-title" id="insta-title">Полезное о&nbsp;переезде&nbsp;— в&nbsp;Instagram<sup>*</sup></h2>
+          <p class="insta__lead">В&nbsp;коротких видео рассказываю о&nbsp;ВНЖ, переезде и&nbsp;натурализации в&nbsp;Италии.</p>
+        </div>
+        <a class="button button--accent button--large" href="https://www.instagram.com/katya.minich.italy/" target="_blank" rel="noopener">Перейти в&nbsp;Instagram</a>
+      </div>
+
+      <ul class="insta__list">
+        <li class="insta__item" data-reveal>
+          <video src="media/instagram/insta-1.mp4" poster="media/instagram/insta-1.jpg?v=2" width="464" height="848" preload="none" playsinline></video>
+          <button class="insta__toggle" type="button">
+            <span class="insta__name">В&nbsp;квестуре сказали «всё в&nbsp;порядке», но&nbsp;выдали этот документ? Это предотказ</span>
+            <span class="insta__pill"><span class="insta__icon" aria-hidden="true"></span><span data-insta-label>Смотреть</span></span>
+          </button>
+        </li>
+        <li class="insta__item" data-reveal>
+          <video src="media/instagram/insta-2.mp4" poster="media/instagram/insta-2.jpg?v=2" width="464" height="848" preload="none" playsinline></video>
+          <button class="insta__toggle" type="button">
+            <span class="insta__name">Есть итальянское гражданство? Родители могут переехать к&nbsp;вам</span>
+            <span class="insta__pill"><span class="insta__icon" aria-hidden="true"></span><span data-insta-label>Смотреть</span></span>
+          </button>
+        </li>
+        <li class="insta__item" data-reveal>
+          <video src="media/instagram/insta-3.mp4" poster="media/instagram/insta-3.jpg?v=2" width="464" height="848" preload="none" playsinline></video>
+          <button class="insta__toggle" type="button">
+            <span class="insta__name">Гражданство по&nbsp;натурализации: пошагово</span>
+            <span class="insta__pill"><span class="insta__icon" aria-hidden="true"></span><span data-insta-label>Смотреть</span></span>
+          </button>
+        </li>
+        <li class="insta__item" data-reveal>
+          <video src="media/instagram/insta-4.mp4" poster="media/instagram/insta-4.jpg?v=2" width="464" height="848" preload="none" playsinline></video>
+          <button class="insta__toggle" type="button">
+            <span class="insta__name">Путь от&nbsp;студенческой визы до&nbsp;итальянского паспорта</span>
+            <span class="insta__pill"><span class="insta__icon" aria-hidden="true"></span><span data-insta-label>Смотреть</span></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
   </main>
 
   <!-- Контакты и подвал. WhatsApp менеджера Марии: +39 388 728 66 74 — на него ведут все кнопки
@@ -414,7 +475,7 @@
       <ul class="footer__links" data-reveal>
         <li><a href="https://wa.me/393887286674" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Instagram<sup>*</sup></span></a></li>
+        <li><a href="https://www.instagram.com/katya.minich.italy/" target="_blank" rel="noopener"><span>Instagram<sup>*</sup></span></a></li>
         <li><a href="mailto:">Почта</a></li>
       </ul>
 
@@ -429,6 +490,14 @@
     <div class="quiz__body" id="quiz-body"></div>
   </dialog>
 
-  <script src="script.js?v=69"></script>
+  <!-- Полный текст отзыва: script.js берёт его из блока review__full внутри карточки -->
+  <dialog class="quiz" id="review-dialog" aria-labelledby="review-dialog-title">
+    <button class="quiz__close" type="button" aria-label="Закрыть отзыв" data-review-close>×</button>
+    <h2 class="quiz__heading review-dialog__title" id="review-dialog-title"></h2>
+    <p class="review__what" id="review-dialog-what"></p>
+    <div class="review-dialog__text" id="review-dialog-text"></div>
+  </dialog>
+
+  <script src="script.js?v=83"></script>
 </body>
 </html>

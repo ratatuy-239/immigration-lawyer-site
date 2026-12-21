@@ -85,10 +85,10 @@ const QUESTIONS = {
     answers: [
       ['renewal', t('Продлить ВНЖ или сменить его основание', 'Renew my residence permit or convert it to a different type')],
       ['first', t('Оформить первые документы: codice fiscale, медкарту, прописку', 'Get my first documents: codice fiscale, health card, and registered residence')],
-      ['cohesion', t('Остаться с родственником, который живёт в Италии', 'Stay with a relative who lives in Italy')],
+      ['cohesion', t('Остаться с родственником, который живёт в Италии', 'Stay in Italy with a relative who lives here')],
       ['pmzh', t('Получить ПМЖ или гражданство', 'Get permanent residence or citizenship')],
-      ['business', t('Открыть ИП или разобраться с налогами', 'Register as self-employed or sort out taxes')],
-      ['admission', t('Поступить учиться', 'Apply to study')],
+      ['business', t('Открыть ИП или разобраться с налогами', 'Register as self-employed or sort out my taxes')],
+      ['admission', t('Поступить учиться', 'Apply to study in Italy')],
       ['papers', t('Получить справку: о жилье или о несудимости', 'Get a housing or criminal record certificate')],
       ['protection', t('Мне нужна международная защита', 'I need international protection')],
     ],
@@ -101,12 +101,12 @@ const QUESTIONS = {
 const PLANS = {
   study: {
     card: 'study',
-    check: t('Знаете ли вы английский или итальянский на уровне B2 или выше?', 'Is your English or Italian at B2 or higher?'),
-    warn: t('английский или итальянский не ниже B2.', 'English or Italian at B2 or higher.'),
+    check: t('Знаете ли вы английский или итальянский на уровне B2 или выше?', 'Is your English or Italian at B2 level or higher?'),
+    warn: t('английский или итальянский не ниже B2.', 'English or Italian at B2 level or higher.'),
   },
   work: {
     card: 'work',
-    check: t('Есть ли у вас работодатель в Италии, готовый оформить разрешение на работу (nulla osta)?', 'Do you have an employer in Italy who is willing to get you a work authorization (nulla osta)?'),
+    check: t('Есть ли у вас работодатель в Италии, готовый оформить разрешение на работу (nulla osta)?', 'Do you have an employer in Italy who is willing to get you work authorization (nulla osta)?'),
     warn: t('работодатель в Италии, который оформит для вас nulla osta.', 'an employer in Italy who will get you a nulla osta.'),
   },
   remote: {
@@ -232,7 +232,7 @@ function showResult() {
     const sub = card.querySelector('.way__sub');
     button.append(el('strong', '', card.querySelector('.way__title').textContent));
     if (sub) button.append(el('span', '', sub.textContent));
-    if (warn) button.append(el('span', 'quiz__warn', t(`Минимальное требование: ${warn} Разберём на консультации, как быть.`, `Minimum requirement: ${warn} We’ll work out what to do in the consultation.`)));
+    if (warn) button.append(el('span', 'quiz__warn', t(`Минимальное требование: ${warn} Разберём на консультации, как быть.`, `Minimum requirement: ${warn} During the consultation, we’ll work out what you can do.`)));
     const item = el('li');
     item.append(button);
     list.append(item);
@@ -242,12 +242,12 @@ function showResult() {
   const book = el('a', 'button button--accent button--large', t('Записаться на консультацию', 'Book a consultation'));
   book.href = '#contact';
   book.addEventListener('click', () => quiz.close());
-  actions.append(book, quizButton('quiz__link', t('Пройти заново', 'Start again'), startQuiz));
+  actions.append(book, quizButton('quiz__link', t('Пройти заново', 'Start over'), startQuiz));
 
   quizBody.replaceChildren(
     quizHeading(list.children.length > 1 ? t('Вам могут подойти:', 'These options may work for you:') : t('Вам может подойти:', 'This option may work for you:')),
     list,
-    el('p', 'quiz__note', t('Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.', 'This is a preliminary answer. In the consultation, you’ll get a detailed plan with documents and dates.')),
+    el('p', 'quiz__note', t('Это предварительный ответ. Точный план с документами и сроками вы получите на консультации.', 'This is a preliminary answer. In the consultation, you’ll get a detailed plan with the documents you need and a timeline.')),
     actions,
   );
 }
@@ -267,14 +267,73 @@ document.querySelectorAll('[data-quiz-open]').forEach((button) => {
 
 document.querySelector('[data-quiz-close]').addEventListener('click', () => quiz.close());
 
-// Клик по затемнению вокруг окна закрывает тест
-quiz.addEventListener('click', (event) => {
-  if (event.target !== quiz) return;
-  const box = quiz.getBoundingClientRect();
-  const inside = event.clientX >= box.left && event.clientX <= box.right
-    && event.clientY >= box.top && event.clientY <= box.bottom;
-  if (!inside) quiz.close();
+// Клик по затемнению вокруг окна закрывает его
+function closeOnBackdrop(dialog) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right
+      && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
+  });
+}
+
+closeOnBackdrop(quiz);
+
+// «Читать полностью»: полный текст отзыва в отдельном окне
+const reviewDialog = document.getElementById('review-dialog');
+
+if (reviewDialog) {
+  document.querySelectorAll('[data-review-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.review');
+      document.getElementById('review-dialog-title').textContent = card.querySelector('.review__who').textContent;
+      // у отзывов без имени второй строки нет
+      const what = document.getElementById('review-dialog-what');
+      what.textContent = card.querySelector('.review__what')?.textContent ?? '';
+      what.hidden = !what.textContent;
+      document.getElementById('review-dialog-text').innerHTML = card.querySelector('.review__full').innerHTML;
+      reviewDialog.showModal();
+      reviewDialog.scrollTop = 0;
+    });
+  });
+  document.querySelector('[data-review-close]').addEventListener('click', () => reviewDialog.close());
+  closeOnBackdrop(reviewDialog);
+}
+
+// Видео-кружок в отзыве: кнопка запускает, клик по видео ставит на паузу
+document.querySelectorAll('[data-note-play]').forEach((button) => {
+  const card = button.closest('.review');
+  const video = card.querySelector('video');
+  button.addEventListener('click', () => video.play());
+  video.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+  video.addEventListener('play', () => card.classList.add('is-playing'));
+  video.addEventListener('pause', () => card.classList.remove('is-playing'));
+  video.addEventListener('ended', () => video.load()); // возвращаем обложку
 });
+
+// Ролики из Instagram играют прямо в карточке: клик запускает, второй клик — пауза.
+// Сам ролик загружается только после клика.
+document.querySelectorAll('.insta__toggle').forEach((button) => {
+  const item = button.closest('.insta__item');
+  const video = item.querySelector('video');
+  const label = button.querySelector('[data-insta-label]');
+  const show = (playing) => {
+    item.classList.toggle('is-playing', playing);
+    label.textContent = playing ? t('Пауза', 'Pause') : t('Смотреть', 'Watch');
+  };
+  button.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+  video.addEventListener('play', () => show(true));
+  video.addEventListener('pause', () => show(false));
+  video.addEventListener('ended', () => video.load()); // возвращаем обложку
+});
+
+// Одновременно звучит только одно видео на странице
+document.addEventListener('play', (event) => {
+  document.querySelectorAll('video').forEach((video) => {
+    if (video !== event.target) video.pause();
+  });
+}, true);
 
 // Появление блоков по прокрутке.
 const revealItems = [...document.querySelectorAll('[data-reveal]')];
@@ -303,9 +362,15 @@ const reviewsTrack = document.querySelector('.reviews__track');
 const reviewsPrev = document.querySelector('[data-reviews-prev]');
 const reviewsNext = document.querySelector('[data-reviews-next]');
 
-function reviewStep() {
-  const cards = reviewsTrack.children;
-  return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : reviewsTrack.clientWidth;
+// Карточки разной ширины, поэтому листаем до начала соседней карточки, а не на равный шаг
+function scrollReviews(direction) {
+  const cards = [...reviewsTrack.children];
+  const starts = cards.map((card) => card.offsetLeft - cards[0].offsetLeft);
+  const now = reviewsTrack.scrollLeft;
+  const target = direction > 0
+    ? starts.find((start) => start > now + 2)
+    : starts.findLast((start) => start < now - 2);
+  if (target !== undefined) reviewsTrack.scrollTo({ left: target, behavior: 'smooth' });
 }
 
 function updateReviewArrows() {
@@ -314,8 +379,8 @@ function updateReviewArrows() {
   reviewsNext.disabled = reviewsTrack.scrollLeft >= max - 2;
 }
 
-reviewsPrev.addEventListener('click', () => reviewsTrack.scrollBy({ left: -reviewStep(), behavior: 'smooth' }));
-reviewsNext.addEventListener('click', () => reviewsTrack.scrollBy({ left: reviewStep(), behavior: 'smooth' }));
+reviewsPrev.addEventListener('click', () => scrollReviews(-1));
+reviewsNext.addEventListener('click', () => scrollReviews(1));
 reviewsTrack.addEventListener('scroll', updateReviewArrows, { passive: true });
 window.addEventListener('resize', updateReviewArrows);
 updateReviewArrows();

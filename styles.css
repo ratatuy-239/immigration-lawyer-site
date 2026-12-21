@@ -1130,6 +1130,7 @@ a {
 }
 
 .choice__title {
+  text-wrap: balance;
   max-width: 22em;
   margin: 14px 0 0;
 }
@@ -1331,6 +1332,11 @@ a {
   line-height: 1.45;
 }
 
+.reviews__sub--note {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+}
+
 .reviews__nav {
   display: flex;
   gap: 10px;
@@ -1397,10 +1403,11 @@ a {
   outline-color: var(--on-accent);
 }
 
-/* Карточка: узкая и высокая. Содержимое сверху, имя и подпись прижаты к низу */
+/* Карточки одной высоты и разной ширины. Содержимое сверху, имя и подпись прижаты к низу */
 .review {
   position: relative;
-  flex: 0 0 clamp(250px, 22vw, 330px);
+  flex: 0 0 min(var(--review-w, 440px), 78vw);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-height: clamp(360px, 30vw, 440px);
@@ -1410,6 +1417,27 @@ a {
   color: var(--text);
   scroll-snap-align: start;
   overflow: hidden;
+}
+
+.review--w2 {
+  --review-w: 540px;
+}
+
+.review--w3 {
+  --review-w: 620px;
+}
+
+/* узкая, под вертикальный кадр */
+.review--video {
+  --review-w: 260px;
+}
+
+.review--note {
+  --review-w: 300px;
+}
+
+.review--doc {
+  --review-w: 400px;
 }
 
 /* Кружок под фото клиента */
@@ -1423,8 +1451,52 @@ a {
 
 .review__quote {
   margin: 0 0 24px;
-  font-size: 16px;
+  font-size: var(--fs-text);
   line-height: 1.45;
+}
+
+.review__quote p {
+  margin: 0;
+}
+
+.review__quote p + p {
+  margin-top: 12px;
+}
+
+/* «Читать полностью» открывает окно с полным текстом */
+.review__more {
+  align-self: flex-start;
+  margin: -12px 0 24px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: 600 var(--fs-small) / 1.4 var(--font);
+  cursor: pointer;
+}
+
+.review__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Окно с полным отзывом (рамка и кнопка закрытия — от окна теста) */
+.review-dialog__title {
+  margin-bottom: 0;
+}
+
+.review-dialog__text {
+  margin-top: 24px;
+  font-size: var(--fs-text);
+  line-height: 1.5;
+}
+
+.review-dialog__text p {
+  margin: 0;
+}
+
+.review-dialog__text p + p {
+  margin-top: 16px;
 }
 
 .review__who {
@@ -1484,34 +1556,60 @@ a {
   transform: translate(-50%, -50%);
 }
 
-/* Документ: карточка на подложке. Сверху фото ВНЖ или визы в рамке, под ним вид документа
-   и короткая подпись, внизу имя. */
+/* Видео-кружок клиента, как в мессенджере: играет прямо в карточке */
+.review--note .review__circle {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  margin: 16px 0 20px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* чуть крупнее круга, чтобы срезать рамку мессенджера */
+.review--note video {
+  transform: scale(1.08);
+  cursor: pointer;
+}
+
+/* кнопка внизу круга, чтобы не закрывать лицо */
+.review--note .review__play {
+  top: auto;
+  bottom: 14px;
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.review--note.is-playing .review__play {
+  display: none;
+}
+
+/* Документ: карточка на подложке. Сверху фото ВНЖ или визы, под ним подпись,
+   внизу — какой это документ. */
 .review--doc {
   background: var(--surface);
 }
 
+/* фото во всю ширину карточки, без рамки */
 .review__doc {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 8 / 5; /* пропорции пластиковой карты ВНЖ и визовой наклейки */
-  margin: 0 0 18px;
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  overflow: hidden;
+  position: relative;
+  flex: none;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin: -24px -24px 20px;
 }
 
 .review__doc img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.review--doc .review__kind {
-  margin: 0 0 8px;
-  color: var(--text-muted);
+  object-position: left center;
 }
 
 .review__caption {
@@ -1550,9 +1648,248 @@ a {
     align-items: flex-start;
   }
 
+  /* На телефоне место есть только на одну карточку: текстовые одной ширины */
   .review {
-    flex-basis: 78vw;
+    flex-basis: min(var(--review-w, 440px), 84vw);
     min-height: 380px;
+  }
+
+  .review__quote {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Видео из Instagram ---------- */
+/* Четыре карточки в ряд. Название лежит на видео; при наведении оно уезжает и появляется
+   кнопка «Смотреть». Клик запускает ролик прямо в карточке (класс is-playing ставит script.js). */
+
+.insta {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: var(--section-gap);
+  scroll-margin-top: var(--header-h);
+}
+
+.insta__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.insta__head .button {
+  flex: none;
+}
+
+.insta__head sup {
+  font-size: 0.6em;
+  line-height: 0;
+}
+
+.insta__lead {
+  text-wrap: balance;
+  max-width: 36em;
+  margin: 12px 0 0;
+  font-size: var(--fs-text);
+  line-height: 1.45;
+}
+
+.insta__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insta__item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  background: var(--text);
+  overflow: hidden;
+}
+
+/* Ролик 9:16 в карточке 4:5. --y подобран для каждого так, чтобы были видны
+   и лицо, и вшитые субтитры. */
+.insta__item video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--y, 80%);
+}
+
+.insta__item:nth-child(1) { --y: 95%; }
+.insta__item:nth-child(2) { --y: 79%; }
+.insta__item:nth-child(3) { --y: 41%; }
+.insta__item:nth-child(4) { --y: 70%; }
+
+/* Вся карточка — одна кнопка */
+.insta__toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--on-accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.insta__toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+/* затемнение под названием */
+.insta__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--text) 85%, transparent), transparent);
+  transition: opacity 0.3s;
+}
+
+.insta__name {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  font-size: var(--fs-text);
+  font-weight: 600;
+  line-height: 1.25;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.insta__pill {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--on-accent);
+  color: var(--text);
+  font-size: var(--fs-menu);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* треугольник «играть», во время показа — две полоски «пауза» */
+.insta__icon {
+  width: 11px;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.is-playing .insta__icon {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.is-playing .insta__name,
+.is-playing .insta__toggle::before {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .insta__toggle:hover .insta__name {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .insta__toggle:hover .insta__pill {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.insta__toggle:focus-visible .insta__name {
+  opacity: 0;
+}
+
+.insta__toggle:focus-visible .insta__pill {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Без мыши наводить нечем: кружок со значком виден сразу, название под ним */
+@media (hover: none) {
+  .insta__pill {
+    left: 16px;
+    top: 16px;
+    bottom: auto;
+    padding: 14px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .insta__pill [data-insta-label] {
+    display: none;
+  }
+
+  .is-playing .insta__pill {
+    opacity: 0;
+  }
+
+  .insta__toggle:focus-visible .insta__name {
+    opacity: 1;
+  }
+
+  .insta__toggle:focus-visible .insta__pill {
+    transform: none;
+  }
+}
+
+/* Карточки узкие: длинные названия не должны доходить до лица */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .insta__name {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    font-size: var(--fs-small);
+  }
+}
+
+/* Планшет и телефон: лента, следующая карточка выглядывает из-за края */
+@media (max-width: 900px) {
+  .insta__list {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--page-pad);
+    scrollbar-width: none;
+  }
+
+  .insta__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .insta__item {
+    flex: 0 0 min(280px, 70vw);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .insta__head {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
